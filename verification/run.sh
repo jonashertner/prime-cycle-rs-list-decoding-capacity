@@ -73,7 +73,8 @@ sjob="$!"
     for f in Certificates Bounds Field Arithmetic Parity43 Witness Strip \
              Descent Finite4 Reciprocal chirp harmonic4 pad4 \
              Cycle Finite5 Harmonic5 Pad5 Ratio \
-             Finite6 Harmonic6 Pad6 Result6 Witness6; do
+             Finite6 Harmonic6 Pad6 Result6 Witness6 \
+             Field7 Jet7 Rate7 Endpoint7 Rows Packed7; do
         "$leanbin" -s 65536 -o "$out/$f.olean" "$f.lean" > "$out/$f.ax" || exit 1
         if command -v leanchecker >/dev/null 2>&1; then
             LEAN_PATH="$out" leanchecker "$f" || exit 1
@@ -86,7 +87,9 @@ sjob="$!"
         "$out/Cycle.ax" "$out/Finite5.ax" "$out/Harmonic5.ax" \
         "$out/Pad5.ax" "$out/Ratio.ax" \
         "$out/Finite6.ax" "$out/Harmonic6.ax" "$out/Pad6.ax" \
-        "$out/Result6.ax" "$out/Witness6.ax" > "$out/axioms"
+        "$out/Result6.ax" "$out/Witness6.ax" \
+        "$out/Field7.ax" "$out/Jet7.ax" "$out/Rate7.ax" \
+        "$out/Endpoint7.ax" "$out/Rows.ax" "$out/Packed7.ax" > "$out/axioms"
 ) &
 ljob=$!
 
@@ -119,6 +122,10 @@ echo V5_EXACT_CONTROLS_PASS
 cmp verification_v6.txt "$out/v6.log"
 echo V6_EXACT_CONTROLS_PASS
 
+"$python" -B verify_v7.py > "$out/v7.log"
+cmp verification_v7.txt "$out/v7.log"
+echo V7_EXACT_CONTROLS_PASS
+
 "$python" -B - <<'PY'
 import search
 rows = search.system(2, search.F(1, 5), search.F(4, 5), 2)
@@ -143,8 +150,17 @@ fi
 
 wait "$ljob"
 cmp axioms.txt "$out/axioms"
-test "$(grep -c 'does not depend on any axioms$' "$out/axioms")" -eq 136
-echo LEAN_KERNEL_PASS_136
+test "$(grep -c 'does not depend on any axioms$' "$out/axioms")" -eq 228
+echo LEAN_KERNEL_PASS_228
+
+"$python" -B leanrows.py 14 | sed '/^q /i\
+r 2 1 2' > "$out/Negative.lean"
+if "$leanbin" -s 65536 -R "$out" "$out/Negative.lean" > "$out/rejected" 2>&1; then
+    echo 'Corrupt row accepted' >&2
+    exit 1
+fi
+grep -Fq "(kernel) declaration type mismatch, 'Packed140097'" "$out/rejected"
+echo CORRUPT_ROW_REJECTED
 
 for pid in $cjobs; do wait "$pid"; done
 if [ "${1-}" = "--quick" ] || [ "${1-}" = "--extended" ]; then

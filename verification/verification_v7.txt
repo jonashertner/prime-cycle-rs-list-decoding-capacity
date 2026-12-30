@@ -1,0 +1,30 @@
+SOURCE_LEAN_REGEN_V7_PASS
+weight 14 degrees 7 8 contact >= 4 terms 61 shift equations 80 pole equations 16
+weight 16 degrees 7 8 contact >= 4 terms 108 shift equations 122 pole equations 36
+weight 26 degrees 11 11 contact >= 6 terms 986 shift equations 1242 pole equations 413
+common root 0 37 22 degree 11 scaled endpoint 35
+common root 0 83 32 degree 11 scaled endpoint 45
+common root 1 29 28 degree 11 scaled endpoint 0
+common root 1 994229 495104 degree 11 scaled endpoint 711798
+common root 1 11101099 866045 degree 11 scaled endpoint 2279381
+selection full sweep p=29..307 16964 Hankel 324 11 by 11 16552 15 by 15 88
+Hankel rank checks 77006 near-one parameter checks 2084
+jet7 prime-residue sweeps 8512 moment determinants 1464
+jet7 balanced cluster restrictions 28
+rate7 primes 60 carry witnesses (direct, torsion-free) (3179, 3)
+rate7 periodic Heisenberg pair checks 1500
+period checks 6696 old obstruction p=5 403/5
+cube isolation patterns 2295
+autocorrelation identities 1950
+F16 sextics [[0, 1, 2, 6, 11, 16], [3, 5, 7, 10, 13, 14], [4, 8, 9, 12, 15]] product [0, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 6, 0]
+local four-label check 4 trace preimages 1
+local four-label check 16 trace preimages 4
+local four-label check 64 trace preimages 16
+local four-label check 256 trace preimages 64
+live 257 D 92 color sizes [92, 90, 75]
+live 257 k 127 M=4 hits [189, 189, 189, 189]
+m 184 p 291280009243618888211558641 D 109969372458196347496819534 margin 18468538025455964298351747 M=4 A 209471497053866589408714012 s 531258059002073249652271
+m 232 p 82280195167144119832390568177 D 31304042300726356947692573301 four-label padding unavailable -170082800901256183595812777
+m 296 p 20988936657440586486151264256610222593863921 D 7923902327246067002951796358126552967167109 margin 1369682447314597092123203081897358248412047 M=4 A 15094238167193169934436592072894274559351572 s 38582604149706960415832994237827349722583
+family exact margins and odd word lengths 21 through 201
+TOTALS_V7_CSV_PASS
