@@ -1,0 +1,164 @@
+import Std
+set_option autoImplicit false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+
+def radix : Nat := 4294967296
+
+def charWord (p e : Nat) : Nat → Nat
+  | 0 => 0
+  | i+1 => radix * charWord p e i + ((i+1)^e % p)
+
+def checkDigits (p : Nat) : Nat → Nat → Nat → Nat → Bool
+  | 0, x, _, _ => x == 0
+  | n+1, x, a, b =>
+    ((x % radix < p) && ((a % radix) % p == b % radix)) &&
+      checkDigits p n (x / radix) (a / radix) (b / radix)
+
+def verifyPair (p k x y : Nat) : Bool :=
+  let a := charWord p (2*((p-1)/3)) (2*k-1)
+  let t := radix^(k-1)
+  (27*k > 11*p) && (0 < k) && (k ≤ (p-1)/2) &&
+  (k*(p-1)^2 < radix) && (y / t > 0) &&
+  checkDigits p k x (a*x/t) t && checkDigits p k y (a*y/t) 1
+
+theorem seven : (27*3 > 11*7) ∧
+    ((1^4*3^4*5^4+2*(2^4*3^4*4^4)) % 7 ≠
+      (3^4*3^4*3^4+1^4*4^4*4^4+2^4*2^4*5^4) % 7) := by decide +kernel
+#print axioms seven
+
+theorem overlapBound (a n p k s d b : Nat) (hHit : 3*a ≤ p+n+2*s)
+    (hMark : n ≤ 2*d + b) (hCap : d+s ≤ k) :
+    3*a ≤ p+2*k+b := by
+  have h := Nat.add_le_add_right (Nat.add_le_add_left hMark p) (2*s)
+  have j := Nat.add_le_add_right (Nat.add_le_add_left (Nat.mul_le_mul_left 2 hCap) p) b
+  rw [Nat.mul_add] at j
+  rw [Nat.add_assoc p (2*d+b), Nat.add_assoc (2*d), Nat.add_comm b, ←Nat.add_assoc (2*d), ←Nat.add_assoc p (2*d + 2*s)] at h
+  exact Nat.le_trans (Nat.le_trans hHit h) j
+#print axioms overlapBound
+
+-- Spectral rational inequality after multiplication by 5775*288*81*T^2*250.
+def threshold : Nat := 10^14
+theorem spectralNumerics :
+    (4*5775*288*81 + 851*288*81*threshold^2 + 5*5775*81*threshold^2
+      + 1920*5775*288 + 22499059404000*5775*288*threshold)*250 <
+       42*5775*288*81*threshold^2 ∧ 52*27 > 11*125 ∧
+    52*48*27 > 11*49*125 := by decide +kernel
+#print axioms spectralNumerics
+
+def add32 (x y : Nat) : Nat :=
+  1*((x/1 + y/1)%2) +
+  2*((x/2 + y/2)%2) +
+  4*((x/4 + y/4)%2) +
+  8*((x/8 + y/8)%2) +
+  16*((x/16 + y/16)%2)
+
+def timesAlpha (x : Nat) : Nat :=
+  if x < 16 then 2*x else add32 (2*x%32) 5
+
+def apow : Nat → Nat
+  | 0 => 1
+  | i+1 => timesAlpha (apow i)
+
+def eval32 (i : Nat) : List Nat → Nat
+  | [] => 0
+  | j::js => add32 (apow (5*i*j % 31)) (eval32 i js)
+
+def mask31Test (i : Nat) : Bool :=
+  let u := eval32 i [0,2,4,5,7,8,10,12]
+  let v := eval32 i [0,1,6,11,12]
+  let c := i^20 % 31
+  if c == 0 || c == 1 then u == 0 && v != 0
+  else if c == 5 then v == 0 && u != 0
+  else c == 25 && u == v && u != 0
+
+theorem binary31 : (apow 31 = 1) ∧
+    (List.range 31).all mask31Test = true ∧ 12*27 < 11*31 := by decide +kernel
+#print axioms binary31
+
+def eval107 (x : Nat) : List Nat → Nat
+  | [] => 0
+  | c::v => (c+x*eval107 x v)%107
+
+def first107 := [88,60,38,11,91,12,46,7,54,56,63,31,76,44,51,53,100,61,95,16,96,69,47,19]
+def second107 := [89,20,106,10,89,93,37,19,67,22,90,38,7,27,73,13,12,98,81,105,106,68,67,1]
+
+def kind107 (i : Nat) : Nat :=
+  let x := 4^i % 107
+  let c := (x+107-4^5%107)*(x+107-4^48%107)
+  let u := c*eval107 x first107 % 107
+  let v := c*eval107 x second107 % 107
+  if u == 0 then (if v == 0 then 0 else 1)
+  else if v == 0 then 2 else if u == v then 3 else 4
+
+def counts107 (j : Nat) := ((List.range 53).filter (fun i => kind107 i == j)).length
+theorem split53 : 4^53%107 = 1 ∧ counts107 0 = 2 ∧ counts107 1 = 17 ∧
+    counts107 2 = 17 ∧ counts107 3 = 17 ∧ 2+17+17=36 ∧
+    36^2 < 25*53 ∧ 3*36 > 53+2*25+1 := by decide +kernel
+#print axioms split53
+
+-- Abstract Hankel criterion. The two certified solves give zero on each
+-- boundary coordinate of kernel vectors. A left shift can only have
+-- a residual in the final row. Orthogonality to the second solve kills it.
+theorem vanishingStream {V A : Type} (zero : A) (step : V → V)
+    (entry : V → Nat → A) (solution : V → Prop)
+    (boundary : ∀ v, solution v → entry v 0 = zero)
+    (shift : ∀ v, solution v → solution (step v))
+    (index : ∀ v i, entry (step v) i = entry v (i+1)) :
+    ∀ i v, solution v → entry v i = zero := by
+  intro i
+  induction i with
+  | zero => exact boundary
+  | succ i ih =>
+    intro v hv
+    exact (index v i).symm.trans (ih (step v) (shift v hv))
+
+#print axioms vanishingStream
+
+-- Exact rational constants of the transfer argument.
+theorem transferMargins : (52*120-125)*27 > 11*125*120 ∧
+    ((52*120-125)*27-11*125*120)*10^28 > 122*125*27 ∧
+    (5*27 > 11*12) ∧ 2*7^2 < 10^2 ∧ 2*4^2 < 3^2*4 :=
+    by decide +kernel
+#print axioms transferMargins
+
+-- Field-independent two-solve kernel argument formulated via bilinear identities.
+-- H, pairing and coordinates can be instantiated in any field. The two
+-- off-the-shelf identities hShift and hDot express the Hankel row shift
+-- and the bilinear pairing against a vector supported at the last index.
+theorem hankelKernel {V A : Type} (H shift : V → V) (entry : V → Nat → A)
+    (mul : A → A → A) (dot : V → V → A) (z : A) (last : Nat) (x y : V)
+    (hSym : ∀ a b, dot (H a) b = dot a (H b))
+    (hZero : ∀ w v, (∀ i, entry v i = z) → dot w v = z)
+    (hX : ∀ v, dot (H x) v = entry v 0)
+    (hY : ∀ v, dot (H y) v = entry v last)
+    (pad : ∀ w, entry w (last+1) = z)
+    (hIndex : ∀ v i, entry (shift v) i = entry v (i+1))
+    (hShift : ∀ v, (∀ i, entry (H v) i = z) → entry v 0 = z →
+      ∀ i, i ≠ last → entry (H (shift v)) i = z)
+    (hDot : ∀ w, (∀ i, i ≠ last → entry w i = z) →
+      dot y w = mul (entry y last) (entry w last))
+    (hUnit : ∀ b, mul (entry y last) b = z → b = z) :
+    ∀ v, (∀ i, entry (H v) i = z) → ∀ i, entry v i = z := by
+  let sol := fun w => ∀ j, entry (H w) j = z
+  have front : ∀ w, sol w → entry w 0 = z := by
+    intro w hw
+    exact (hX w).symm.trans ((hSym x w).trans (hZero x (H w) hw))
+  have step : ∀ w, sol w → sol (shift w) := by
+    intro w hw
+    have zero : entry (shift w) last = z :=
+      (hIndex w last).trans (by
+        -- The zero-padded coordinate after the last is needed below.
+        exact pad w)
+    have rem := hShift w hw (front w hw)
+    intro j
+    cases Decidable.em (j = last) with
+    | inl hj =>
+      subst j
+      apply hUnit
+      exact (hDot (H (shift w)) rem).symm.trans
+        ((hSym y (shift w)).symm.trans ((hY (shift w)).trans zero))
+    | inr hj => exact rem j hj
+  intro v hv i
+  exact vanishingStream z shift entry sol front step hIndex i v hv
+#print axioms hankelKernel

@@ -1,0 +1,21 @@
+Python syntax guard passed. Exact Lean source regeneration passed.
+Affine mask attempts 300 positive kernel cases 26
+Four and five member tests 120 balanced bases 120
+One-site duplicate-count identities 18628
+Grid division coefficient cycles 8452
+Finite-window Gram and affine variance controls 64 60
+Rational window search controls. No numerical asymptotic cutoff asserted.
+Character matrices 29 exception 31
+Spectral moments 2/15 1286/5775 851/5775
+Effective constants 480 22499059404000 870571271450900000000000014399/5197500000000000000000000000000
+Strengthened effective cubic transfer p >= 10^28 and ell >= p^20
+Finite-field norm checks
+char2 p=31 D=12 exponents 5 9 10 11 13 18 20 21 22 26
+Balanced partial example 307 n=273 s=34 A=216 k=152 Dmin=136 split 1229 16
+Split counterexample p=53 ell=107 degree 25 actual hits [36, 36, 36]
+Small-order naive cut counterexamples [930, 34, 12, 0, 0] [(7, 2, 0, 6), (19, 3, 3, 15), (23, 4, 4, 20), None, None]
+All-overlap strict threshold rows with every r excluded 51
+rigidity primes 60 pure cubes 29 degree-four controls 2
+All markings and overlaps, 60 primes, 211572 profiles, 158550 orthogonal polynomials
+Worst certified full lower fraction 13/31
+EXACT_CONTROLS_PASS

@@ -1,0 +1,1593 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.25cm,headheight=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[
+  hidelinks,
+  pdfauthor={},
+  pdftitle={},
+  pdfsubject={},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+]{hyperref}
+\AtBeginDocument{%
+  \special{pdf:docinfo << /Author () /Title () /Subject () /Keywords () /Creator () /Producer () /CreationDate () /ModDate () >>}%
+}
+
+\renewenvironment{abstract}{%
+  \begin{center}
+  {\bfseries\normalsize Abstract}\\[0.38em]
+  \begin{minipage}{0.92\textwidth}
+  \fontsize{9.5pt}{11.6pt}\selectfont
+  \setlength{\parskip}{0.26em}
+  \setlength{\parindent}{1.2em}
+  \emergencystretch=1.8em
+}{%
+  \end{minipage}
+  \end{center}
+}
+
+% Pure monochrome grayscale accents for rules and diagram borders only
+\definecolor{rulegray}{HTML}{BFBFBF}
+\definecolor{tintlight}{HTML}{F6F6F6}
+\definecolor{tintmid}{HTML}{E8E8E8}
+
+% Classic Annals-style section formatting in pure black ink
+\titleformat{\section}
+  {\normalfont\large\bfseries}{\thesection.}{0.55em}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.65em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.42em}
+
+% Running headers and footers in pure black/gray
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\vbox to 0pt{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}\vss}}
+\fancyhead[L]{\footnotesize\textsc{List-Decoding Capacity for Plain Reed-Solomon Codes on Prime Cycles}}
+\fancyhead[R]{\footnotesize\thepage}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Caption styling
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  margin=0.55cm
+}
+
+% List spacing
+\setlist[enumerate]{itemsep=0.22em,topsep=0.32em}
+\setlist[itemize]{itemsep=0.22em,topsep=0.32em}
+
+% Mathematical operators and shorthands
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prob}{\Pr}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Span}{\operatorname{span}}
+
+\begin{document}
+
+\thispagestyle{plain}
+
+\vspace*{-0.8em}
+\begin{center}
+  {\fontsize{14.4pt}{18.0pt}\selectfont\bfseries
+  List-Decoding Capacity for Plain Reed-Solomon Codes\\[0.10em]
+  on Prime Cycles: Stationary Bandwidth, Local Logarithm\\[0.10em]
+  Obstructions, and Finite-Field Transfers}\\[0.65em]
+  {\large Jonas Hertner}\\[0.18em]
+  {\normalsize Independent Researcher}\\[0.10em]
+  {\small \texttt{jonashertner@pm.me} \quad $\cdot$ \quad ORCID: \texttt{0009-0009-4575-8521}}\\[0.25em]
+  {\normalsize December~2026}
+\end{center}
+
+\vspace{0.18em}
+
+\begin{abstract}
+Can plain Reed-Solomon codes on a structured multiplicative subgroup reach full list-decoding capacity past the Johnson bound, and why does prime order succeed where composite domains fail? On a composite subgroup, proper subgroups fold polynomials into low-degree collisions below the Johnson radius $\sqrt{kn}$. A prime-order cycle of $p$-th roots of unity has no proper subgroups and instead carries a two-transitive affine Galois action over the cyclotomic field.
+
+In characteristic zero, this affine symmetry forces plain Reed-Solomon codes on prime cycles to reach full list-decoding capacity for every fixed list size. For arbitrary three-color partial markings of $n$ sites, every nonzero polynomial pair of degree at most $D$ with three distinct message differences obeys $2D \ge n - o(p)$ uniformly in $n$ and the marking, giving $3A \le p + 2k + o(p)$ for arbitrary triple overlaps and beating $\sqrt{R}$ across all rates $R \in (1/4, 1)$. Passing from projective directions to meromorphic planes via a stationary dimension calculus, moving-grid division, Frantzikinakis's decomposition of strongly stationary systems into Bernoulli and pro-nilsystem factors, and an ergodic resampling joining proves $\sum_i (|S_i| - 1)_+ \le (L - 1)k + o(p)$ and $LA \le p + (L - 1)k + o(p)$ for every fixed $L \ge 2$, and determines the full asymptotic nullity profile for any finite rational constraint alphabet.
+
+Two independent arithmetic methods yield explicit finite-prime and finite-field bounds. First, a local $p$-adic logarithm congruence produces diagonal Pad\'e constraints over $\mathbb{F}_p$, proving $2D + 1 \ge n$ when the reduced exponent map is unramified at infinity, $9D \ge 4n + 2\beta - 3r$ unconditionally, and via orthogonal polynomial certificates $D/p \ge 13/31 > 11/27$ and $n - 2D \le 7$ across all 60 primes $7 \le p \le 307$ (excluding three fits past Johnson at half rate for 51 primes). Second, for the cubic-character Hankel matrix ($p \equiv 1 \pmod 3$), Jackson-smoothed Weil moments prove $\operatorname{rank} H > 52p/125$ for $p \ge 10^{28}$ alongside asymptotic rank $(p-1)/2 - o(p)$. Norm transfers preserve capacity in characteristic $\ell \ne p$ under $\ell^{b_0} \ge p^{C(p-1)}$ (reaching agreement $7/10 < 1/\sqrt{2}$ at half rate for $C = 5$) and give $D > 11p/27$ for $p \ge 10^{28}$, $\ell \ge p^{20}$, while explicit counterexamples at $p = 31$ over $\mathbb{F}_{32}$ and $p = 53$ over $\mathbb{F}_{107}$ refute unrestricted small-characteristic transfer.
+
+A terminating rational cutoff search, transparent scope boundaries, 36 zero-axiom Lean 4 kernel declarations, and exact rational Python controls accompany the proofs in the companion archive released at https://github.com/jonashertner/prime-cycle-rs-list-decoding-capacity/releases/tag/v1.0.0.
+\end{abstract}
+
+\vspace{0.22em}
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\fontsize{8.4pt}{10.3pt}\selectfont
+\setlength{\parskip}{0.16em}
+\setlength{\parindent}{0pt}
+\noindent{\bfseries Keywords:} Reed-Solomon codes, list-decoding capacity, prime-order subgroups, Johnson bound, strongly stationary systems, pro-nilsystems, local logarithm, orthogonal polynomials, Weil character sums, Lean~4 formalization.
+
+\noindent{\bfseries MSC~2020:} 94B05, 94B35, 11R18, 37A15, 37A30, 11T24, 41A21, 68V20.
+\end{minipage}
+\end{center}
+
+\vspace{0.22em}
+
+%=============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+%=============================================================================
+
+A plain Reed-Solomon code evaluates all polynomials of degree at most~$k$ (dimension $K = k + 1$) on a domain of $n$ distinct points in a field~\cite{ReedSolomon1960}. How close to the rate $R = k/n$ can the agreement fraction $A/n$ fall before a single received word admits $L$ distinct close codewords? For over six decades, every deterministic guarantee stopped at the Johnson radius $A > \sqrt{kn}$~\cite{Johnson1962,GuruswamiSudan1999}, which also governs modern proximity gaps in hash-based interactive oracle proofs~\cite{BenSasson2023,ArnonBonehFenzi2026}. Recent breakthroughs by Shangguan and Tamo~\cite{ShangguanTamo2020}, Brakensiek, Gopi, and Makam~\cite{BrakensiekGopiMakam2023}, Guo and Zhang~\cite{GuoZhang2023}, and Alrabiah, Guruswami, and Li~\cite{AlrabiahGuruswamiLi2024} proved that \emph{generic} or \emph{randomly punctured} Reed-Solomon codes reach the Generalized Singleton list-decoding capacity $LA \le n + (L-1)k$, beating $\sqrt{kn}$ for every list size~$L$.
+
+Structured domains tell a sharper story. In cryptographic and algebraic practice, evaluation points form a multiplicative subgroup $H_n = \langle \zeta_n \rangle$ so that encoding runs by fast Fourier transform. Whenever $n$ has a proper divisor $d \mid n$, the map $x \mapsto x^d$ folds $H_n$ onto a subgroup of order $n/d$ and creates elementary families of codewords colliding well below the Johnson radius. A subgroup $H_p$ of \emph{prime} order~$p$ has no proper subgroups at all. In characteristic zero, Chebotarev's theorem (1926; see~\cite{Tao2005}) already shows that every square minor of the $p \times p$ Fourier matrix $(\zeta_p^{ij})$ is nonzero, ruling out trivial sparse annihilators. Yet Chebotarev's theorem controls only one polynomial at a time; list decoding at size~$L$ constrains $L - 1$ coupled polynomial differences simultaneously across an arbitrary partition of the $p$ sites.
+
+The central finding of this paper is that prime-order cycles achieve full list-decoding capacity in characteristic zero for every fixed list size~$L \ge 2$, and that the reason is structural rather than accidental. The Galois group $\mathrm{Gal}(\Q(\zeta_p)/\Q) \cong \F_p^*$ acts together with cyclic shifts $X \mapsto \zeta_p^b X$ as the full two-transitive affine group $j \mapsto b + aj$ on the exponent field $\F_p$. When we pass to a stationary limit along prime orders, this two-transitive affine symmetry turns an arbitrary worst-case coloring of the prime cycle into a \emph{strongly stationary} process on $\Z$ in the sense of Frantzikinakis~\cite{Frantzikinakis2004}. Combining Fourier band-limiting, stationary dimension calculus, moving-grid division, Frantzikinakis's structure theorem for strongly stationary systems, and nilpotent descent forces every putative sub-capacity polynomial solution to collapse into a constant deterministic subspace, contradicting the elementary frequency count.
+
+Because this ergodic-analytic proof is inherently qualitative and lives in characteristic zero, we pair it with two completely independent arithmetic methods that deliver explicit finite-prime bounds, effective spectral inequalities, quantified finite-characteristic transfers, and sharp finite-field counterexamples showing exactly where naive transfer breaks down.
+
+\subsection{Conventions and statement of main theorems}
+
+Throughout this paper, $p$ denotes an odd prime, representing the multiplicative \emph{subgroup order}. In characteristic zero, the evaluation sites are $\zeta_p^j$ ($j \in \F_p$) for a primitive $p$-th root of unity $\zeta_p \in \C$. In a finite field $\F_q$ of characteristic $\ell \ne p$ with $p \mid (q-1)$, the sites are $\xi^j$ for a primitive $p$-th root $\xi \in \F_q^*$. Auxiliary congruence tests modulo~$p$ arise inside local $p$-adic reductions and modular Hankel witnesses; there is no multiplicative subgroup of order~$p$ in characteristic~$p$.
+
+For three messages, fix three distinct lines in a two-dimensional vector space; after a projective change of coordinates over~$\Q$, they are the rational lines $F = 0$, $G = 0$, and $F - G = 0$. Mark $n$ sites of the prime cycle ($0 \le n \le p$) with these three lines, leaving the remaining $p - n$ sites blank, and let $v = \max_{1 \le c \le 3} n_c$ denote the largest color class. Write $d$ for the least degree cap of a nonzero polynomial pair $(F, G)$ over $\Q(\zeta_p)$ satisfying $(F(\zeta_p^j), G(\zeta_p^j))$ in the marked line at every marked site, where simultaneous vanishing $(0, 0)$ and constant projective ratios are allowed. Write $D$ for the least degree cap when all three differences $F, G, F - G$ are required to be nonzero.
+
+\begin{theorem}[Three-message asymptotic capacity in characteristic zero]
+\label{thm:band-main}
+Uniformly over all partial three-color markings of $n$ sites ($0 \le n \le p$) of the prime cycle $\langle \zeta_p \rangle$ in characteristic zero,
+\begin{equation}
+\label{eq:band-d}
+\min(n/2,\, n - v) - o(p) \le d \le \min(\lfloor n/2 \rfloor,\, n - v),
+\end{equation}
+and for every pair with $F, G, F - G$ all nonzero,
+\begin{equation}
+\label{eq:band-D}
+2D \ge n - o(p).
+\end{equation}
+Consequently, for any received word on the full $p$-cycle and any three distinct polynomial messages of degree at most $k < p$ each hitting the word at least $A$ times, uniformly over all triple overlaps,
+\begin{equation}
+\label{eq:band-3A}
+3A \le p + 2k + o(p).
+\end{equation}
+In particular, for every limiting rate $R = \lim k/p \in (1/4, 1)$ and every fixed agreement fraction strictly above $(1 + 2R)/3$, no received word admits three fits for sufficiently large~$p$. At rate $R = 1/2$, this excludes three fits at every fixed agreement fraction above $2/3$, strictly below the Johnson threshold $1/\sqrt{2} \approx 0.7071$.
+\end{theorem}
+
+Extending projective directions to meromorphic planes yields full list-decoding capacity for every fixed list size~$L \ge 2$, as well as the exact asymptotic nullity profile for arbitrary rational linear constraint alphabets.
+
+\begin{theorem}[Fixed-list-size capacity, minimum degree, and nullity profile]
+\label{thm:higher-main}
+Fix an integer $L \ge 2$. Let $L$ distinct polynomials of degree at most $k < p$ over $\Q(\zeta_p)$ or~$\C$ be compared with an arbitrary received word on the full $p$-cycle, and let $S_i$ be the set of messages agreeing with the word at site $\zeta_p^i$. Uniformly over all words and message lists,
+\begin{equation}
+\label{eq:higher-dup}
+\sum_{i \in \F_p} (|S_i| - 1)_+ \le (L - 1)k + o(p),
+\end{equation}
+and hence $LA \le p + (L - 1)k + o(p)$ whenever each message hits at least $A$ times.
+
+More generally, fix $m \ge 1$ and a finite alphabet $\mathcal{A}$ of rational linear subspaces of $\C^m$. Assign an arbitrary constraint $U_i \in \mathcal{A}$ to each site $\zeta_p^i$. Let $d$ be the least degree of a nonzero polynomial $m$-vector satisfying $f(\zeta_p^i) \in U_i$ for all~$i$ (allowing degree~$p$), and let $\nu_p(k)$ denote the complex kernel dimension at degree cap $0 \le k < p$. Uniformly over all assignments and all $0 \le k < p$,
+\begin{align}
+\label{eq:higher-min}
+d &= \min_{0 \ne W \subseteq \C^m} \frac{\sum_{i \in \F_p} \codim_W(W \cap U_i)}{\dim W} + o(p), \\
+\label{eq:higher-nullity}
+\nu_p(k) &= \max_{W \subseteq \C^m} \left( (k + 1)\dim W - \sum_{i \in \F_p} \codim_W(W \cap U_i) \right) + o(p).
+\end{align}
+\end{theorem}
+
+The next theorem quantifies how characteristic-zero capacity transfers to finite characteristic $\ell \ne p$ via cyclotomic norms and Frobenius orbits.
+
+\begin{theorem}[Quantified finite-characteristic transfer]
+\label{thm:transfer-main}
+Fix $m \ge 1$ and a finite alphabet of rational linear constraints defined by integer rows of squared Euclidean norm at most~$B$. For a prime $\ell \ne p$ and a primitive $p$-th root $\xi$ in characteristic~$\ell$, let $d_\ell$ be the least feasible degree in characteristic~$\ell$, and let $b_0 = |\langle -1, \ell \rangle| \le p - 1$ in $\F_p^*$ (enlarged by any affine symmetries preserving the marking up to color permutation in the three-color case). Whenever $d > 0$,
+\begin{equation}
+\label{eq:transfer-norm}
+d_\ell \le d, \qquad p^{md(d-1)/2} \, \ell^{b_0(d - d_\ell)} \le (Bd)^{md(p-1)/2}.
+\end{equation}
+Consequently, for any fixed $C > 0$, whenever $\ell^{b_0} \ge p^{C(p-1)}$,
+\begin{equation}
+\label{eq:transfer-list}
+\sum_{i \in \F_p} (|S_i| - 1)_+ \le (L - 1)\left(k + \frac{(L - 1)p}{8C}\right) + o(p).
+\end{equation}
+For $L = 3$, this sharpens to $3A \le p + 2k + p/(2C) + o(p)$. In particular, $C = 3$ yields full-marking degree constant $5/12 > 11/27$, and $C = 5$ yields agreement fraction $7/10 < 1/\sqrt{2}$ at limiting rate~$1/2$ (requiring $\ell \ge p^5$ when $\langle -1, \ell \rangle = \F_p^*$, and unconditionally $\ell > p^{5(p-1)/2}$ since $b_0 \ge 2$).
+\end{theorem}
+
+Our first explicit arithmetic method replaces complex bandwidth by the local $p$-adic logarithm at the unique prime above~$p$ in $\Z_p[\zeta_p]$. For any characteristic-zero solution with $n > 2D$ and each color class of size at most~$D$, reduction modulo $\pi = \zeta_p - 1$ produces a unique primitive pair $(f_0, g_0)$ over $\F_p$ of degrees $(d, d - r)$ after a target change, where $1 \le r \le d$ is the local mapping degree at infinity and $\beta$ counts canceled wrong marks.
+
+\begin{theorem}[Local logarithm Pad\'e obstruction and 60-prime certification]
+\label{thm:overlap-main}
+Let $p \ge 7$ be prime and suppose a characteristic-zero solution on $n$ marked sites has degree at most~$D$ with $g = n - 2D > 0$ and each color class of size at most~$D$. Put $\delta = d + \beta$ and $H = D - \delta$. Then there exist polynomials $A_1, B_1 \in \F_p[y]$, not both zero, with $\deg A_1 \le H$, $\deg B_1 \le H + r$, and
+\begin{equation}
+\label{eq:intro-pade}
+A_1(y) \equiv \left(\frac{\log(1 + y)}{y}\right)^r B_1(y) \pmod{y^{g + 2H + r}},
+\end{equation}
+where $g + 2H + r \le p - 1$. From~\eqref{eq:intro-pade} we deduce unconditionally for every odd prime~$p$:
+\begin{enumerate}
+  \item \emph{Unramified exponent maps ($r = 1$):} $g \le 1$, hence $2D + 1 \ge n$, and $3A \le p + 2k + 1$ for arbitrary triple overlaps.
+  \item \emph{Arbitrary ramification ($r \ge 1$):} $g \le H + r$, hence $9D \ge 4n + 2\beta - 3r$ and $15A \le 6p + 9k - 2\beta + 3r$.
+  \item \emph{Exhaustive 60-prime certification ($7 \le p \le 307$):} For every prime $7 \le p \le 307$, every partial marking of $n$ sites, and every feasible~$D$ over $\Q(\zeta_p)$, $n - 2D \le b_p$ with $b_{89} = 7$, $b_{31} = 6$, $b_{239} = b_{283} = 5$, and $b_p \le 4$ for all other 56 primes. On the full $p$-cycle, $D/p \ge 13/31 > 11/27$ for every prime in the range. At half rate $K = \lfloor p/2 \rfloor$, $k = K - 1$, $A = \lfloor \sqrt{kp - 1} \rfloor$, three fits are excluded across all overlaps for $p = 37$ and every prime $43 \le p \le 307$ ($51$ primes strictly past the Johnson bound).
+\end{enumerate}
+\end{theorem}
+
+Our second explicit arithmetic method analyzes the cubic-character coloring for primes $p \equiv 1 \pmod 3$, where nonzero exponents are colored by the three cosets of cubes in $\F_p^*$ and $0$ is placed in the cube class. Let $m = (p - 1)/2$ and define the $m \times m$ Hankel matrix $H_{ij} = \overline{\chi}(1 + i + j)$ ($0 \le i, j < m$) for a multiplicative character $\chi$ of exact order~$3$.
+
+\begin{theorem}[Effective cubic Hankel rank and finite-characteristic cubic transfer]
+\label{thm:cubic-main}
+Let $p \equiv 1 \pmod 3$ be prime and $H$ be the $m \times m$ cubic-character Hankel matrix above.
+\begin{enumerate}
+  \item \emph{Rank inequality:} In every characteristic $\ell \ne p$, $D \ge \rank_{\overline{\F}_\ell}(H) - 1$ (using an additive logarithm $\psi : \F_p^* \to \F_3$ when $\ell = 3$). In characteristic zero, $D \ge \rank_{\Q(\omega)}(H)$, and $\rank_{\Q(\omega)}(H) = (p - 1)/2 - o(p)$ asymptotically.
+  \item \emph{Effective spectral bound:} For every prime $p \equiv 1 \pmod 3$ with $p \ge 10^{28}$,
+  \[
+  \rank_{\Q(\omega)}(H) > \frac{52}{125} p > \frac{11}{27} p,
+  \]
+  and $\liminf_{p \to \infty} \rank_{\Q(\omega)}(H)/p \ge 2462/5775$ by the degree-$8$ Fej\'er moment calculation alone.
+  \item \emph{Two-embedding cubic transfer:} In any characteristic $\ell \ne 3, p$, letting $R - \Delta$ be the larger rank of the two conjugate matrices $H, \overline{H}$ modulo~$\ell$, we have $\ell^{2\Delta} \le p^{(p+2)/3}$. In particular, for every $p \ge 10^{28}$ and every $\ell \ge p^{20}$, $D > 11p/27$.
+  \item \emph{Small cubic primes ($7 \le p \le 307$):} Among all 29 cubic primes $7 \le p \le 307$, $\rank_{\Q(\omega)}(H) = m$ for 28 primes and $\rank_{\Q(\omega)}(H) = 13$ for $p = 31$. Across every characteristic $\ell \ne p$, the strict bound $D > 11p/27$ holds without exception except at $p = 31$, $\ell = 2$, $D = 12$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we exhibit two explicit finite-field counterexamples demonstrating that characteristic-zero list-decoding bounds cannot be transferred to arbitrary small characteristic without quantitative hypotheses, and we give a terminating rational certificate search converting Theorem~\ref{thm:band-main} into a computable (albeit unpriced) cutoff procedure.
+
+\begin{theorem}[Finite-field counterexamples and terminating cutoff search]
+\label{thm:counter-cutoff-main}
+The following explicit finite-field counterexamples and cutoff procedure hold:
+\begin{enumerate}
+  \item \emph{Binary cubic failure ($p = 31$, $\F_{32}$):} For the cubic coloring at $p = 31$ over $\F_{32} = \F_2[\alpha]$ ($\alpha^5 = \alpha^2 + 1$), the $10$ primitive roots $\zeta = \alpha^t$ with $t \in \{5, 9, 10, 11, 13, 18, 20, 21, 22, 26\}$ (out of~$30$) admit a degree-$12$ pair $(F, G)$ with no simultaneous roots on the cycle, violating $27D > 11p$ ($27 \cdot 12 = 324 < 341$).
+  \item \emph{Split-prime beyond-Johnson failure ($p = 53$, $\F_{107}$):} Over $\F_{107}$ with $\zeta = 4$, an unramified three-coloring on $n = 51$ sites (omitting $\{5, 48\}$) has characteristic-zero minimum degree $25$ yet admits a degree-$23$ pair $(F, G)$ over $\F_{107}$, yielding three distinct codewords $0, M_0 F, M_0 G$ of degree at most $25$ each agreeing with the majority word at $36$ sites, where $36^2 = 1296 < 1325 = 25 \cdot 53$ and $3 \cdot 36 = 108 > 53 + 2 \cdot 25 + 1$.
+  \item \emph{Terminating cutoff search:} For every rational slack $\eta \in (0, 1]$, a finite-window discrete Laplacian linear program with exact Machin-cosine rational brackets terminates in finitely many steps and outputs rational certificates proving $n - 2D < \eta p$ for all primes $p > 2L$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Summary of main theorems, quantitative conclusions, and exact scopes.}
+\label{tab:summary}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.35cm}@{}}
+\toprule
+\textbf{Regime / Question} & \textbf{Main Conclusion} & \textbf{Exact Scope} \\
+\midrule
+Three-color partial markings (Thm.~\ref{thm:band-main}) & $\min(n/2, n-v) - o(p) \le d$; $2D \ge n - o(p)$; $3A \le p + 2k + o(p)$ & All markings and $0 \le n \le p$, char.~$0$, non-effective $p_0$ \\
+Fixed list size $L \ge 2$ (Thm.~\ref{thm:higher-main}) & $\sum_i (|S_i|-1)_+ \le (L-1)k + o(p)$; $LA \le p + (L-1)k + o(p)$ & Each fixed $L \ge 2$, char.~$0$, all words and overlaps \\
+Nullity profile (Thm.~\ref{thm:higher-main}) & $\nu_p(k) = \max_W ((k+1)\dim W - \sum_i \codim_W(W \cap U_i)) + o(p)$ & Fixed $m$ and finite rational alphabet, uniform in $k < p$ \\
+General finite transfer (Thm.~\ref{thm:transfer-main}) & $p^{md(d-1)/2} \ell^{b_0(d-d_\ell)} \le (Bd)^{md(p-1)/2}$; $C=5 \Rightarrow A/p \le 7/10$ at $R=1/2$ & $\ell \ne p$ with $\ell^{b_0} \ge p^{C(p-1)}$, $b_0 = |\langle -1, \ell \rangle|$ \\
+Local logarithm ($r = 1$, general $r$) (Thm.~\ref{thm:overlap-main}) & $r=1 \Rightarrow 2D+1 \ge n$, $3A \le p+2k+1$; general $r \Rightarrow 9D \ge 4n + 2\beta - 3r$ & Unconditional for every prime $p \ge 7$, char.~$0$ \\
+Small-prime census (Thm.~\ref{thm:overlap-main}) & $n - 2D \le b_p \le 7$; full $D/p \ge 13/31 > 11/27$; $51$ primes past Johnson & All $60$ primes $7 \le p \le 307$, char.~$0$ ($211{,}572$ profiles) \\
+Cubic Hankel spectral bound (Thm.~\ref{thm:cubic-main}) & $\rank H > 52p/125 > 11p/27$; $\rank H = (p-1)/2 - o(p)$ & Cubic coloring, $p \equiv 1 \pmod 3$, $p \ge 10^{28}$ (effective) \\
+Cubic finite transfer (Thm.~\ref{thm:cubic-main}) & $\ell^{2\Delta} \le p^{(p+2)/3}$; $D > 11p/27$ for $p \ge 10^{28}$, $\ell \ge p^{20}$ & Cubic coloring; all $\ell \ne p$ checked for $7 \le p \le 307$ \\
+Explicit counterexamples (Thm.~\ref{thm:counter-cutoff-main}) & $p=31/\F_{32}$ ($D=12$, $10$ roots); $p=53/\F_{107}$ ($3$ codewords, $36$ hits) & Refutes unrestricted small-characteristic transfer \\
+Terminating cutoff search (Thm.~\ref{thm:counter-cutoff-main}) & Finite rational LP certificates for any rational slack $\eta > 0$ & Existence and termination only; no practical runtime \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=10.8cm, y=6.6cm, font=\small]
+  % Axes
+  \draw[-{Stealth[length=5pt]}, line width=0.8pt] (0,0) -- (1.06,0) node[right] {$R = k/p$};
+  \draw[-{Stealth[length=5pt]}, line width=0.8pt] (0,0) -- (0,1.06) node[above] {$A/p$};
+
+  % Subtle grid with clean non-overlapping ticks
+  \foreach \x/\lbl in {0.25/{$1/4$}, 0.5/{$1/2$}, 0.75/{$3/4$}, 1.0/{$1$}} {
+    \draw[color=rulegray, densely dotted, line width=0.45pt] (\x,0) -- (\x,1);
+    \draw[line width=0.6pt] (\x,0) -- (\x,-0.018) node[below, font=\footnotesize] {\lbl};
+  }
+  \foreach \y/\lbl in {0.25/{$1/4$}, 0.5/{$1/2$}, 0.75/{$3/4$}, 1.0/{$1$}} {
+    \draw[color=rulegray, densely dotted, line width=0.45pt] (0,\y) -- (1,\y);
+    \draw[line width=0.6pt] (0,\y) -- (-0.014,\y) node[left, font=\footnotesize] {\lbl};
+  }
+  \node[below left, font=\footnotesize] at (0,0) {$0$};
+
+  % Shaded beyond-Johnson L=3 region on (1/4, 1)
+  \fill[black!8] plot[domain=0.25:1.0, samples=80] (\x, {sqrt(\x)}) -- (1.0,1.0) -- (0.25,0.5) -- cycle;
+
+  % Singleton limit A/p = R
+  \draw[line width=0.75pt, densely dotted] (0,0) -- (1,1);
+
+  % Johnson curve sqrt(R)
+  \draw[line width=1.15pt, dashed] plot[domain=0:1, samples=120] (\x, {sqrt(\x)});
+
+  % L = 3 capacity (1 + 2R)/3
+  \draw[line width=1.2pt] (0,0.3333) -- (1,1);
+
+  % L = 5 capacity (1 + 4R)/5
+  \draw[line width=0.9pt, dash dot] (0,0.2) -- (1,1);
+
+  % Clean boxed legend in lower-right empty triangle
+  \node[draw=black!75, fill=white, rounded corners=2pt, inner sep=4.5pt, anchor=south east, font=\scriptsize, align=left] at (0.98, 0.04) {%
+    \begin{tabular}{@{}cl@{}}
+      \tikz\draw[line width=1.15pt, dashed] (0,0) -- (0.52cm,0); & Johnson $\sqrt{R}$ \\[0.12em]
+      \tikz\draw[line width=1.2pt] (0,0) -- (0.52cm,0); & $L = 3$: $(1 + 2R)/3$ \\[0.12em]
+      \tikz\draw[line width=0.9pt, dash dot] (0,0) -- (0.52cm,0); & $L = 5$: $(1 + 4R)/5$ \\[0.12em]
+      \tikz\draw[line width=0.75pt, densely dotted] (0,0) -- (0.52cm,0); & Singleton $A/p = R$
+    \end{tabular}
+  };
+
+  % Highlighted points with well-spaced callouts in open regions
+  % 1. Finite transfer (C=5): (1/2, 7/10)
+  \fill (0.5, 0.70) circle (2.2pt);
+  \draw[line width=0.55pt] (0.5, 0.70) -- (0.37, 0.90)
+    node[left, align=right, font=\scriptsize, inner sep=2pt] {Finite transfer ($C=5$):\\$(1/2, 7/10)$};
+
+  % 2. Counterexample p=53 / F_107: (25/53, 36/53)
+  \fill[white] (0.4717, 0.6792) circle (2.5pt);
+  \draw[line width=0.9pt] (0.4717, 0.6792) circle (2.5pt);
+  \draw[line width=0.55pt] (0.4717, 0.6792) -- (0.35, 0.725)
+    node[left, align=right, font=\scriptsize, inner sep=2pt] {Counterexample:\\$p=53/\F_{107}$, $(25/53, 36/53)$};
+
+  % 3. Char. 0 limit (L=3): (1/2, 2/3)
+  \fill (0.5, 0.6667) circle (2.0pt);
+  \draw[line width=0.55pt] (0.5, 0.6667) -- (0.64, 0.50)
+    node[right, align=left, font=\scriptsize, inner sep=2pt] {Char.~$0$ limit ($L=3$):\\$(1/2, 2/3)$};
+
+  % 4. Shaded region label
+  \node[font=\scriptsize, align=center] at (0.62, 0.94) {Excluded lens\\($L = 3$, char.~$0$)};
+  \draw[line width=0.45pt] (0.65, 0.885) -- (0.69, 0.815);
+\end{tikzpicture}
+\caption{Agreement fraction $A/p$ versus rate $R = k/p$ on prime cycles. The shaded lens between the Johnson curve $\sqrt{R}$ and the $L = 3$ line $(1+2R)/3$ is excluded in characteristic zero for all sufficiently large primes (Theorem~\ref{thm:band-main}), and collapses to the Singleton limit $R$ as the fixed list size~$L$ grows (Theorem~\ref{thm:higher-main}). Also shown are the $C = 5$ finite-characteristic transfer threshold $(1/2, 7/10)$ (Theorem~\ref{thm:transfer-main}) and the explicit $p = 53$ counterexample over $\F_{107}$ (Theorem~\ref{thm:counter-cutoff-main}), which lies strictly inside the shaded region.}
+\label{fig:capacity-curve}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.35cm and 0.28cm,
+  box/.style={
+    rectangle, rounded corners=2.5pt, draw=black!80, fill=tintlight,
+    line width=0.7pt, align=left, inner sep=5pt,
+    font=\scriptsize\raggedright, text width=4.68cm, minimum height=4.45cm
+  },
+  subbox/.style={
+    rectangle, rounded corners=2.5pt, draw=black!75, fill=white,
+    line width=0.65pt, align=center, inner sep=4.5pt,
+    font=\scriptsize, text width=14.9cm
+  },
+  arr/.style={-{Stealth[length=4.5pt]}, line width=0.75pt, color=black!80}
+]
+  \node[box] (p1) {
+    {\footnotesize\bfseries I. Stationary Bandwidth \& Descent}\\[0.35em]
+    $\bullet$ Affine Galois invariance $\Rightarrow$ strongly stationary limit\\[0.22em]
+    $\bullet$ Orthogonal projection columns $\Rightarrow$ band-limited $\ell^2(\Z)$ sections\\[0.22em]
+    $\bullet$ Stationary dimension, moving-grid division, meromorphic span $P(x)$\\[0.22em]
+    $\bullet$ Frantzikinakis Thm.~6.6 + $\theta$-resampling joining + nilpotent descent\\[0.22em]
+    $\Rightarrow$ Full capacity for all $L \ge 2$, nullity profile~\eqref{eq:higher-nullity}, cutoff LP
+  };
+
+  \node[box, right=of p1] (p2) {
+    {\footnotesize\bfseries II. Local Logarithm \& Pad\'e Rigidity}\\[0.35em]
+    $\bullet$ Local uniformizer $t \equiv \pi \pmod{\pi^2}$ at the unique prime above~$p$\\[0.22em]
+    $\bullet$ Diagonal Pad\'e congruence $A_1 \equiv (\log(1+y)/y)^r B_1 \pmod{y^{g+2H+r}}$\\[0.22em]
+    $\bullet$ Cauchy determinant ($r=1$) $\Rightarrow 2D+1 \ge n$; doubling $\Rightarrow 9D \ge 4n+2\beta-3r$\\[0.22em]
+    $\bullet$ Char.-$p$ rigidity + normal-index orthogonal polynomials\\[0.22em]
+    $\Rightarrow$ All $60$ primes $7 \le p \le 307$: $D/p \ge 13/31$, $51$ primes past Johnson
+  };
+
+  \node[box, right=of p2] (p3) {
+    {\footnotesize\bfseries III. Cubic Spectral \& Norm Transfers}\\[0.35em]
+    $\bullet$ $M = SD^*SD$ and Fej\'er-$9$ atom bound for cubic Hankel $H$\\[0.22em]
+    $\bullet$ Jackson smoothing ($n=2048$) + parity separation + Weil bound\\[0.22em]
+    $\bullet$ Exact moments $b_3=2/15$, $b_6=1286/5775 \Rightarrow \rank H > 52p/125$ ($p \ge 10^{28}$)\\[0.22em]
+    $\bullet$ Frobenius-orbit and two-embedding norm transfers ($\ell \ge p^{20}$)\\[0.22em]
+    $\Rightarrow$ Sharp contrast with $p=31/\F_{32}$ and $p=53/\F_{107}$ counterexamples
+  };
+
+  \node[subbox, below=0.38cm of p2] (bot) {
+    {\bfseries Machine-Verified Foundation (Section~\ref{sec:verification}):} $36$ zero-axiom Lean~4 kernel declarations (\texttt{Certificates.lean}, \texttt{leanchecker} verified) + exact rational Python controls ($211{,}572$ Pad\'e profiles, $158{,}550$ orthogonal polynomials, $29$ cubic primes, finite counterexamples)
+  };
+
+  \draw[arr] (p1.south) -- ($(bot.north -| p1.south)$);
+  \draw[arr] (p2.south) -- (bot.north);
+  \draw[arr] (p3.south) -- ($(bot.north -| p3.south)$);
+\end{tikzpicture}
+\caption{Proof architecture linking the three independent methods of this paper and their shared machine-verified foundation.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Relationship to companion work and honest scope boundaries}
+\label{subsec:scope}
+
+The theorems proved here are strictly complementary to our companion monograph~\cite{Hertner2026BeyondJohnson}, which approaches three-message prime-cycle list decoding through nonlinear differential equations, cubic-discriminant elimination, reduced sextic Wronskians, and Galois-averaged window-$5$ character sums. That companion paper establishes an unconditional, completely effective lower bound $172 D_{\min} \ge 65p - 70$ ($D_{\min}/p \ge 65/172 \approx 0.3779$) valid across \emph{every} prime $p \ge 5$ with zero exceptions and no intermediate prime gap, together with a sharp $11/27$ obstruction for smooth triples on $S^1$. By contrast, the present paper establishes the sharp asymptotic constant $D/p \ge 1/2 - o(1)$ in characteristic zero for every fixed list size~$L \ge 2$, determines the full nullity profile~\eqref{eq:higher-nullity}, certifies $D/p \ge 13/31 > 11/27$ across $7 \le p \le 307$, proves the effective spectral bound $52p/125$ for the cubic-character matrix at $p \ge 10^{28}$, and exhibits explicit finite-field counterexamples.
+
+To keep the scientific record completely transparent, we highlight four explicit scope boundaries of the results proved in this paper:
+\begin{enumerate}
+  \item \emph{Characteristic zero and large finite characteristic:} Theorems~\ref{thm:band-main} and~\ref{thm:higher-main} hold in characteristic zero, and Theorem~\ref{thm:transfer-main} transfers them to characteristic $\ell \ne p$ only under the quantitative hypothesis $\ell^{b_0} \ge p^{C(p-1)}$ (which is polynomial $\ell \ge p^C$ when $\langle -1, \ell \rangle = \F_p^*$, and exponential for split primes $\ell \equiv 1 \pmod p$). The open problem of list-decoding capacity over small finite fields $\F_q$ with $q = \operatorname{poly}(p)$ and small characteristic~$\ell$ remains open, as underscored by Theorem~\ref{thm:counter-cutoff-main}.
+  \item \emph{Non-effective starting prime for arbitrary markings:} Compactness and Frantzikinakis's structure theorem produce no explicit threshold $p_0(\eta)$ in Theorems~\ref{thm:band-main} and~\ref{thm:higher-main}. Section~\ref{sec:cutoff} gives a terminating rational search for $p_0(\eta)$ without a practical complexity bound.
+  \item \emph{Intermediate prime gap in the effective cubic bound:} Theorem~\ref{thm:cubic-main} certifies all 29 cubic primes $7 \le p \le 307$ and gives $\rank H > 52p/125$ for $p \ge 10^{28}$, leaving the intermediate range $307 < p < 10^{28}$ unclosed for that specialized bound (whereas~\cite{Hertner2026BeyondJohnson} closes all $p \ge 5$ at the weaker universal slope $65/172$).
+  \item \emph{Combinatorial bounds only, and exact formalization boundary:} All list-decoding bounds here are combinatorial and yield no polynomial-time decoding algorithm. The $36$ zero-axiom Lean~4 declarations in \texttt{Certificates.lean} certify explicit modular Hankel witnesses, abstract kernel implications, finite counterexamples, and cleared-denominator rational inequalities; the analytic proofs, local logarithm reduction, and $211{,}572$-profile Python sweep are mathematical and exact-rational proofs rather than end-to-end Lean formalizations (Section~\ref{sec:verification}).
+\end{enumerate}
+
+%=============================================================================
+\section{Three-Message Capacity via Band-Limited Uniqueness and Pro-Nilsystem Descent}
+\label{sec:band}
+%=============================================================================
+
+We begin with the self-contained proof of Theorem~\ref{thm:band-main}. Treating the three-message case ($m = 2$) first exposes the geometric heartbeat of the entire method: an analytic separation property for band-limited pairs on $\Z$ interacts with affine Galois invariance and Frantzikinakis's decomposition of strongly stationary systems to force constancy of a predicted projective direction.
+
+\subsection{Reduction from distinct messages to the homogeneous minimum}
+
+Fix an odd prime~$p$ and a partial three-coloring of $n$ sites $\zeta_p^j$ ($0 \le n \le p$) by the three rational lines $L_1 : F = 0$, $L_2 : G = 0$, and $L_3 : F - G = 0$ in $\C^2$, with $v = \max_{1 \le c \le 3} n_c$. Recall that $d$ is the least degree cap of a nonzero pair $(F, G)$ over $\Q(\zeta_p)$ satisfying these marks (allowing simultaneous vanishing and constant projective ratio). Since the degree-feasibility system has entries in $\Q(\zeta_p)$, extending scalars to~$\C$ leaves matrix ranks and hence~$d$ unchanged.
+
+The elementary upper bound $d \le \min(\lfloor n/2 \rfloor, n - v)$ holds for every marking: at cap $\lfloor n/2 \rfloor$ there are $2\lfloor n/2 \rfloor + 2 > n$ unknown coefficients for $n$ homogeneous linear equations, and taking a constant direction in the largest color class multiplied by $\prod (X - \zeta_p^j)$ over the $n - v$ sites outside that class gives a nonzero solution of degree $n - v$.
+
+To deduce~\eqref{eq:band-D} from~\eqref{eq:band-d}, suppose $(F, G)$ has degree at most~$D$ with $F, G, F - G$ all nonzero. Root counting on the largest color class yields $D \ge v$, while minimality yields $D \ge d$. Combining this with~\eqref{eq:band-d} gives
+\[
+D \ge \max\!\big(\min(n/2, n - v) - o(p),\, v\big)
+  = \min\!\big(\max(n/2, v),\, \max(n - v, v)\big) - o(p)
+  \ge \frac{n}{2} - o(p),
+\]
+uniformly over $0 \le n \le p$. Notice that the error term is normalized by~$p$, so a relative estimate in~$n$ requires positive mark density, while~\eqref{eq:band-D} itself holds uniformly without any lower bound on $n/p$.
+
+\subsection{Analytic uniqueness and prediction separation}
+
+For $0 < r < 1/2$, let $H_r \subset \ell^2(\Z)^2$ denote the Hilbert space of square-summable pairs $(f, g)$ whose componentwise Fourier transforms $\widehat{f}(t) = \sum_{n \in \Z} f(n) e^{-2\pi i n t}$ are supported in $[0, r] \subset \R/\Z$. Each component admits the entire extension
+\[
+f(z) = \int_0^r e^{2\pi i t z} \widehat{f}(t)\,dt, \qquad z \in \C.
+\]
+Multiplying by the centering factor $e^{-\pi i r z}$ shifts the frequency interval to $[-r/2, r/2]$, so Cauchy-Schwarz yields $|e^{-\pi i r z} f(z)| \le \sqrt{r}\,\|\widehat{f}\|_2 \, e^{\pi r |\Im z|}$. For any two pairs $(f_1, g_1), (f_2, g_2) \in H_r$, their centered Wronskian determinant
+\[
+W_c(z) = e^{-2\pi i r z}\big(f_1(z) g_2(z) - g_1(z) f_2(z)\big)
+\]
+is entire, has the same zeros as $W = f_1 g_2 - g_1 f_2$, and satisfies $|W_c(z)| \le C e^{\pi b |\Im z|}$ with $b = 2r$.
+
+\begin{lemma}[Symmetric zero-density bound]
+\label{lem:jensen}
+Let $h$ be a nonzero entire function satisfying $|h(z)| \le C e^{\pi b |\Im z|}$ for constants $C > 0$ and $b > 0$. Then the integer zero set $\{n \in \Z : h(n) = 0\}$ has lower symmetric density
+\[
+\liminf_{N \to \infty} \frac{|\{n \in \Z \cap [-N, N] : h(n) = 0\}|}{2N + 1} \le b.
+\]
+\end{lemma}
+
+\begin{proof}
+Pick a real point $x_0 \in \R$ with $h(x_0) \ne 0$. Let $n(x_0, t)$ count the zeros of~$h$ (with multiplicity) in the open disk $|z - x_0| < t$. Applying Jensen's formula on the disk of radius $L > 0$ centered at~$x_0$ gives
+\begin{align*}
+\int_0^L \frac{n(x_0, t)}{t}\,dt + \log |h(x_0)|
+  &= \frac{1}{2\pi} \int_0^{2\pi} \log |h(x_0 + L e^{i\theta})|\,d\theta \\
+  &\le \log C + \pi b L \cdot \frac{1}{2\pi} \int_0^{2\pi} |\sin \theta|\,d\theta
+  = \log C + 2bL,
+\end{align*}
+using $\frac{1}{2\pi}\int_0^{2\pi} |\sin \theta|\,d\theta = 2/\pi$. Suppose for contradiction that the integer zeros of~$h$ have lower symmetric density strictly greater than $a' > a > b$. Moving the center from~$0$ to~$x_0$ omits at most $2\lceil |x_0| \rceil + 1 = O(1)$ integer zeros in $[-t, t]$, so there exists $T_0 > 0$ such that $n(x_0, t) \ge 2a't - O(1) \ge 2at$ for all $t \ge T_0$. Integrating from $T_0$ to~$L$ yields $\int_0^L n(x_0, t)/t\,dt \ge 2a(L - T_0)$, contradicting $\le 2bL + O(1)$ as $L \to \infty$.
+\end{proof}
+
+Now consider a marked sequence $X \in \{0, 1, 2, 3\}^{\Z}$, where $0$ denotes a blank site and $c \in \{1, 2, 3\}$ imposes the line $L_c$. We say $(f, g) \in H_r$ \emph{satisfies} $X$ if $(f(i), g(i)) \in L_{X(i)}$ whenever $X(i) \in \{1, 2, 3\}$.
+
+\begin{lemma}[Unambiguous prediction and separation]
+\label{lem:band-sep}
+Let $0 < r < 1/2$, and suppose a marked sequence $X^{(1)}$ has active sites $\{i \in \Z : X^{(1)}(i) \ne 0\}$ of lower symmetric density $\alpha > 2r$ and admits a nonzero pair $(f_1, g_1) \in H_r$.
+\begin{enumerate}
+  \item For every nonzero $(f_2, g_2) \in H_r$ satisfying a marked sequence $X^{(2)}$ that disagrees with $X^{(1)}$ on a set of upper symmetric density strictly less than $\alpha - 2r$, the determinant $f_1 g_2 - g_1 f_2$ vanishes identically.
+  \item In particular, for any single $X$ admitting a nonzero $(f, g) \in H_r$, defining the \emph{prediction} $Y(i) \in \{1, 2, 3, *\}$ at each $i \in \Z$ by letting $m = \min(\ord_i f, \ord_i g) \ge 0$, taking the projective line spanned by $(f^{(m)}(i), g^{(m)}(i)) \in \C^2 \setminus \{0\}$, and coding $L_1, L_2, L_3$ as $1, 2, 3$ and every other projective line as~$*$, yields a sequence $Y$ independent of the choice of nonzero $(f, g) \in H_r$.
+  \item Moreover, if two marked sequences $X^{(1)}, X^{(2)}$ (with active lower density $\alpha > 2r$ in $X^{(1)}$) admit nonzero pairs in $H_r$ whose prediction sequences $Y^{(1)}, Y^{(2)}$ disagree on a set of upper symmetric density strictly less than $\alpha - 2r$, then $Y^{(1)} = Y^{(2)}$ identically.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), at every active site $i$ of $X^{(1)}$ where $X^{(1)}(i) = X^{(2)}(i)$, both vectors $(f_1(i), g_1(i))$ and $(f_2(i), g_2(i))$ lie in the same one-dimensional line $L_{X^{(1)}(i)}$, so $W(i) = f_1(i) g_2(i) - g_1(i) f_2(i) = 0$. The set of such sites has lower symmetric density strictly greater than $\alpha - (\alpha - 2r) = 2r$, so Lemma~\ref{lem:jensen} applied to $W_c$ forces $W \equiv 0$.
+
+For~(2), applying~(1) to $X^{(2)} = X^{(1)}$ gives $f_1 g_2 - g_1 f_2 \equiv 0$. Writing $(f_k, g_k) = (z - i)^{m_k} (\tilde{f}_k, \tilde{g}_k)$ with $(\tilde{f}_k(i), \tilde{g}_k(i)) \ne (0, 0)$ and canceling $(z - i)^{m_1 + m_2}$ in the integral domain of entire functions shows that $(\tilde{f}_1(i), \tilde{g}_1(i))$ and $(\tilde{f}_2(i), \tilde{g}_2(i))$ span the same projective line.
+
+For~(3), take any active site $i$ of $X^{(1)}$ where $Y^{(1)}(i) = Y^{(2)}(i)$. If either $(f_1(i), g_1(i)) = (0, 0)$ or $(f_2(i), g_2(i)) = (0, 0)$, then $W(i) = 0$ immediately. Otherwise both $m_1 = 0$ and $m_2 = 0$; since $i$ is active in $X^{(1)}$, $(f_1(i), g_1(i)) \in L_{X^{(1)}(i)} \setminus \{0\}$, so $Y^{(1)}(i) = X^{(1)}(i) \in \{1, 2, 3\}$ (never~$*$). Equality $Y^{(2)}(i) = Y^{(1)}(i)$ with $m_2 = 0$ then forces $(f_2(i), g_2(i)) \in L_{X^{(1)}(i)}$, so again $W(i) = 0$. Note in particular that agreement of two fourth symbols $Y^{(1)}(i) = Y^{(2)}(i) = *$ at an active site of $X^{(1)}$ forces $(f_1(i), g_1(i)) = (0, 0)$ and hence $W(i) = 0$. Thus $W$ vanishes at lower symmetric density strictly greater than $2r$, forcing $W \equiv 0$ by Lemma~\ref{lem:jensen}, and therefore $Y^{(1)} = Y^{(2)}$ identically by~(2).
+\end{proof}
+
+\subsection{Affine Galois invariance and band-limited projection columns}
+
+Suppose for contradiction that~\eqref{eq:band-d} fails by a positive fraction along an infinite sequence of primes~$p$. Passing to a subsequence, we may assume
+\[
+\frac{d}{p} \to d_*, \qquad \frac{n}{p} \to \alpha, \qquad \frac{v}{p} \to v_*, \qquad \frac{n_c}{p} \to \alpha_c \quad (c = 1, 2, 3),
+\]
+with $d_* < \min(\alpha/2, \alpha - v_*)$ and $\alpha_0 = 1 - \alpha$ for the blank proportion. Fix a bandwidth $r$ satisfying
+\[
+d_* < r < \min(\alpha/2,\, \alpha - v_*).
+\]
+
+For each prime $p$ in the subsequence, choose $(a, b) \in \F_p^* \times \F_p$ uniformly at random and form the periodic sequence $X^{(p)}_i = \mathrm{mark}_p(b + a i \bmod p)$ for $i \in \Z$. Since the alphabet $\{0, 1, 2, 3\}$ is finite, a diagonal subsequence converges in finite-dimensional cylinder distributions to a stationary process $X = (X_i)_{i \in \Z}$ on $\Omega = \{0, 1, 2, 3\}^{\Z}$.
+
+\begin{lemma}[Strong stationarity and exact ray frequencies]
+\label{lem:strong-stat}
+The limiting process $X$ is shift-invariant and invariant under every stride map $i \mapsto k i$ ($k \in \N_{>0}$), i.e.\ strongly stationary in the sense of~\cite{Frantzikinakis2004}. Moreover, for every $c \in \{0, 1, 2, 3\}$, the frequencies of~$c$ along both the forward ray $i \ge 0$ and the backward ray $i < 0$ converge almost surely to $\alpha_c$.
+\end{lemma}
+
+\begin{proof}
+For each fixed $k \in \N_{>0}$ and every $p > k$, the map $(a, b) \mapsto (ka, b)$ is a bijection on $\F_p^* \times \F_p$, so the law of $(X^{(p)}_{ki})_{i \in \Z}$ equals that of $(X^{(p)}_i)_{i \in \Z}$. Passing to cylinder limits preserves shift and stride invariance.
+
+For any two distinct indices $i \ne j$ and $p > |i - j|$, $(a, b) \mapsto (b + ai, b + aj)$ is a bijection onto $\{(u, v) \in \F_p^2 : u \ne v\}$, so $(X^{(p)}_i, X^{(p)}_j)$ is sampled uniformly without replacement from the $p$ sites. In the limit $p \to \infty$, $X_i$ and $X_j$ are pairwise independent with $\Prob[X_i = c] = \alpha_c$. Letting $S_N = \sum_{i=0}^{N-1} \mathbf{1}_{X_i = c}$, pairwise independence gives $\mathrm{Var}(S_N / N) = \alpha_c(1 - \alpha_c)/N \le 1/(4N)$. Along the squares $N = j^2$, Chebyshev's inequality yields $\Prob[|S_{j^2}/j^2 - \alpha_c| > \varepsilon] \le 1/(4\varepsilon^2 j^2)$, which is summable in~$j$. By Borel-Cantelli, $S_{j^2}/j^2 \to \alpha_c$ almost surely; monotonicity of $S_N$ between consecutive squares $j^2 \le N < (j+1)^2$ then forces $S_N / N \to \alpha_c$ almost surely, without assuming ergodicity of~$X$. The backward ray follows identically.
+\end{proof}
+
+Crucially, every affine reindexing $j = b + ai$ preserves the existence of a degree-$d$ solution over $\Q(\zeta_p)$: if $(F, G)$ satisfies the original marks at $\zeta_p^j$, applying the Galois automorphism $\sigma_{a^{-1}} : \zeta_p \mapsto \zeta_p^{a^{-1}}$ to the equations $(F(\zeta_p^{b+ai}), G(\zeta_p^{b+ai})) \in L_{\mathrm{mark}_p(b+ai)}$ is valid because all three lines $L_1, L_2, L_3$ are defined over~$\Q$, and rescaling the variable $X \mapsto \zeta_p^{b/a} X$ leaves the degree cap~$d$ and nonzeroness unchanged.
+
+For each realization of $(a, b)$, let $V_{a,b}^{(p)} \subset \C^p \oplus \C^p$ (endowed with counting inner product) denote the subspace of sample vectors of complex pairs $(F, G)$ of degree at most $M_p = \lfloor r p \rfloor$ satisfying the reindexed marks. Multiplying a nonzero degree-$d$ pair by $1, X, \dots, X^{M_p - d}$ produces $M_p - d + 1$ linearly independent pairs, whose sample vectors are linearly independent by injectivity of polynomial evaluation for degree $< p$. Thus $\dim V_{a,b}^{(p)} \ge M_p - d + 1$.
+
+Let $P^{(p)}$ be the orthogonal projection onto $V_{a,b}^{(p)}$ in $\C^p \oplus \C^p$. Choose a coordinate $\iota \in \{1, 2\}$ uniformly at random independently of $(a, b)$, and consider the $(0, \iota)$-column $v^{(p)}$ of $P^{(p)}$. By translation invariance of the uniform affine distribution,
+\[
+\E\!\left[v^{(p)}_\iota(0)\right] = \E\!\left[P^{(p)}_{(0,\iota),(0,\iota)}\right] = \frac{\E[\dim V_{a,b}^{(p)}]}{2p} \ge \frac{\lfloor rp \rfloor - d + 1}{2p} \to \frac{r - d_*}{2} > 0,
+\]
+and $\|v^{(p)}\|_2^2 = v^{(p)}_\iota(0) \le 1$. Center the $p$ cyclic indices in $[-(p-1)/2, (p-1)/2]$ and extend $v^{(p)}$ by zero outside this interval. Since each coordinate lies in the closed unit disk and $\Omega$ is compact, passing to a joint subsequential weak limit yields a random pair $(X, v)$ with $v \in \ell^2(\Z)^2$, $\|v\|_2^2 \le 1$, $\E[v_\iota(0)] \ge (r - d_*)/2 > 0$, and $v$ satisfying every local marking equation of~$X$. In particular, $\Prob[v \ne 0] > 0$.
+
+\begin{lemma}[Band-limiting with zero wrap-around]
+\label{lem:band-limit}
+Almost surely, the limiting vector $v$ belongs to $H_r$, i.e.\ $v = B_r v$, where $(B_r w)(s) = \sum_{u \in \Z} K(s - u) w(u)$ with $K(m) = \int_0^r e^{2\pi i m t}\,dt$.
+\end{lemma}
+
+\begin{proof}
+Before the limit, every vector in $V_{a,b}^{(p)}$ is fixed by the discrete Fourier projection $B_r^{(p)}$ onto frequencies $0, 1, \dots, M_p$, whose kernel is $K_p(m) = \frac{1}{p} \sum_{k=0}^{M_p} e^{2\pi i k m / p}$. For each fixed $m \in \Z$, $K_p(m) \to K(m)$ by Riemann sums. For centered nonzero offsets $m \in [-(p-1)/2, (p-1)/2] \setminus \{0\}$, summing the geometric series and applying the chord bound $|\sin(\pi |m|/p)| \ge 2|m|/p$ gives
+\[
+|K_p(m)| = \frac{|\sin(\pi (M_p + 1) m / p)|}{p |\sin(\pi m / p)|} \le \frac{1}{2|m|}.
+\]
+Fix an output site $s \in \Z$ and a cutoff $L > |s|$. Once $p > 2(L + |s|) + 1$, cyclic distance at most~$L$ from~$s$ coincides identically with $|s - u| \le L$ in~$\Z$ with zero wrap-around, and Cauchy-Schwarz against $\|v^{(p)}\|_2 \le 1$ bounds the omitted cyclic tail by
+\[
+\left| v^{(p)}(s) - \sum_{|s - u| \le L} K_p(s - u) v^{(p)}(u) \right|
+  \le \left( \sum_{j > L} 2 \cdot \frac{1}{(2j)^2} \right)^{1/2}
+  = \left( \sum_{j > L} \frac{1}{2j^2} \right)^{1/2},
+\]
+uniformly in~$p$. Passing first to the subsequential limit $p \to \infty$ gives $|v(s) - \sum_{|s-u| \le L} K(s-u) v(u)| \le (\sum_{j > L} 1/(2j^2))^{1/2}$ almost surely for every $L > |s|$. Sending $L \to \infty$ yields $v(s) = (B_r v)(s)$ for every $s \in \Z$ almost surely.
+\end{proof}
+
+Hence under the stationary law of~$X$ alone, the event that $X$ admits a nonzero pair in $H_r$ has strictly positive probability. (The auxiliary column $v$ need not itself be stationary.)
+
+\subsection{Strongly stationary structure, finite-stage reduction, and nilpotent descent}
+
+The symbol space $\Omega = \{0, 1, 2, 3\}^{\Z}$ is a compact metrizable (hence standard Borel / Lebesgue) space. By Lemma~\ref{lem:strong-stat}, the shift system $(\Omega, \mu, T)$ is strongly stationary with respect to the coordinate-zero $\sigma$-algebra. We invoke Theorem~6.6 of N.~Frantzikinakis~\cite{Frantzikinakis2004} (numbering of \texttt{arXiv:math/0403453v1}): almost every shift-ergodic component of a strongly stationary system is measurably isomorphic to the direct product of a Bernoulli system and a totally ergodic inverse limit of nilsystems (a pro-nilsystem). Here a nilsystem is a homogeneous space $G/\Gamma$ with $G$ a separable, locally compact (not necessarily connected) nilpotent Lie group, $\Gamma \subset G$ a discrete cocompact subgroup, rotation $T_a(x\Gamma) = (ax)\Gamma$, and Haar probability measure $m_{G/\Gamma}$. Because $G$ is nilpotent, $\Ad(g)$ is unipotent on its Lie algebra $\mathfrak{g}$ for every $g \in G$, so $G$ is unimodular and $m_{G/\Gamma}$ is left-$G$-invariant even when $G$ is disconnected.
+
+\begin{lemma}[Borel measurability of existence and predictions]
+\label{lem:band-meas}
+The event $E_{\mathrm{ex}} = \{\omega \in \Omega : \text{$\omega$ admits a nonzero pair in $H_r$}\}$ is Borel and shift-invariant. On the Borel set where $E_{\mathrm{ex}}$ holds and the active lower symmetric density exceeds~$2r$, each prediction coordinate $\omega \mapsto Y_i(\omega)$ is Borel measurable and shift-equivariant.
+\end{lemma}
+
+\begin{proof}
+Let $B_1 \subset H_r$ be the closed unit ball equipped with the weak topology, which is compact and metrizable. For every $m \in \Z$ and every $k \ge 0$, the site evaluation $v \mapsto v(m)$ and derivative evaluation $v \mapsto v^{(k)}(m)$ are weakly continuous linear functionals on~$H_r$ by the Fourier integral representation. For fixed $i \in \Z$, coordinate $\iota \in \{1, 2\}$, and integer $j \ge 1$, the subset
+\[
+K_{i,\iota,j} = \{ (\omega, v) \in \Omega \times B_1 : \text{$v$ satisfies $\omega$ and $|v_\iota(i)| \ge 1/j$} \}
+\]
+is closed in the compact space $\Omega \times B_1$, hence compact. The image of each such compact set under projection onto $\Omega$ is compact (hence Borel), and $E_{\mathrm{ex}} = \bigcup_{i,\iota,j} \pi_\Omega(K_{i,\iota,j})$ is Borel. Similarly, testing whether $Y_i(\omega)$ equals a distinguished line $L_c$ is the countable union over common vanishing order $m \ge 0$ and $j \ge 1$ of the compact projections of pairs $(\omega, v) \in \Omega \times B_1$ satisfying $\omega$, vanishing to order at least~$m$ at~$i$, having $\|(f^{(m)}(i), g^{(m)}(i))\| \ge 1/j$, and lying in $L_c$. Shift invariance of $E_{\mathrm{ex}}$ and equivariance $Y_{i+1}(\omega) = Y_i(T\omega)$ follow directly from translating entire extensions.
+\end{proof}
+
+By Lemma~\ref{lem:strong-stat}, Lemma~\ref{lem:band-limit}, and Frantzikinakis's theorem, there exists a shift-ergodic component $(\Omega, \mu_0, T)$ on which $E_{\mathrm{ex}}$ holds $\mu_0$-almost surely, all ray symbol frequencies equal $\alpha_c$ $\mu_0$-almost surely, and $(\Omega, \mu_0, T)$ is isomorphic to $B \times Z$, where $B$ is a two-sided i.i.d.\ Bernoulli shift and $Z = \varprojlim Z_j$ is a totally ergodic inverse limit of nilsystems $Z_j$ (either factor may be trivial). Work on this component henceforth and set $\Delta = \alpha - 2r > 0$. By Lemma~\ref{lem:band-sep}, there is a common Borel full-measure set $\mathcal{G}_0$ on which both separation statements hold deterministically for \emph{every} pair $(\omega_1, \omega_2) \in \mathcal{G}_0 \times \mathcal{G}_0$.
+
+\paragraph{Finite-stage reduction.}
+Since finite-stage cylinder functions generate the product $\sigma$-algebra of $B \times Z$, approximate $X_0$ within error probability strictly less than $\Delta/4$ by a finite-valued function $\widetilde{X}_0$ depending only on a single finite-stage nilsystem factor $Z_j$ and a finite block $(B_k)_{|k| \le M}$ of the Bernoulli factor. By the Birkhoff ergodic theorem, on a full-measure Borel subset $\mathcal{G}_1 \subseteq \mathcal{G}_0$, the symmetric error density between $(X_i)$ and $(\widetilde{X}_i)$ is strictly less than $\Delta/4$. If two points $\omega_1, \omega_2 \in \mathcal{G}_1$ share the same $Z_j$-coordinate and agree on $B_k$ for all $|k| > L$, then their $\widetilde{X}$-names agree outside $[-L - M, L + M]$, so their $X$-names disagree at upper symmetric density strictly less than $\Delta/2 < \Delta$. Lemma~\ref{lem:band-sep}(1) then forces $Y_0(\omega_1) = Y_0(\omega_2)$.
+
+For each $L \ge 1$, form the relatively independent self-joining of $\mu_0$ over $\mathcal{C}_L = \sigma(Z_j, (B_k)_{|k| > L})$. Both marginals equal $\mu_0$, so almost every pair $(\omega_1, \omega_2)$ lies in $\mathcal{G}_1 \times \mathcal{G}_1$ and satisfies $Y_0(\omega_1) = Y_0(\omega_2)$. Conditional independence given $\mathcal{C}_L$ therefore forces the conditional law of $Y_0$ given $\mathcal{C}_L$ to be a point mass almost surely, so $Y_0$ is $\mathcal{C}_L$-measurable modulo null sets for every $L \ge 1$. Already at $L = 1$, $Y_0$ is measurable with respect to $\sigma(Z_j, B)$; taking $L \ge M$ shows that $(Y_0, Z_j)$ is independent of $(B_k)_{|k| \le M}$ for every $M$, hence independent of $\sigma(B)$ by the $\pi$-$\lambda$ theorem. Thus $Y_0$ is $\sigma(Z_j)$-measurable modulo null sets.
+
+Consequently, writing $Z_j = G/\Gamma$ with $Tz = az$, there is a Borel function $f : Z_j \to \{1, 2, 3, *\}$ such that $Y_i(\omega) = f(T^i \pi_j(\omega))$ for all $i \in \Z$ on a full-measure Borel set $\mathcal{G}_2 \subseteq \mathcal{G}_1$. Disintegrating $\mu_0$ over the Haar probability $m_{Z_j}$ via $\mu_0 = \int_{Z_j} \mu_{z_0}\,dm_{Z_j}(z_0)$, the set
+\[
+Z_j^{\mathrm{good}} = \{ z_0 \in Z_j : \mu_{z_0}(\mathcal{G}_2) = 1 \}
+\]
+is a Borel full-measure subset of $Z_j$ of base points admitting lifts in $\mathcal{G}_2$. By Lemma~\ref{lem:band-sep}(3), for \emph{every} pair $z_1, z_2 \in Z_j^{\mathrm{good}}$ whose $f$-names $(f(T^i z_1))$ and $(f(T^i z_2))$ disagree at upper symmetric density strictly less than $\Delta$, the two $f$-names are identical.
+
+\paragraph{Nilpotent descent.}
+Let $G^\circ$ be the identity component of $G$, and define the descending central series $H_0 = G^\circ$, $H_{k+1} = [G, H_k]$ (the subgroup generated by commutators $[g, h] = ghg^{-1}h^{-1}$ with $g \in G$, $h \in H_k$). Each $H_k$ is connected in the subspace topology inherited from~$G$: for each fixed $g \in G$, the image $[g, H_k]$ of the connected space $H_k$ is connected and contains~$1$, and the union of finite products of these symmetric connected generators containing~$1$ is connected. Nilpotence of~$G$ terminates the series at $H_s = \{1\}$.
+
+We prove by downward induction on~$k$ that for every $u \in H_k$, $f(uz) = f(z)$ for $m_{Z_j}$-almost every $z \in Z_j$. Assume this holds for $H_{k+1}$, and fix $u \in H_k$. For every $i \in \Z$, the commutator $[a^i, u] = a^i u a^{-i} u^{-1}$ lies in $H_{k+1}$, and $T^i u z = [a^i, u] u T^i z$. Intersecting countably many full-measure sets gives $f(T^i u z) = f(u T^i z)$ simultaneously for all $i \in \Z$ for almost every~$z$. By ergodicity of $(Z_j, m_{Z_j}, T)$, the symmetric disagreement density between the $f$-names of $uz$ and $z$ equals $m_{Z_j}\{w : f(uw) \ne f(w)\}$ for almost every~$z$. Approximating the finitely many level-set indicators of~$f$ by continuous functions on compact $Z_j$ shows that left translation is continuous in $L^1(Z_j, m_{Z_j})$, so there exists an open neighborhood $U_0$ of~$1$ in~$G$ such that $m_{Z_j}\{w : f(uw) \ne f(w)\} < \Delta$ for every $u \in U_0$.
+
+Because $m_{Z_j}$ is left-$G$-invariant, for every $u \in U_0 \cap H_k$ the set of $z \in Z_j^{\mathrm{good}} \cap u^{-1} Z_j^{\mathrm{good}}$ for which the $f$-names of $uz$ and $z$ coincide with the shifted disagreements and have disagreement density $m_{Z_j}\{f(uw) \ne f(w)\} < \Delta$ has full measure. By separation on $Z_j^{\mathrm{good}}$, $f(uz) = f(z)$ almost everywhere for every $u \in U_0 \cap H_k$. The subgroup generated by the subspace-open neighborhood $U_0 \cap H_k$ is both open and closed in the connected space $H_k$ (even if $H_k$ is not closed in~$G$), hence equals $H_k$. Thus $f(uz) = f(z)$ almost everywhere for every $u \in H_k$, completing the induction down to $H_0 = G^\circ$.
+
+The $G^\circ$-orbits on $Z_j = G/\Gamma$ are open, hence form a finite partition of compact $Z_j$ permuted by~$T$. Total ergodicity of $Z_j$ (inherited from~$Z$) forces there to be a single $G^\circ$-orbit. Integrating the almost-everywhere $G^\circ$-invariance against a strictly positive integrable density on Haar measure of~$G^\circ$ and applying Fubini shows that $f$ is constant almost everywhere (each pushforward of Haar measure on $G^\circ$ to $Z_j$ is equivalent to $m_{Z_j}$ because the stabilizers are discrete). Thus $Y$ is a constant symbol $y_0 \in \{1, 2, 3, *\}$ along almost every trajectory.
+
+\subsection{Contradiction and proof of Theorem~\ref{thm:band-main}}
+
+On a typical realization $\omega$ with constant prediction $Y \equiv y_0$ and nonzero band-limited pair $(f, g) \in H_r$, consider the set of active sites whose prescribed line differs from $y_0$. If $y_0 \in \{1, 2, 3\}$, this set has density $\alpha - \alpha_{y_0} \ge \alpha - v_*$; if $y_0 = *$, every active site differs from $y_0$, giving density $\alpha \ge \alpha - v_*$. At every such site~$i$, $(f(i), g(i))$ must be $(0, 0)$ (otherwise its projective line would equal the prescribed line $L_{X(i)} \ne y_0$). Hence a nonzero component of $(f, g)$ vanishes at symmetric density at least $\alpha - v_* > r$, contradicting Lemma~\ref{lem:jensen} with $b = r$. This proves~\eqref{eq:band-d} and~\eqref{eq:band-D}.
+
+Finally, let $h_1, h_2, h_3$ be three distinct polynomials of degree at most $k < p$ each agreeing with a received word~$w$ on at least $A$ sites of the $p$-cycle. Let $s$ count sites where all three agree with~$w$, and let $n$ count sites where exactly two agree with~$w$. Counting hits across all $p$ sites gives
+\[
+3A \le 3s + 2n + (p - s - n) = p + n + 2s.
+\]
+Let $M(X) = \prod (X - \zeta_p^j)$ over the $s$ triple-hit sites, and set $F = (h_1 - h_3)/M$ and $G = (h_2 - h_3)/M$. Then $F, G, F - G$ are nonzero polynomials of degree at most $D = k - s$ satisfying the three-color marks at all $n$ double-hit sites. Applying~\eqref{eq:band-D} gives $n \le 2(k - s) + o(p)$, hence
+\[
+3A \le p + n + 2s \le p + 2k + o(p),
+\]
+proving~\eqref{eq:band-3A}. For $R \in (1/4, 1)$, we have $(1 + 2R)/3 < \sqrt{R}$ because $2R - 3\sqrt{R} + 1 = (2\sqrt{R} - 1)(\sqrt{R} - 1) < 0$. This completes the proof of Theorem~\ref{thm:band-main}.
+
+%=============================================================================
+\section{Arbitrary Fixed List Sizes and the Whole Nullity Profile}
+\label{sec:higher}
+%=============================================================================
+
+When the list size $L \ge 2$ exceeds~$3$, $L$ distinct messages produce $m = L - 1$ coupled polynomial differences, so the unique projective direction of Section~\ref{sec:band} must be replaced by a higher-dimensional meromorphic plane $P(x) \subset \C^m$. Remarkably, the same underlying architecture survives in full generality once we track the \emph{stationary von Neumann dimension} of the space of band-limited sections and compute its exact bandwidth derivative by moving-grid division. This proves Theorem~\ref{thm:higher-main}.
+
+\subsection{Stationary dimension calculus and bilinear duality}
+
+Work on an ergodic probability space $(\Omega, \mu, T)$ with an invertible measure-preserving shift~$T$. Fix an integer $m \ge 1$. Suppose each integer site $i \in \Z$ carries a linear subspace $U_i(\omega) \subseteq \C^m$ determined covariantly by the state $T^i \omega$ (in our applications, $U_0$ takes values in a finite alphabet of subspaces). For $0 < a < 1$, let $B_a \subset \ell^2(\Z)^m$ be the subspace of vector sequences with Fourier transform supported in $[0, a]$, and set
+\[
+S_a(U) = \{ f \in B_a : f(i) \in U_i(\omega) \text{ for all } i \in \Z \}.
+\]
+Each $f \in S_a(U)$ extends to an entire $\C^m$-valued function $f(z) = \int_0^a e^{2\pi i t z} \widehat{f}(t)\,dt$. For any measurable shift-covariant family of closed subspaces $V(\omega) \subseteq \ell^2(\Z)^m$ with orthogonal projections $P_V(\omega)$, define its \emph{stationary dimension}
+\[
+D(V) = \E\big[\Tr P_V(\omega)(0, 0)\big],
+\]
+where $P_V(\omega)(j, k)$ denotes the $m \times m$ operator block from site~$k$ to site~$j$. Put $d_U(a) = D(S_a(U))$. Passing to any stationary extension of the base space preserves $D(V)$ and $d_U(a)$.
+
+\begin{lemma}[Dimension calculus and bilinear duality]
+\label{lem:dim-calc}
+Let $A(\omega) : \ell^2(\Z)^m \to \ell^2(\Z)^m$ be a measurable shift-covariant family of uniformly bounded operators.
+\begin{enumerate}
+  \item $D((\ker A)^\perp) = D(\overline{\ran A})$. In particular, imposing extra linear constraints given by a uniformly bounded covariant operator $L : V \to Y$ reduces the stationary dimension by at most $D(Y)$: $D(V) - D(\ker L) \le D(Y)$.
+  \item Writing $U_i^\perp = \{ w \in \C^m : \sum_{r=1}^m w_r u_r = 0 \text{ for all } u \in U_i \}$ for the pointwise \emph{bilinear} annihilator, we have the exact duality identity
+  \begin{equation}
+  \label{eq:duality}
+  d_U(a) - d_{U^\perp}(1 - a) = m a - \E\big[\codim U_0\big].
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), let $A = W |A|$ be the polar decomposition of $A$, where $W$ is the partial isometry from $(\ker A)^\perp$ onto $\overline{\ran A}$. Regularizing via $W_\varepsilon = A (A^* A + \varepsilon I)^{-1/2}$ yields measurable covariant operators converging to~$W$ in the strong operator topology as $\varepsilon \downarrow 0$, so $W$ is measurable and covariant. (Similarly, the projection onto the intersection of two measurable covariant subspaces $V_1 \cap V_2$ is measurable as the strong limit of alternating projections $(P_{V_1} P_{V_2})^n$.) Since $P_{(\ker A)^\perp} = W^* W$ and $P_{\overline{\ran A}} = W W^*$, Tonelli's theorem and shift covariance give
+\[
+D((\ker A)^\perp) = \E\sum_{j \in \Z} \|W(\omega)(j, 0)\|_{\mathrm{HS}}^2
+  = \E\sum_{j \in \Z} \|W(\omega)(0, -j)\|_{\mathrm{HS}}^2
+  = D(\overline{\ran A}),
+\]
+where $\|\cdot\|_{\mathrm{HS}}$ denotes the Hilbert-Schmidt norm of an $m \times m$ block. Extending $L : V \to Y$ by zero on $V^\perp$ yields $D(V) - D(\ker L) = D(V \ominus \ker L) = D(\overline{\ran L}) \le D(Y)$.
+
+For~(2), let $Y = \bigoplus_{i \in \Z} U_i^{\perp_H} \subseteq \ell^2(\Z)^m$ be the pointwise Hermitian orthogonal complement of~$U$, and consider the bounded covariant operator $L = P_Y P_{B_a} : B_a \to Y$. Clearly $\ker(L|_{B_a}) = S_a(U)$ and $D(B_a) = m a$, $D(Y) = \E[\codim U_0]$. The orthogonal complement of $\overline{\ran(L|_{B_a})}$ inside~$Y$ consists of sequences $g \in Y$ orthogonal to $B_a$, i.e.\ with Fourier support in $[a, 1]$. Entrywise complex conjugation $g \mapsto \overline{g}$ maps $U_i^{\perp_H}$ onto the bilinear annihilator $U_i^\perp$ and maps Fourier support $[a, 1]$ onto $[0, 1 - a]$ via $\widehat{\overline{g}}(t) = \overline{\widehat{g}(1 - t)}$, while preserving $\Tr P(0, 0) = \Tr \overline{P(0, 0)}$. Hence $D(Y \ominus \overline{\ran(L|_{B_a})}) = d_{U^\perp}(1 - a)$, and~(1) gives $m a - d_U(a) = \E[\codim U_0] - d_{U^\perp}(1 - a)$, which is~\eqref{eq:duality}.
+\end{proof}
+
+\subsection{Meromorphic span and the bilinear rank inequality}
+
+For a realization $\omega$, define $t_U(a) \in \{0, 1, \dots, m\}$ to be the rank of the family of entire vector functions $S_a(U)$ over the field of meromorphic functions on~$\C$, i.e.\ the largest integer $t$ for which some $t$ sections $f_1, \dots, f_t \in S_a(U)$ have a $t \times t$ minor not identically zero. Projecting the countable standard basis of $\ell^2(\Z)^m$ onto $S_a(U)$ produces a dense measurable spanning family of sections; since evaluations and derivatives at any fixed real argument are continuous linear functionals on $B_a$ (and jointly continuous in $(x, f)$ by the Fourier integral), testing minors on $\Q$ shows that $t_U(a)$ is measurable and shift-invariant, hence constant almost surely by ergodicity.
+
+When $t = t_U(a) > 0$, choose $t$ sections $f_1, \dots, f_t \in S_a(U)$ whose Pl\"ucker exterior product $w(z) = f_1(z) \wedge \dots \wedge f_t(z) \in \bigwedge^t \C^m$ is not identically zero. At every $x \in \R$ where $w(x) \ne 0$, the projective point $[w(x)] \in \mathbb{P}(\bigwedge^t \C^m)$ lies in the Grassmannian $\Gr(t, m)$ and defines the $t$-plane $P(x) = \Span\{f_1(x), \dots, f_t(x)\}$. At any isolated common zero $x_0 \in \R$ of $w$, cancel the vanishing order $k = \ord_{x_0} w \ge 1$ by taking the leading nonzero derivative vector $w^{(k)}(x_0) = k! \lim_{x \to x_0} (x - x_0)^{-k} w(x)$. Because the Grassmannian $\Gr(t, m) \subset \mathbb{P}(\bigwedge^t \C^m)$ is closed (cut out by the quadratic Pl\"ucker relations), $[w^{(k)}(x_0)] = \lim_{x \to x_0} [w(x)]$ is automatically decomposable and therefore defines a genuine $t$-plane $P(x_0) \in \Gr(t, m)$. By analytic continuation, $P(x)$ is continuous in $x \in \R$, independent of the chosen $t$-tuple, and contains $f(x)$ for every $f \in S_a(U)$ and every $x \in \R$. When $t = 0$, set $P(x) = \{0\}$. Encoding $P$ by its values on~$\Q$ identifies $P$ as a measurable shift-equivariant random element of the standard Borel space $\Gr(t, m)^{\Q}$. Since the vanishing order~$k$ is a countable measurable choice, $(x, \omega) \mapsto P(\omega)(x)$ is jointly measurable.
+
+\begin{lemma}[Bilinear rank bound]
+\label{lem:bilinear-rank}
+For every $0 < a < 1$, every section of $S_{1-a}(U^\perp)$ annihilates $P(x)$ identically, and therefore
+\begin{equation}
+\label{eq:rank-sum}
+t_U(a) + t_{U^\perp}(1 - a) \le m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $f \in S_a(U)$ and $g \in S_{1-a}(U^\perp)$, the pointwise bilinear product $h(z) = \sum_{r=1}^m f_r(z) g_r(z)$ is entire and its Fourier transform $\widehat{h} = \sum_{r=1}^m \widehat{f}_r * \widehat{g}_r$ is a continuous function supported on $[0, a] + [0, 1 - a] = [0, 1]$. For every $i \in \Z$, $h(i) = 0$ because $f(i) \in U_i$ and $g(i) \in U_i^\perp$. Uniqueness of Fourier coefficients on $[0, 1]$ forces $\widehat{h} \equiv 0$, so $h \equiv 0$ identically. Thus the meromorphic span of $S_{1-a}(U^\perp)$ lies inside the bilinear annihilator $P^\perp$, proving~\eqref{eq:rank-sum}.
+\end{proof}
+
+\subsection{Exact bandwidth increments by moving-grid division}
+
+The key analytic engine of Theorem~\ref{thm:higher-main} is an exact two-sided bound for finite differences of $d_U(a)$ in terms of the meromorphic rank $t_U(a)$.
+
+\begin{proposition}[Moving-grid division]
+\label{prop:grid-div}
+For every integer $b \ge 2$ and every $a \in (0, 1)$ with $h = 1/b < a$,
+\begin{equation}
+\label{eq:grid-inc}
+h\, t_U(a - h) \le d_U(a) - d_U(a - h) \le h\, t_U(a).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+To prove the upper bound, pass to the stationary extension $\widetilde{\Omega} = \Omega \times (\R/b\Z)$ equipped with the product of $\mu$ and normalized Lebesgue measure on $[0, b)$, and shift $\widetilde{T}(\omega, z) = (T\omega, z - 1 \bmod b)$. Define a covariant sampling operator $L_z : S_a(U) \to Y_z$ by evaluating $f \in S_a(U)$ at the shifted grid points $x \in z + b\Z$ and storing each value $f(x) \in P(x)$ at the integer site $\lfloor x \rfloor \in \Z$. Because sampling a function with Fourier support in $[0, 1]$ on any shifted integer lattice $z + \Z$ is isometric by Parseval, $L_z$ is uniformly bounded with $\|L_z\| \le 1$. Its target $Y_z$ is supported on a single residue class modulo~$b$ (probability $1/b = h$ of containing site~$0$) with fiber $P(x)$ of dimension $t_U(a)$, so $D(Y) = h t_U(a)$.
+
+We claim that for every nonintegral $z \in (0, b) \setminus \Z$ (a full-measure set),
+\[
+\ker(L_z) = M_z\big(S_{a-h}(U)\big), \qquad (M_z g)(x) = \big(e^{2\pi i h(x - z)} - 1\big) g(x).
+\]
+Indeed, let $c = e^{2\pi i h z}$ and decompose $\widehat{f}$ on $[0, h)$ into the $b$ pieces $F_j(t) = \widehat{f}(t + jh)$ ($0 \le j < b$). Evaluating $f(z + b\ell) = \int_0^h e^{2\pi i t(z + b\ell)} \sum_{j=0}^{b-1} c^j F_j(t)\,dt$ for all $\ell \in \Z$ shows, by Fourier uniqueness on $[0, h)$, that $L_z f = 0$ if and only if $\sum_{j=0}^{b-1} c^j F_j(t) = 0$ for almost every $t \in [0, h)$. Defining $G_j(t)$ recursively by $G_{-1} = 0$ and $F_j = G_{j-1} - c G_j$ (so $G_j = -c^{-j-1}\sum_{r=0}^j c^r F_r$) forces $G_{b-1} = 0$ almost everywhere; backward substitution then forces $G_j(t) = 0$ whenever $t + jh > a - h$. Putting $\widehat{g}(t + jh) = -c G_j(t)$ yields $g \in B_{a-h}$ with $f(x) = (e^{2\pi i h(x - z)} - 1) g(x)$. Because $z \notin \Z$, the factor $e^{2\pi i h(n - z)} - 1$ never vanishes at any $n \in \Z$, so $f(n) \in U_n$ if and only if $g(n) \in U_n$. Thus $\ker(L_z) = M_z(S_{a-h}(U))$.
+
+Moreover, $M_z$ is strictly shift-covariant ($M_{z-1} S = S M_z$, where $(S g)(x) = g(x + 1)$), uniformly bounded ($\|M_z\| \le 2$), injective on $S_{a-h}(U)$, and has closed range fiberwise for every fixed nonintegral~$z$ because $e^{2\pi i h(n - z)} - 1$ takes only $b$ nonzero values on~$\Z$. Applying Lemma~\ref{lem:dim-calc}(1) to $M_z$ gives $D(\ker L) = d_U(a - h)$ (no uniform lower bound on $\|M_z^{-1}\|^{-1}$ as $z$ varies is needed), and applying Lemma~\ref{lem:dim-calc}(1) to $L$ yields $d_U(a) - d_U(a - h) \le D(Y) = h t_U(a)$.
+
+For the lower bound, since $h < a < 1$ we have $h < 1 - a + h < 1$, so applying the upper bound to $U^\perp$ at bandwidth $1 - a + h$ gives $d_{U^\perp}(1 - a + h) - d_{U^\perp}(1 - a) \le h t_{U^\perp}(1 - a + h)$. Substituting~\eqref{eq:duality} at $a$ and $a - h$ together with~\eqref{eq:rank-sum} at $a - h$ yields
+\[
+d_U(a) - d_U(a - h) = m h - \big(d_{U^\perp}(1 - a + h) - d_{U^\perp}(1 - a)\big)
+  \ge h\big(m - t_{U^\perp}(1 - a + h)\big) \ge h t_U(a - h). \qedhere
+\]
+\end{proof}
+
+Because $a \mapsto t_U(a)$ is nondecreasing, $a \mapsto t_{U^\perp}(1 - a)$ is nonincreasing, and both are integer-valued, every nonempty open subinterval of $(0, 1)$ contains a nonempty open \emph{regular interval} on which both ranks are constant. On any regular interval, Proposition~\ref{prop:grid-div} applied to $U$ and $U^\perp$ together with~\eqref{eq:duality} forces equality in~\eqref{eq:rank-sum}: $t_U(a) + t_{U^\perp}(1 - a) = m$, and hence the meromorphic span of $S_{1-a}(U^\perp)$ equals $P(x)^\perp$ identically and at every $x \in \R$ by continuity.
+
+\begin{corollary}[Codimension identity on regular intervals]
+\label{cor:codim-id}
+Let $a - h, a$ ($h = 1/b$) lie in a regular interval with $t = t_U(a) > 0$ and meromorphic span $P$. Identifying $P$ with its sequence of integer fibers $(P(i))_{i \in \Z}$, the section space $S_a(P)$ has meromorphic span~$P$, and
+\begin{equation}
+\label{eq:codim-id}
+d_P(a) = d_U(a) + \E\big[\codim_{P(0)}(P(0) \cap U_0)\big].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since every $f \in S_a(U)$ satisfies $f(i) \in P(i) \cap U_i$, we have $S_a(U \cap P) = S_a(U)$. By Lemma~\ref{lem:bilinear-rank}, every dual section in $S_{1-a}((U \cap P)^\perp)$ annihilates $P$ identically and therefore lies in $S_{1-a}(P^\perp)$; conversely $P^\perp \subseteq (U \cap P)^\perp$, so $S_{1-a}((U \cap P)^\perp) = S_{1-a}(P^\perp)$. Subtracting~\eqref{eq:duality} for $U \cap P$ from~\eqref{eq:duality} for $P$ cancels the dual term and gives
+\[
+d_P(a) - d_U(a) = \E[\codim(U_0 \cap P(0)) - \codim P(0)] = \E[\codim_{P(0)}(P(0) \cap U_0)],
+\]
+which is~\eqref{eq:codim-id}. Finally, $S_a(P)$ contains $S_a(U)$ (of meromorphic span~$P$) and annihilates $S_{1-a}(P^\perp) = S_{1-a}(U^\perp)$ (of meromorphic span~$P^\perp$), so $S_a(P)$ has exact meromorphic span~$P$.
+\end{proof}
+
+\subsection{Stability, ergodic resampling joining, and nilpotent descent}
+
+Keep $a - h, a$ ($h = 1/b$) inside a regular interval with $t = t_U(a) > 0$, and abbreviate $c(Q, U) = \codim_{Q(0)}(Q(0) \cap U_0)$.
+
+\begin{lemma}[Stability of the meromorphic span]
+\label{lem:stability}
+Suppose $U$ and a stationary meromorphic $t$-plane process $Q$ (having the same law as the translated plane~$P$) are jointly stationary on an ergodic base. Then
+\begin{equation}
+\label{eq:stability}
+\E\big[c(Q, U) - c(P, U)\big] < h \quad \Longrightarrow \quad P = Q \text{ almost surely}.
+\end{equation}
+In particular, for any ergodic joining of two copies $U, V$ with respective meromorphic spans $P, Q$, if $m\,\Prob[U_0 \ne V_0] < h$, then $P = Q$ almost surely.
+\end{lemma}
+
+\begin{proof}
+The event $\{P = Q\}$ is shift-invariant, hence has probability~$0$ or~$1$ by ergodicity. Suppose $P \ne Q$ almost surely. Since $S_a(U \cap Q) \subseteq S_a(U) \cap S_a(Q)$, every section of $S_a(U \cap Q)$ takes values in $P(x) \cap Q(x)$, which has dimension at most $t - 1$ off a discrete set. Thus $t_{U \cap Q}(a) \le t - 1$. Applying Proposition~\ref{prop:grid-div} to $U \cap Q$ (with $d_{U \cap Q}(a - h) \le d_U(a - h)$) and using $d_U(a) = d_U(a - h) + ht$ yields
+\[
+d_{U \cap Q}(a) \le d_{U \cap Q}(a - h) + h(t - 1) \le d_U(a - h) + h(t - 1) = d_U(a) - h.
+\]
+On the other hand, imposing $U$ on $S_a(Q)$ via pointwise projection onto $Q(i) \ominus (Q(i) \cap U_i)$ costs at most $\E[c(Q, U)]$ by Lemma~\ref{lem:dim-calc}(1). Since $Q$ has the same law as~$P$, $d_Q(a) = d_P(a)$, so Corollary~\ref{cor:codim-id} gives
+\[
+d_U(a) + \E[c(P, U)] - \E[c(Q, U)] = d_Q(a) - \E[c(Q, U)] \le d_{U \cap Q}(a) \le d_U(a) - h,
+\]
+whence $\E[c(Q, U) - c(P, U)] \ge h$, proving~\eqref{eq:stability}. For an ergodic joining of $(U, V)$ with spans $(P, Q)$, we have $\E[c(Q, V)] = \E[c(P, U)]$ and $|c(Q, U) - c(Q, V)| \le m\,\mathbf{1}_{U_0 \ne V_0}$, so $\E[c(Q, U) - c(P, U)] \le m\,\Prob[U_0 \ne V_0] < h$ implies $P = Q$ almost surely.
+\end{proof}
+
+Before applying Lemma~\ref{lem:stability} to a Bernoulli-times-pro-nilsystem component, we record a clean measure-theoretic observation that handles conditional independence without requiring identical conditional marginals.
+
+\begin{lemma}[Standard-Borel conditional independence]
+\label{lem:cond-indep}
+Let $P^{(1)}, P^{(2)}$ be random elements of a standard Borel space $\mathcal{S}$ on a probability space $(\widetilde{\Omega}, \mathcal{F}, \mathbb{P}')$, and let $\mathcal{G} \subseteq \mathcal{F}$ be a sub-$\sigma$-algebra. If $P^{(1)}$ and $P^{(2)}$ are conditionally independent given $\mathcal{G}$ and satisfy $P^{(1)} = P^{(2)}$ $\mathbb{P}'$-almost surely, then $P^{(1)}$ is $\mathcal{G}$-measurable up to $\mathbb{P}'$-null sets (even without assuming equal conditional distributions given~$\mathcal{G}$).
+\end{lemma}
+
+\begin{proof}
+For any Borel set $A \subseteq \mathcal{S}$, write $f_A = \mathbb{P}'(P^{(1)} \in A \mid \mathcal{G})$ and $g_A = \mathbb{P}'(P^{(2)} \in A \mid \mathcal{G})$. Conditional independence and $P^{(1)} = P^{(2)}$ a.s.\ give
+\[
+\E'\big[f_A(1 - g_A)\big] = \mathbb{P}'(P^{(1)} \in A,\, P^{(2)} \notin A) = 0, \qquad
+\E'\big[(1 - f_A) g_A\big] = \mathbb{P}'(P^{(1)} \notin A,\, P^{(2)} \in A) = 0.
+\]
+Since $f_A, g_A \in [0, 1]$, these force $f_A(1 - g_A) = (1 - f_A) g_A = 0$ a.s., hence $f_A = g_A \in \{0, 1\}$ a.s. Therefore $\mathbf{1}_{P^{(1)} \in A} = f_A$ a.s., which is $\mathcal{G}$-measurable. Since $\mathcal{S}$ is standard Borel, its Borel $\sigma$-algebra is generated by a countable algebra separating points (isomorphic to a Borel subset of $\{0, 1\}^\N$), so modifying $P^{(1)}$ on a countable union of $\mathbb{P}'$-null sets yields a $\mathcal{G}$-measurable version.
+\end{proof}
+
+\begin{proposition}[Deterministic constant span on Bernoulli $\times$ pro-nilsystem components]
+\label{prop:constant-span}
+Suppose $(\Omega, \mu, T)$ is isomorphic to $B \times Z$, where $B$ is a two-sided i.i.d.\ Bernoulli shift and $Z = \varprojlim Z_j$ is a totally ergodic inverse limit of nilsystems, and $U_0$ takes values in a finite alphabet of subspaces of $\C^m$. Let $a - h, a$ ($h = 1/b$) lie in a regular interval with $t = t_U(a) > 0$. Then the meromorphic span $P$ is deterministic and constant: there exists a fixed $t$-plane $W \subseteq \C^m$ such that $P(i) = W$ for all $i \in \Z$ almost surely, $d_P(a) = t a$, and consequently
+\begin{equation}
+\label{eq:higher-contra}
+d_U(a) > 0 \quad \Longrightarrow \quad \E\big[\codim_W(W \cap U_0)\big] < t a.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Approximate $U_0$ within error probability strictly less than $h/(4m)$ by a function $\widetilde{U}_0$ depending only on a single finite-stage nilsystem factor $Z_j$ and a finite block of $l \ge 1$ Bernoulli coordinates of~$B$. Fix a resampling probability $0 < \theta < h/(4ml)$. Construct a stationary joining $\nu$ of two copies $(B^{(1)}, Z^{(1)})$ and $(B^{(2)}, Z^{(2)})$, augmented with an independent i.i.d.\ sequence of resampling indicators $\xi = (\xi_i)_{i \in \Z}$ with $\xi_i \sim \mathrm{Bernoulli}(\theta)$, as follows: draw $(Z^{(1)}, Z^{(2)})$ from the relatively independent self-joining $Z \times_{Z_j} Z$ over $Z_j$; draw $B^{(1)}$ independently from the Bernoulli law; and for each $i \in \Z$, set $B^{(2)}_i = B^{(1)}_i$ when $\xi_i = 0$, and draw $B^{(2)}_i$ independently from the single-coordinate Bernoulli law when $\xi_i = 1$.
+
+Consider the ergodic decomposition $\nu = \int \nu_\gamma\,d\sigma(\gamma)$ of the stationary joining of the two copies $(B^{(1)}, Z^{(1)})$ and $(B^{(2)}, Z^{(2)})$ under the diagonal shift. Because $\mu$ is ergodic (hence an extreme point of shift-invariant measures), both marginals of $\nu_\gamma$ equal $\mu$ for $\sigma$-almost every~$\gamma$. Likewise, because the coupled pair $(B^{(1)}, B^{(2)})$ is an i.i.d.\ process (hence ergodic), $(B^{(1)}, B^{(2)})$ retains its exact i.i.d.\ joint law under $\nu_\gamma$ for $\sigma$-almost every~$\gamma$, and $\pi_j(Z^{(1)}) = \pi_j(Z^{(2)})$ holds $\nu_\gamma$-almost surely. On every such ergodic component $\nu_\gamma$, the union bound on the two approximations and the $l$ Bernoulli coordinates gives
+\[
+\nu_\gamma\big(U^{(1)}_0 \ne U^{(2)}_0\big)
+  \le \nu_\gamma\big(U^{(1)}_0 \ne \widetilde{U}^{(1)}_0\big)
+    + \nu_\gamma\big(\widetilde{U}^{(1)}_0 \ne \widetilde{U}^{(2)}_0\big)
+    + \nu_\gamma\big(\widetilde{U}^{(2)}_0 \ne U^{(2)}_0\big)
+  < \frac{h}{4m} + l\theta + \frac{h}{4m} < \frac{3h}{4m} < \frac{h}{m}.
+\]
+Lemma~\ref{lem:stability} therefore implies $\nu_\gamma(P^{(1)} = P^{(2)}) = 1$ for $\sigma$-almost every~$\gamma$.
+
+Integrating over the ergodic decomposition $\sigma$ returns us to the full augmented joining~$\nu$:
+\[
+\nu\big(P^{(1)} = P^{(2)}\big) = \int \nu_\gamma\big(P^{(1)} = P^{(2)}\big)\,d\sigma(\gamma) = 1.
+\]
+We now condition under the full joining~$\nu$ (not inside a single component $\nu_\gamma$). Fix any finite block $K \subset \Z$, let $E_K = \{\forall k \in K,\, \xi_k = 1\}$, and let $\mathcal{F}_K = \sigma(Z_j, (B^{(1)}_i)_{i \notin K})$. Notice that $\nu(E_K) = \theta^{|K|} > 0$ and that $E_K$ is completely independent of the first copy $(B^{(1)}, Z^{(1)})$. Set $\mathbb{P}'(\cdot) = \nu(\cdot \mid E_K)$. Under $\mathbb{P}'$, given $\mathcal{F}_K$, the remaining coordinates $((B^{(1)}_k)_{k \in K}, Z^{(1)})$ of the first copy are conditionally independent of the entire second copy $(B^{(2)}, Z^{(2)})$ by construction of the resampling joining and of $Z \times_{Z_j} Z$. Hence $P^{(1)}$ and $P^{(2)}$ are conditionally independent given $\mathcal{F}_K$ under $\mathbb{P}'$, and satisfy $P^{(1)} = P^{(2)}$ $\mathbb{P}'$-almost surely. Since $\Gr(t, m)^{\Q}$ is a standard Borel space, Lemma~\ref{lem:cond-indep} implies that $P^{(1)}$ is $\mathcal{F}_K$-measurable up to $\mathbb{P}'$-null sets, and hence up to $\mu$-null sets because $E_K$ is independent of $(B^{(1)}, Z^{(1)})$. Letting $K$ exhaust~$\Z$, independence of the Bernoulli coordinates (exactly as in Section~\ref{sec:band}) forces $P$ to be $\sigma(Z_j)$-measurable modulo null sets.
+
+We now descend along the nilpotent Lie group $G$ of $Z_j = G/\Gamma$ with rotation $Tz = az$. Put $G_0 = G^\circ$ and $G_{k+1} = [G, G_k]$. Assume inductively that $P$ is invariant modulo null sets under $G_{k+1}$. For any $u \in G_k$, $[u, a] \in G_{k+1}$, so the translated plane function $Q(\omega) = P(u\,\pi_j(\omega))$ is shift-equivariant almost surely, has the same law as~$P$, and lives jointly with~$U$ on the original ergodic base $B \times Z$. For each fixed subspace $W$ in the finite alphabet of $U_0$, the bounded function $z \mapsto \codim_{P(z)(0)}(P(z)(0) \cap W)$ is continuous under left translation in $L^1(Z_j, m_{Z_j})$. Summing over the finite alphabet shows that $\E|c(Q, U) - c(P, U)| < h$ for all $u$ in an open neighborhood $U_0$ of~$1$ in~$G$. Lemma~\ref{lem:stability} then yields $P(uz) = P(z)$ almost everywhere for all $u \in U_0 \cap G_k$, hence for all $u \in G_k$ because $G_k$ is connected in the subspace topology. Downward induction to $G_0 = G^\circ$, total ergodicity of $Z_j$, and Fubini (as in Section~\ref{sec:band}) prove that $P$ is deterministic almost surely. Shift-equivariance then forces $P(i) = W$ for a single fixed $t$-plane $W \subseteq \C^m$ for all $i \in \Z$. Therefore $d_P(a) = t a$ by Fourier projection on $W$, and Corollary~\ref{cor:codim-id} gives $t a = d_U(a) + \E[\codim_W(W \cap U_0)]$, proving~\eqref{eq:higher-contra}.
+\end{proof}
+
+\subsection{Returning to the prime cycle, minimum formula, and whole nullity profile}
+
+We now deduce all three statements of Theorem~\ref{thm:higher-main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher-main}]
+\emph{Step 1: Fixed list size $L \ge 2$.}
+Suppose~\eqref{eq:higher-dup} fails by a positive fraction along a sequence of primes~$p$. Passing to a subsequence, let $R = \lim k/p < 1$ and pick $c \in (R, 1)$ such that the duplicate count satisfies $\sum_i (|S_i| - 1)_+ > (L - 1) c p$. Among all sublists of size at least~$2$ whose restricted hit sets satisfy $\sum_i (|S_i| - 1)_+ > (|{\text{sublist}}| - 1) c p$, pick one of minimal size and pass to a subsequence of fixed size $m + 1 \ge 2$. Denote its hit sets again by $S_i \subseteq \{0, 1, \dots, m\}$. Subtracting the message indexed by~$0$ yields a nonzero $m$-tuple of polynomials of degree at most~$k$ satisfying the rational subspace constraints $U_i \subseteq \C^m$ equating all coordinates indexed by $S_i$ (with coordinate~$0$ interpreted as the zero function).
+
+Fix any complex $t$-plane $W \subseteq \C^m$ with $t > 0$. Restrict the $m + 1$ coordinate linear forms $\ell_0 \equiv 0, \ell_1, \dots, \ell_m$ to $W$, and prefix each by the constant~$1$ to obtain $v_r = (1, \ell_r|_W) \in \C \oplus W^*$ ($0 \le r \le m$). Since $\ell_1, \dots, \ell_m$ span $W^*$ and $v_0 = (1, 0)$, the vectors $v_0, \dots, v_m$ span a space of exact dimension $t + 1$. Choose a basis among them and partition $\{0, 1, \dots, m\}$ into $t + 1$ nonempty groups $G_1, \dots, G_{t+1}$ according to the index of each vector's last nonzero coordinate in this basis. Every group $G_u$ is a proper subset of $\{0, \dots, m\}$ and $\sum_{u=1}^{t+1} (|G_u| - 1) = m - t$. At any site~$i$ with $S_i \ne \emptyset$, letting $k_i$ count how many groups $G_u$ intersect $S_i$, triangularity gives $\dim\Span\{v_r : r \in S_i\} \ge k_i$. Since $\codim_W(W \cap U_i) = (\dim\Span\{v_r : r \in S_i\} - 1)_+$ (the equations $\ell_r = \ell_s$ for $r, s \in S_i$ correspond to the kernel of evaluation on differences $v_r - v_s$), we obtain
+\[
+\codim_W(W \cap U_i) \ge (k_i - 1)_+ \ge (|S_i| - 1)_+ - \sum_{u=1}^{t+1} (|S_i \cap G_u| - 1)_+.
+\]
+Because every group $G_u$ is proper, minimality of the violating sublist bounds each group's duplicate sum by $(|G_u| - 1) c p$ (and trivially~$0$ if $|G_u| = 1$). Summing over $i \in \F_p$ gives
+\begin{equation}
+\label{eq:triangular-codim}
+\sum_{i \in \F_p} \codim_W(W \cap U_i) > m c p - \sum_{u=1}^{t+1} (|G_u| - 1) c p = t c p.
+\end{equation}
+
+Now apply uniform affine reindexing, cylinder limits, and $m$-coordinate orthogonal projection columns exactly as in Section~\ref{sec:band}, fixing $a_0 \in (R, c)$. Because the constraints $U_i$ are rational, every affine reindexing admits a degree-$k$ solution, so the diagonal expectation at $(0, \iota)$ is at least $(\lfloor a_0 p \rfloor - k + 1)/(mp) \to (a_0 - R)/m > 0$. Extracting a band-limited limit gives positive probability for $S_{a_0}(U) \ne \{0\}$. Passing to a strongly stationary ergodic component isomorphic to $B \times Z$ on which $S_{a_0}(U) \ne \{0\}$ holds almost surely and all letter frequencies equal their limits,~\eqref{eq:triangular-codim} becomes $\E[\codim_W(W \cap U_0)] \ge t c$ simultaneously for every nonzero subspace $W \subseteq \C^m$ (using finiteness of the constraint alphabet). Pick an interior regular width $a \in (a_0, c)$ as in Proposition~\ref{prop:constant-span}. Since $S_a(U) \supseteq S_{a_0}(U)$ is nonzero almost surely, its stationary projection cannot have zero trace density at site~$0$, so $d_U(a) > 0$. Proposition~\ref{prop:constant-span} then yields a $t$-plane $W$ ($t > 0$) with $\E[\codim_W(W \cap U_0)] < t a < t c$, contradicting $\ge t c$. This proves~\eqref{eq:higher-dup}.
+
+\medskip
+\emph{Step 2: Underlying minimum formula~\eqref{eq:higher-min}.}
+For a fixed finite rational alphabet $\mathcal{A}$ of subspaces of $\C^m$, the minimum in~\eqref{eq:higher-min} is attained because only finitely many integer codimension profiles $(\codim_W(W \cap U))_{U \in \mathcal{A}}$ arise as $W$ varies. The upper bound holds even with the floor of the right-hand side by dimension counting on $W$-valued polynomials of degree at most $d$ (allowing degree~$p$ via $(X^p - 1)w$ when $\sum_i \codim_W(W \cap U_i) = p \dim W$). If the lower bound fails by a fixed positive fraction along a sequence of primes, pass to limits of $d/p$ and letter frequencies, pick $c$ strictly between $\lim d/p$ and the limiting normalized minimum, so~\eqref{eq:triangular-codim} holds for every nonzero $W \subseteq \C^m$, and repeat the projection-column contradiction with $k = d$.
+
+\medskip
+\emph{Step 3: Whole nullity profile~\eqref{eq:higher-nullity}.}
+Let $\nu_p(k)$ be the complex kernel dimension at cap $0 \le k < p$. Dimension counting on $W$-valued polynomials gives $\nu_p(k) \ge (k+1)\dim W - \sum_i \codim_W(W \cap U_i)$ for every $W \subseteq \C^m$ (including $W = \{0\}$) with zero error. For the upper bound, take a subsequence attaining the largest normalized discrepancy, with all letter proportions converging and $k/p \to a \in [0, 1]$. For $a = 0$, $\nu_p(k) \le m(k + 1) = o(p)$ trivially. For $a = 1$, injectivity of evaluation gives $\nu_p(k) \le \sum_i \dim U_i$, matching $W = \C^m$ up to $o(p)$.
+
+Suppose $a \in (0, 1)$. Run the projection-column extraction at cap~$k$ with a uniformly chosen coordinate $l \in \{1, \dots, m\}$ kept in the limit (independent of the symbol process). Before the limit, $z^{(p)} = v^{(p)}_l(0) = \|v^{(p)}\|_2^2 \in [0, 1]$ has expectation $\nu_p(k)/(mp)$. In the weak limit $(X, l, v)$ with $z = v_l(0)$, testing finite sums gives $0 \le \|v\|_2^2 \le z \le 1$, and $v \in S_a(U)$ almost surely. Applying Cauchy-Schwarz to $z = \langle v, e_{0,l} \rangle = \langle v, P_{S_a(U)} e_{0,l} \rangle$ yields
+\[
+z^2 \le \|v\|_2^2 \, \|P_{S_a(U)} e_{0,l}\|_2^2 \le z \, (P_{S_a(U)})_{0l, 0l},
+\]
+whence $z \le (P_{S_a(U)})_{0l, 0l}$ almost surely (including when $z = 0$). Taking expectations and multiplying by~$m$ gives $\limsup \nu_p(k)/p \le \E_{\text{comp}}[d_U(a)]$, the average of $d_U(a)$ over ergodic components.
+
+On each typical ergodic component (whose letter proportions match the global limits almost surely by Lemma~\ref{lem:strong-stat}), choose a sequence of regular widths $b_n \downarrow a$. For each $b_n$, either $d_U(b_n) = 0$ or Proposition~\ref{prop:constant-span} and Corollary~\ref{cor:codim-id} give a constant subspace $W_n$ with
+\[
+d_U(b_n) = b_n \dim W_n - \E[\codim_{W_n}(W_n \cap U_0)]
+  \le \max_{W \subseteq \C^m} \big(b_n \dim W - \E[\codim_W(W \cap U_0)]\big).
+\]
+By monotonicity $d_U(a) \le d_U(b_n)$ and continuity of the finite maximum in $b_n$ as $b_n \downarrow a$, we obtain $d_U(a) \le \max_{W \subseteq \C^m} (a \dim W - \E[\codim_W(W \cap U_0)])$ on almost every ergodic component. Averaging proves~\eqref{eq:higher-nullity}.
+\end{proof}
+
+%=============================================================================
+\section{Quantified Finite-Characteristic Transfers}
+\label{sec:transfer}
+%=============================================================================
+
+How much of the characteristic-zero capacity of Theorems~\ref{thm:band-main} and~\ref{thm:higher-main} survives over a finite field of characteristic $\ell \ne p$? We prove Theorem~\ref{thm:transfer-main} by bounding the cyclotomic norm of a nonzero maximal minor, combining two savings: disjoint Frobenius orbits modulo~$\ell$ (multiplied by any symmetry group preserving the constraints) and the $(X - 1)^j$ ramification factor at the prime~$p$.
+
+\subsection{General rank-loss inequality}
+
+Fix $m \ge 1$ and a finite alphabet $\mathcal{A}$ of rational linear subspaces of $\C^m$. For each letter in~$\mathcal{A}$, choose defining linear equations with integer coefficients whose rows have squared Euclidean norm at most~$B$ (for list decoding, all constraints take the form $f_r = f_s$ or $f_r = 0$, so $B = 2$ suffices). Let $d$ be the characteristic-zero minimum degree of Theorem~\ref{thm:higher-main} for an assignment on $\langle \zeta_p \rangle$, and for a rational prime $\ell \ne p$ and a primitive $p$-th root $\xi$ in characteristic~$\ell$, let $d_\ell$ be the least degree cap of a nonzero solution over $\F_\ell(\xi)$ satisfying the reduced equations at $\xi^i$. Extending scalars leaves matrix ranks unchanged.
+
+Let $B_{\mathrm{sym}} \subseteq \F_p^*$ be the subgroup generated by $-1$ and $\ell \bmod p$, together with (in the three-color case of Section~\ref{sec:band}) all $a \in \F_p^*$ for which some affine map $i \mapsto ai + b$ preserves the marked set and permutes its three colors by a global permutation. Put $b_0 = |B_{\mathrm{sym}}|$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer-main}]
+If $d = 0$ then $d_\ell = 0$ immediately; assume $d > 0$. First, $d_\ell \le d$ because every maximal minor vanishing in characteristic zero vanishes modulo~$\ell$ (or trivially by column count if there are fewer equations than unknowns).
+
+Second, we verify that replacing $\xi$ by $\xi^a$ leaves $d_\ell$ unchanged for every generator $a \in B_{\mathrm{sym}}$: for $a = \ell \bmod p$, Frobenius conjugation acts on the equations over $\F_\ell$; for $a = -1$, reversing the coefficients of every polynomial at degree cap~$d_\ell$ maps evaluation at $\xi^i$ to evaluation at $\xi^{-i}$ (up to the nonzero common factor $\xi^{-d_\ell i}$); and in the three-color case, for an affine symmetry $i \mapsto ai + b$, the variable change $X \mapsto \xi^b X$ and inverse projective permutation of the three lines preserve the degree cap. Thus at least $b_0$ distinct primitive $p$-th roots $\xi^a$ ($a \in B_{\mathrm{sym}}$) share the same minimum degree~$d_\ell$.
+
+In characteristic zero, at degree cap $d - 1$ the system has full column rank $md$, so there exists a nonzero $md \times md$ minor $\Delta \in \Z[\zeta_p]$. In every complex embedding of $\Q(\zeta_p)$, each row of this minor is supported in one or two coordinate blocks of degree $0, \dots, d - 1$ evaluated at unit-modulus roots of unity, so its squared Euclidean norm is at most $B d$. Hadamard's inequality at each of the $p - 1$ embeddings yields
+\[
+|N_{\Q(\zeta_p)/\Q}(\Delta)| \le (Bd)^{md(p-1)/2}.
+\]
+
+We extract two coprime factors from $|N_{\Q(\zeta_p)/\Q}(\Delta)|$:
+\begin{enumerate}
+  \item \emph{Factor at~$p$:} In each of the $m$ column blocks of size~$d$, replace $X^j$ by $(X - 1)^j$ ($0 \le j < d$) via a unit lower-triangular integer matrix, which leaves $\Delta$ unchanged. Since $\zeta_p^i - 1$ is divisible by $\pi = \zeta_p - 1$ for every~$i$, the $j$-th column of each block is divisible by $\pi^j$. Hence $\pi^{m \sum_{j=0}^{d-1} j} = \pi^{md(d-1)/2}$ divides $\Delta$ in $\Z[\zeta_p]$. Taking norms and using $|N(\pi)| = p$ yields $p^{md(d-1)/2} \mid N(\Delta)$.
+  \item \emph{Factor at~$\ell$:} At each primitive root $\xi^a$ ($a \in B_{\mathrm{sym}}$), multiplying a minimal degree-$d_\ell$ solution over $\F_\ell(\xi)$ by $1, X, \dots, X^{d - 1 - d_\ell}$ produces $d - d_\ell$ linearly independent kernel vectors in $\F_\ell(\xi)^{md}$ (valid even when $d = p$). Hence the selected $md \times md$ minor loses rank at least $d - d_\ell$ modulo the corresponding prime ideal $\mathfrak{q}$ above~$\ell$ in $\Z[\zeta_p]$. Over the local discrete valuation ring $\Z[\zeta_p]_{\mathfrak{q}}$, invertible row operations make at least $d - d_\ell$ rows divisible by $\mathfrak{q}$, so $\mathfrak{q}^{d - d_\ell} \mid \Delta$. The $b_0$ roots indexed by $B_{\mathrm{sym}}$ partition into $b_0 / \ord_p(\ell)$ disjoint Frobenius orbits under $\langle \ell \rangle$, corresponding to $b_0 / \ord_p(\ell)$ distinct prime ideals $\mathfrak{q}$ above~$\ell$, each of norm $\ell^{\ord_p(\ell)}$. Multiplying across these distinct primes gives $\ell^{b_0(d - d_\ell)} \mid N(\Delta)$.
+\end{enumerate}
+Since $\ell \ne p$, the two factors are coprime, giving
+\[
+p^{md(d-1)/2} \, \ell^{b_0(d - d_\ell)} \le |N_{\Q(\zeta_p)/\Q}(\Delta)| \le (Bd)^{md(p-1)/2},
+\]
+which is~\eqref{eq:transfer-norm}.
+
+Now assume $\ell^{b_0} \ge p^{C(p-1)}$ for a fixed $C > 0$. Since $d \le p$, taking $\log_p$ in~\eqref{eq:transfer-norm} yields
+\[
+C(p - 1)(d - d_\ell) \le \frac{md(p - 1)}{2}(\log_p B + \log_p d) - \frac{md(d - 1)}{2}
+  \le \frac{md}{2}\big((p - d) + (p - 1)\log_p B\big),
+\]
+using $\log_p d \le 1$. Dividing by $C(p - 1)$ and using $d(p - d) \le p^2/4$ gives
+\begin{equation}
+\label{eq:transfer-loss}
+d - d_\ell \le \frac{md}{2C}\left(\frac{p - d}{p - 1} + \log_p B\right) \le \frac{mp}{8C} + o(p).
+\end{equation}
+To prove~\eqref{eq:transfer-list}, suppose it fails by a positive fraction along a sequence of primes~$p$. Choose $c$ strictly between $\lim k/p + (L - 1)/(8C)$ and the limiting normalized duplicate count divided by $(L - 1)p$. Selecting a minimal violating sublist of size $m + 1 \le L$ yields~\eqref{eq:triangular-codim} for every nonzero $W \subseteq \C^m$; by~\eqref{eq:higher-min}, the characteristic-zero minimum satisfies $d \ge cp - o(p)$, and then~\eqref{eq:transfer-loss} forces $d_\ell \ge cp - mp/(8C) - o(p) > k$ since $m \le L - 1$, contradicting feasibility at cap~$k$.
+\end{proof}
+
+\subsection{Sharper three-message threshold and finite-prime transfers}
+
+For three messages ($m = 2$, $B = 2$), the row norm in $\Q(\zeta_p)$ is at most $\sqrt{2d}$ directly (yielding $(2d)^{d(p-1)}$ on the right-hand side of~\eqref{eq:transfer-norm}), and since $2d \le p$ whenever $d \le \lfloor n/2 \rfloor$, $\log_p(2d) \le 1$ eliminates the $\log_p B$ term completely:
+\[
+p^{d(d-1)} \ell^{b_0(d - d_\ell)} \le (2d)^{d(p-1)} \implies d_\ell \ge d - \frac{d(p - d)}{C(p - 1)}.
+\]
+The right-hand side is increasing in~$d$ for $d \le p/2$ and $C \ge 1$. For three nonzero differences of degree at most~$D$, if $v \le n/2$ then Theorem~\ref{thm:band-main} gives $d \ge n/2 - o(p)$ and hence $2D \ge n - n(1 - n/(2p))/C - o(p)$; if $v > n/2$ then root counting already gives $D \ge v > n/2$. Either way,
+\[
+2D \ge n - \frac{n}{C}\left(1 - \frac{n}{2p}\right) - o(p) \ge n - \frac{p}{2C} - o(p),
+\]
+since $n(1 - n/(2p)) \le p/2$ for all $0 \le n \le p$. Combining with $3A \le p + n + 2s$ and $D = k - s$ yields
+\[
+3A \le p + 2k + \frac{p}{2C} + o(p).
+\]
+In particular:
+\begin{itemize}
+  \item At $C = 3$ and full markings ($n = p$), $D/p \ge \frac{1}{2}(1 - 1/(2\cdot 3)) - o(1) = 5/12 - o(1) > 11/27$.
+  \item At $C = 5$ and limiting rate $R = 1/2$, $A/p \le \frac{1}{3}(1 + 1 + 1/10) + o(1) = 7/10 + o(1)$, strictly below the Johnson agreement $1/\sqrt{2}$ since $2 \cdot 7^2 = 98 < 100 = 10^2$.
+\end{itemize}
+Because $b_0 \ge 2$ unconditionally (as $-1 \in B_{\mathrm{sym}}$), the $C = 5$ guarantee holds for every prime $\ell > p^{5(p-1)/2}$; when $\ell$ generates $\F_p^*/\{\pm 1\}$, already $\ell \ge p^5$ suffices. Note also that replacing~\eqref{eq:band-d} by the finite-prime bound $n - 2D \le b_p$ of Theorem~\ref{thm:overlap-main} transfers every finite-prime conclusion under $\ell^{b_0} \ge p^{C(p-1)}$ as $(C - 1)(n - b_p) \le 2CD$, while preserving zero rank loss at a fixed~$D$ holds unconditionally whenever $\ell^w > (2D + 2)^{(D + 1)(p - 1)}$ ($w = \ord_p(\ell)$) by Hadamard's bound on a $(2D + 2) \times (2D + 2)$ minor.
+
+%=============================================================================
+\section{The Local Logarithm, Diagonal Pad\'e Obstructions, and Exponent Rigidity}
+\label{sec:overlap}
+%=============================================================================
+
+The ergodic-analytic method of Sections~\ref{sec:band} and~\ref{sec:higher} gives sharp asymptotic capacity but no effective starting prime. We now turn to a completely independent $p$-adic method at the unique prime above~$p$ in $\Q(\zeta_p)$, proving Theorem~\ref{thm:overlap-main} and a sharp characteristic-$p$ rigidity lemma.
+
+\subsection{Intrinsic primitive reduction over the exponent field}
+
+Let $p \ge 7$ be prime, $\zeta = \zeta_p$ a primitive $p$-th root of unity in characteristic zero, and $S \subset \F_p$ a set of $n$ exponents, each marked with one projective value $c_i \in \{0, 1, \infty\}$. Suppose a nonzero polynomial pair of degrees at most~$D$ over $\Q(\zeta)$ satisfies the marks (simultaneous zeros allowed) and each of the three color classes has size at most~$D$ (which holds automatically when $F, G, F - G$ are all nonzero). We examine the sub-capacity regime $g = n - 2D > 0$.
+
+As shown in Theorem~\ref{thm:pade-cond} below, reducing a scaled integral solution modulo $\pi = \zeta - 1$ produces a nonzero pair of degree at most~$D$ solving the analogous projective mark problem over $\F_p$ at the exponent sites $i \in S$ themselves. Every such $\F_p$-solution has linearly independent coordinates: a constant projective ratio would force the common factor to vanish at at least $n - D > D$ points. Moreover, any two solutions over $\F_p$ have the same projective ratio because their cross product has degree at most $2D < n$ and vanishes on~$S$. Dividing out the greatest common divisor yields a unique \emph{primitive pair} $(f_0, g_0) \in \F_p[x]^2$ up to a nonzero scalar. Let $d = \max(\deg f_0, \deg g_0)$ be its degree, and let $\beta$ count the marks in~$S$ where $(f_0(i), g_0(i))$ takes a projective value different from $c_i$. Every wrong mark is a root of the canceled common factor, and counting roots of the three nonzero linear combinations yields
+\[
+d + \beta \le D, \qquad n - \beta \le 3d.
+\]
+Applying a constant invertible $2 \times 2$ transformation over $\F_p$ in the target space, we normalize $(f_0, g_0)$ to be monic of degrees $d$ and $d - r$, where $1 \le r \le d$ is intrinsic: $r$ is the local mapping degree (ramification index) of $f_0/g_0$ at $x = \infty$. We lift this $2 \times 2$ matrix to any $\pi$-integral invertible matrix over $\Z_p[\pi]$ and apply it simultaneously to the marked lines (which need no longer remain $0, 1, \infty$ in the new coordinates).
+
+\subsection{The diagonal Pad\'e congruence}
+
+Set $\delta = d + \beta$, $H = D - \delta \ge 0$, and $g = n - 2D > 0$. Note that
+\[
+g + 2H + r = n - 2\delta + r \le n - d - \beta \le p - 1,
+\]
+since $d \ge r$ and $n \le p$ (in fact $g + 2H + r = (n - 2d - 2\beta) + r \le p - 1$ because $d \ge r \ge 1$ and $2d + 2\beta - r \ge d \ge 1$).
+
+\begin{theorem}[Diagonal Pad\'e obstruction]
+\label{thm:pade-cond}
+Under the hypotheses above, there exist polynomials $A_1, B_1 \in \F_p[y]$, not both zero, with $\deg A_1 \le H$, $\deg B_1 \le H + r$, and
+\begin{equation}
+\label{eq:pade}
+A_1(y) \equiv \left(\frac{\log(1 + y)}{y}\right)^r B_1(y) \pmod{y^{g + 2H + r}},
+\end{equation}
+where $\log(1 + y) = \sum_{j=1}^{p-1} (-1)^{j-1} y^j / j \in \F_p[y]$ is the truncated logarithm.
+\end{theorem}
+
+\begin{proof}
+Work in the discrete valuation ring $\Z_p[\pi]$, where $\pi = \zeta - 1$ satisfies the Eisenstein minimal polynomial $\Phi_p(1 + X)$, so $v_\pi(p) = p - 1$. Define the uniformizer
+\[
+t = \sum_{a=1}^{p-1} \frac{(-1)^{a-1}}{a} \pi^a \in \Z_p[\pi],
+\]
+which satisfies $t \equiv \pi \pmod{\pi^2}$ and identifies $\Z_p[\pi]/(t^{p-1}) = \Z_p[\pi]/(p) \cong \F_p[t]/(t^{p-1})$.
+
+We first check the local logarithm congruence
+\begin{equation}
+\label{eq:local-log}
+\frac{\zeta^i - 1}{t} \equiv \sum_{a=1}^{p-1} \frac{i^a}{a!} t^{a-1} \pmod{t^{p-1}}
+\end{equation}
+for every integer $i$. Because dividing by $t$ drops valuation by~$1$, this requires $\zeta^i - 1 \equiv \sum_{a=1}^{p-1} i^a t^a / a! \pmod{t^p}$. Write $T(X) = \sum_{a=1}^{p-1} (-1)^{a-1} X^a / a \in \Z_{(p)}[X]$. Both $(1 + X)^i - 1$ and $\sum_{a=1}^{p-1} i^a T(X)^a / a!$ belong to $\Z_{(p)}[X]$ and match in $\Q[[X]]$ through degree $p - 1$ (where both equal $\exp(i \log(1 + X)) - 1$); hence their difference lies in $X^p \Z_{(p)}[X]$. Substituting $X = \pi$ and dividing by~$t$ establishes~\eqref{eq:local-log} unconditionally.
+
+Substitute $X = 1 + tY$ into the cyclotomic polynomial pair, scale both polynomials together so all coefficients lie in $\Z_p[\pi]$ with at least one unit, and apply the lifted target transformation modulo $t^{p-1}$. Write the resulting pair in $\F_p[Y, t]/(t^{p-1})$ as
+\[
+F(Y, t) = \sum_{j=0}^{p-2} F_j(Y) t^j, \qquad G(Y, t) = \sum_{j=0}^{p-2} G_j(Y) t^j,
+\]
+with $\deg_Y F_j, \deg_Y G_j \le D$. At $t = 0$,~\eqref{eq:local-log} evaluates $Y$ at $i \in \F_p$, giving the $\F_p$-solution $(F_0, G_0) = (C f_0, C g_0)$ of Section~\ref{sec:overlap} for some nonzero $C \in \F_p[Y]$ of degree at least~$\beta$ (since $C$ vanishes at every wrong mark). In particular, $\deg F_0 = d + \deg C \ge \delta$ and $\deg G_0 = d - r + \deg C \ge \delta - r$.
+
+Define the \emph{diagonal index} before fixing precision by
+\[
+L = \max_{0 \le j < p-1} \big\{\deg F_j - j,\; \deg G_j - j + r\big\}.
+\]
+Since $j = 0$ gives $\deg F_0 \ge \delta$ and every $j \ge 0$ gives $\deg F_j - j \le D$ and $\deg G_j - j + r \le D + r$, we have $\delta \le L \le D + r$. Put $J = n - \delta - L + r$. Because $L \le D + r$ and $\delta \le D$, we have $J \ge n - 2D = g > 0$, while $L \ge \delta$ gives $J \le n - 2\delta + r \le p - 1$.
+
+Set $E(v) = \sum_{a=1}^{p-1} v^a / a! \in \F_p[v]$ and $Y = E(tx)/t$. Consider the cross product
+\[
+\Psi(x, t) = F\!\left(\frac{E(tx)}{t}, t\right) g_0(x) - G\!\left(\frac{E(tx)}{t}, t\right) f_0(x) \in \F_p[x, t]/(t^{p-1}).
+\]
+At any term $t^a Y^b$ in $F$ (with $b - a \le L$) multiplied by $g_0(x)$ (degree $d - r$), the coefficient of $t^j$ has $x$-degree at most $(b + j - a) + (d - r) \le L + d - r + j$. Similarly, any term $t^a Y^b$ in $G$ (with $b - a \le L - r$) multiplied by $f_0(x)$ (degree~$d$) contributes $x$-degree at most $(b + j - a) + d \le L + d - r + j$. Whenever $0 \le j < J$, this $x$-degree is strictly less than $L + d - r + J = n - \beta$. On the other hand, at every one of the $n - \beta$ correct marks $x = i \in S$, both $(F(E(ti)/t, t), G(E(ti)/t, t))$ and $(f_0(i), g_0(i))$ lie in the same transformed marked line modulo $t^{p-1}$, so $\Psi(i, t) \equiv 0 \pmod{t^{p-1}}$. A polynomial of degree $< n - \beta$ with $n - \beta$ roots in $\F_p$ vanishes identically; thus the coefficient of $t^j$ in $\Psi(x, t)$ is identically zero for every $0 \le j < J$.
+
+Now define the diagonal polynomials $A_*, B_* \in \F_p[y]$ by
+\[
+[y^j] A_*(y) = [Y^{L+j}] F_j(Y), \qquad [y^j] B_*(y) = [Y^{L-r+j}] G_j(Y).
+\]
+By definition of~$L$, $A_*$ and $B_*$ are not both zero, and $\deg A_* \le D - L$, $\deg B_* \le D - L + r$. Substitute $x = v/t$ in $\Psi(x, t)$ and extract the Laurent coefficient of $t^{-(L + d - r)}$. Every term of $\Psi(x, t)$ with $t$-power $j < J$ already vanished identically, while any term with $t$-power $j \ge J$ contributes $v$-degree $j + L + d - r \ge J + L + d - r$. On the other hand, expanding $\Psi(v/t, t)$ directly by powers of~$t$ shows that only the leading terms $v^d$ of $f_0$, $v^{d-r}$ of $g_0$, and the exact diagonal coefficients $[Y^{L+j}] F_j$, $[Y^{L-r+j}] G_j$ contribute to $t^{-(L + d - r)}$, yielding
+\[
+v^{d-r} E(v)^{L-r} \Big( E(v)^r A_*(E(v)) - v^r B_*(E(v)) \Big) \equiv 0 \pmod{v^{J + L + d - r}}.
+\]
+Since $E(v) = v + O(v^2)$, the prefactor $v^{d-r} E(v)^{L-r}$ has exact order $L + d - 2r$, and canceling it together with $E(v)^r$ yields
+\[
+A_*(E(v)) - \left(\frac{v}{E(v)}\right)^r B_*(E(v)) \equiv 0 \pmod{v^J}.
+\]
+Because $E(\log(1 + y)) \equiv y \pmod{y^p}$ in $\F_p[[y]]$ and $J \le p - 1$, substituting $v = \log(1 + y)$ preserves precision modulo $y^J$ and gives
+\[
+A_*(y) \equiv \left(\frac{\log(1 + y)}{y}\right)^r B_*(y) \pmod{y^J}.
+\]
+If $A_* = 0$, then $B_* \equiv 0 \pmod{y^J}$; since $J - (D - L + r) = n - \delta - D \ge n - 2D > 0$, this would force $B_* = 0$, contradiction. Hence $A_* \ne 0$, which forces $L \le D$. Finally, setting $A_1(y) = y^{L - \delta} A_*(y)$ and $B_1(y) = y^{L - \delta} B_*(y)$ gives $\deg A_1 \le D - \delta = H$, $\deg B_1 \le H + r$, and congruence modulo $y^{J + L - \delta} = y^{n - 2\delta + r} = y^{g + 2H + r}$, proving~\eqref{eq:pade}.
+\end{proof}
+
+\subsection{Two all-prime inequalities: unramified Cauchy determinant and doubling}
+
+\begin{corollary}[All-prime inequalities from Theorem~\ref{thm:pade-cond}]
+\label{cor:all-prime-pade}
+Under the hypotheses of Theorem~\ref{thm:pade-cond}:
+\begin{enumerate}
+  \item If $r = 1$ (unramified exponent map at infinity), then $g \le 1$, i.e.\ $2D + 1 \ge n$, and consequently $3A \le p + 2k + 1$ for arbitrary triple overlaps.
+  \item For every $r \ge 1$,
+  \begin{equation}
+  \label{eq:doubling-bound}
+  g \le H + r, \qquad 9D \ge 4n + 2\beta - 3r,
+  \end{equation}
+  and consequently $12A \le 4p + 9k - s - 2\beta + 3r$ and $15A \le 6p + 9k - 2\beta + 3r$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(1), suppose $r = 1$ and $g \ge 2$. Multiplying~\eqref{eq:pade} by~$y$ gives $y A_1(y) \equiv \log(1 + y) B_1(y) \pmod{y^{2H + 4}}$. Put $m = H + 1$. Since $\deg(y A_1) \le m$, the coefficients of $y^i$ in $\log(1 + y) B_1(y)$ must vanish for $m + 1 \le i \le 2m + 1$. Because $[y^k]\log(1 + y) = (-1)^{k-1}/k$, the resulting $(m+1) \times (m+1)$ linear system on the coefficients of $B_1$ has matrix (up to row and column signs)
+\[
+\left(\frac{1}{i - j}\right)_{m + 1 \le i \le 2m + 1,\; 0 \le j \le m}.
+\]
+Because $2m + 1 = 2H + 3 \le g + 2H + 1 \le p - 1$, every difference $i - j$ lies in $\{1, \dots, p - 1\}$, so the Cauchy determinant is nonzero in $\F_p$. This forces $B_1 = 0$ and hence $A_1 = 0$, contradiction. Thus $g \le 1$, i.e.\ $2D + 1 \ge n$. (When $n$ is odd, this matches the elementary coefficient-count upper bound $D = (n - 1)/2$.)
+
+For~(2), let $v = \ord_0(A_1) = \ord_0(B_1)$ (equal since $\log(1 + y)/y$ is a unit and the modulus in~\eqref{eq:pade} exceeds $\max(\deg A_1, \deg B_1)$). Put $A_1(y) = y^v \widetilde{A}(y)$, $B_1(y) = y^v \widetilde{B}(y)$, and define the rational function $R(1 + y) = y^r \widetilde{A}(y)/\widetilde{B}(y) \in \F_p(x)$ ($x = 1 + y$). After canceling $\gcd(\widetilde{A}, \widetilde{B})$, we have $\deg R \le H + r - v$, $R$ has order $r \ge 1$ at $x = 1$, and~\eqref{eq:pade} states $R(1 + y) \equiv (\log(1 + y))^r \pmod{y^{g + 2H + 2r - v}}$.
+
+In $\F_p[[y]]$, $L(y) = \sum_{j=1}^{p-1} (-1)^{j-1} y^j/j$ satisfies $L'(y) \equiv (1 + y)^{-1} \pmod{y^{p-1}}$. Differentiating $L(2y + y^2) - 2L(y)$ gives zero modulo $y^{p-1}$, so $L(2y + y^2) \equiv 2 L(y) \pmod{y^p}$. Raising both sides to the $r$-th power increases the agreement order by $r - 1$:
+\[
+L(2y + y^2)^r \equiv 2^r L(y)^r \pmod{y^{p + r - 1}}.
+\]
+Because $g + 2H + r \le p - 1$ and $v \ge 0$, we have $p + r - 1 \ge g + 2H + 2r - v$, and therefore
+\[
+R(x^2) - 2^r R(x) \equiv 0 \pmod{(x - 1)^{g + 2H + 2r - v}}.
+\]
+Write $R(x) = P(x)/Q(x)$ in lowest terms. Since $\gcd(P, Q) = 1$ implies $\gcd(P(x^2), Q(x^2)) = 1$, $\deg R(x^2) = 2\deg R > \deg R \ge 1$, and $2^r \not\equiv 0 \pmod p$ ($p$ odd), the rational function $R(x^2) - 2^r R(x)$ is not identically zero. Its denominator $Q(x^2) Q(x)$ does not vanish at $x = 1$, and its numerator $P(x^2) Q(x) - 2^r P(x) Q(x^2)$ has degree at most $3\deg R \le 3(H + r - v)$. Hence
+\[
+g + 2H + 2r - v \le 3(H + r - v) \implies g \le H + r - 2v \le H + r.
+\]
+Rearranging $n - 2D \le D - \delta + r$ gives $3D \ge n + \delta - r$; combining with $3\delta = 3d + 3\beta \ge n + 2\beta$ yields $9D \ge 4n + 2\beta - 3r$. Substituting $D = k - s$, $n \ge 3A - p - 2s$, and $s \ge 3A - 2p$ yields $12A \le 4p + 9k - s - 2\beta + 3r$ and $15A \le 6p + 9k - 2\beta + 3r$.
+\end{proof}
+
+\subsection{Reduced rigidity in characteristic \texorpdfstring{$p$}{p}}
+
+Before checking lifts via~\eqref{eq:pade}, the reduced primitive pair $(f_0, g_0)$ over $\F_p$ already obeys a sharp derivative rigidity bound. Keep the notation of Section~\ref{sec:overlap}, write $f = f_0$, $G = g_0$ of degrees $d, d - r$, set $j = p - n + \beta$, and let $J \in \F_p[X]$ be the monic product over the $j$ omitted or wrong-color exponents. Thus $2d + j < p$ and $3d + j \ge p$. Assume $2d < p - 1$ (automatic whenever $27D \le 11p$ for $p \ge 7$). If $\infty$ is one of the three colors in these target coordinates, then multiplying the three linear factors forces $r \le 3d + j - p$. Otherwise, translate the three finite colors so their sum is~$0$ (shifting $f$ by a scalar multiple of~$G$), and let $z^3 + a z + b$ be the monic cubic with these three roots.
+
+\begin{lemma}[Reduced characteristic-$p$ rigidity]
+\label{lem:rigidity}
+In the setting above (with $2d < p - 1$ and finite colors summing to~$0$):
+\begin{enumerate}
+  \item If $a = 0$, then either $3r \le 4d + 2j - p - 1$, or $p \equiv 1 \pmod 3$ and $f/G = \lambda (X - \alpha)^{(p-1)/3}$ with $\lambda^3 = -b$ and $J(\alpha) = 0$.
+  \item If $a \ne 0$, then $2r \le 4d + 2j - p - 1$. Under the additional hypotheses $2d + 2j \le p$ and $5d + 2j < 2p$, one has $4r \le 5d + 2j - p - 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $H_0 = f^3 + a f G^2 + b G^3$. Since $H_0$ vanishes at all $p - j$ correctly colored points in $\F_p$, there exists a polynomial $U \in \F_p[X]$ with
+\[
+J H_0 = (X^p - X) U, \qquad w = \deg U = 3d + j - p < d.
+\]
+Since $U \mid H_0$ and $\gcd(f, G) = 1$, $U$ is coprime to~$G$. For any $v \in \F_p[X]$, put $L(v) = 3 v' J U + v(J' U - J U')$, and set $A = L(f)$, $B = L(G)$. Differentiating $J f^3 / U = (X^p - X) - J(a f G^2 + b G^3)/U$ in $\F_p(X)$ (where $(X^p)' = 0$) gives
+\[
+\frac{f^2 A}{U^2} = \left(\frac{J f^3}{U}\right)' = -1 - \left(\frac{J(a f G^2 + b G^3)}{U}\right)'.
+\]
+Let $l = 2$ if $a \ne 0$ and $l = 3$ if $a = 0$. The fraction inside the right-hand derivative has degree at infinity (numerator degree minus denominator degree) equal to $p - lr$. If $p - lr > 1$, then $1 < p - lr < p$, so its derivative has exact degree $p - lr - 1 \ge 1$, whence $\deg(f^2 A / U^2) = p - lr - 1$ and therefore
+\[
+\deg A = 4d + 2j - p - lr - 1 \ge 0.
+\]
+If instead $p - lr \le 1$, the right-hand side has degree at most~$0$ at infinity, whereas $\deg(f^2 A / U^2) \ge 2(d - w) \ge 2$ whenever $A \ne 0$ (since $w < d$). Hence $A = 0$. This cannot occur when $a \ne 0$ ($l = 2$), because $r \le d$ and $2d < p - 1$ force $p - 2r \ge p - 2d > 1$. When $a = 0$, $A = 0$ means $(J f^3 / U)' = 0$ in $\F_p(X)$, so $J f^3 / U \in \F_p(X^p)$. Since $\deg U < d < p$, the canceled denominator has degree $< p$ and must be constant, so $J f^3 / U$ is a monic polynomial $p$-th power of degree~$p$, namely $(X - \alpha)^p$ for some $\alpha \in \F_p$. Subtracting from $X^p - X$ yields $b J G^3 / U = \alpha - X$, and dividing gives $(f/G)^3 = -b (X - \alpha)^{p-1}$. Unique factorization in $\F_p[X]$ forces $p \equiv 1 \pmod 3$, $J(\alpha) = 0$, and $f/G = \lambda (X - \alpha)^{(p-1)/3}$ with $\lambda^3 = -b$.
+
+For the sharpened $a \ne 0$ bound, differentiate $J H_0 = (X^p - X) U$ and use homogeneity of $H_0$ to obtain
+\[
+(3f^2 + a G^2) A + (2a f G + 3b G^2) B = -3 U^2.
+\]
+Setting $z_0 = 3b/(2a)$ gives $2a f G + 3b G^2 = 2a G (f + z_0 G)$, whence
+\[
+(f + z_0 G) \;\big|\; (3z_0^2 + a) G^2 A + 3 U^2.
+\]
+Here $G$ is nonconstant (otherwise $r = d$ and $\deg A = 4d + 2j - p - 2d - 1 = 2d + 2j - p - 1 < 0$, impossible), so the dividend is nonzero by $\gcd(f, G) = \gcd(G, U) = 1$. Since $5d + 2j < 2p$ implies $2w < d = \deg(f + z_0 G)$, we must have $\deg(G^2 A) \ge d$, i.e.\ $2(d - r) + (4d + 2j - p - 2r - 1) \ge d$, giving $4r \le 5d + 2j - p - 1$.
+\end{proof}
+
+At $p = 13$, $j = 1$, $J = X - 9$, $a = 4$, $b = 0$, the pair $f = 4X^4 + 12X^3 + 7X^2 + 10X$, $G = 11X^2 + 10X + 7$ achieves equality in $4(\delta - r) \ge p - \delta + 1 + 3\beta$ ($\delta = 5, r = 2, \beta = 1$).
+
+\subsection{Orthogonal polynomial certificates across all 60 primes \texorpdfstring{$7 \le p \le 307$}{7 <= p <= 307}}
+
+We now describe the exact finite certification of Theorem~\ref{thm:overlap-main}(3) across all 60 primes $7 \le p \le 307$ (implemented in \texttt{generic.py} and \texttt{overlap.py}).
+
+Invert the unit $\log(1 + y)/y$ in $\F_p[[y]]/(y^{p-1})$ and put $S_r(y) = (y/\log(1 + y))^r$. Equation~\eqref{eq:pade} is equivalent to
+\[
+S_r(y) A_1(y) \equiv B_1(y) \pmod{y^{g + 2H + r}},
+\]
+with $A_1 \ne 0$ (since precision exceeds $H + r$), $\deg A_1 \le H$, $\deg B_1 \le H + r$, and necessary profile constraints
+\[
+1 \le r, \qquad H + r \le D \le \frac{p - 1}{2}, \qquad g \le p - 2(H + r), \qquad 3g \le p - 6H,
+\]
+the last coming from $n \le 3d + \beta \le 3(D - H)$ and $n \le p$. Writing $s_i = [y^{r + 1 + i}] S_r(y)$ for $0 \le i < N = p - 2 - r$, vanishing of the coefficients of $y^{H + r + 1}, \dots, y^{g + 2H + r - 1}$ in $S_r A_1$ is exact equivalence to the $(H + g - 1) \times (H + 1)$ Hankel rectangle
+\[
+M_r(H, g) = (s_{i+j})_{0 \le i < H + g - 1,\; 0 \le j \le H}
+\]
+having a nonzero kernel (the reversed coefficient vector of~$A_1$).
+
+\begin{proposition}[Normal-index orthogonal polynomial certificate]
+\label{prop:orth-cert}
+Fix $p$ and $r$, and define the Hankel bilinear form $[x^i, x^j] = s_{i+j}$ for $i + j < N$. Suppose $l \ge 0$ is a normal index (meaning the $l \times l$ leading Hankel square $(s_{i+j})_{0 \le i, j < l}$ is invertible) and $U \in \F_p[x]$ is a monic polynomial of degree~$l$ satisfying $[U, x^i] = 0$ for $0 \le i < l$. Let $t \in [l, N - l]$ be the smallest index $i \ge l$ with $[U, x^i] \ne 0$ (or $t = N - l$ if none exists). Then:
+\begin{enumerate}
+  \item For every $H$ with $l \le H \le t$ in the allowed range, $M_r(H, g)$ has a nonzero kernel if and only if $g \le t - H + 1$.
+  \item If $t < N - l$, then $t + 1$ is again a normal index.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $H + g - 1 \le t$ (i.e.\ $g \le t - H + 1$), then every row index $i$ of $M_r(H, g)$ is strictly less than~$t$, so $U$ itself (padded with $H - l$ trailing zeros) lies in $\ker M_r(H, g)$. Conversely, suppose $H + g - 1 > t$; by the precision bound, $t < N - l$. Change column coordinates of $M_r(H, g)$ to the basis
+\[
+1,\, x,\, \dots,\, x^{l-1},\; U,\, x U,\, \dots,\, x^{H - l} U.
+\]
+On the first $l$ rows ($0 \le i < l$), the $U$-block is identically zero because $(l - 1) + (H - l) = H - 1 < t$, while the left block is the invertible $l \times l$ leading square. On the $H - l + 1$ rows $i = t - (H - l), \dots, t$ (note $t - (H - l) \ge l$ since $H \le t$), the $(H - l + 1) \times (H - l + 1)$ submatrix on the $U$-block is anti-lower-triangular with constant nonzero anti-diagonal $[U, x^t] \ne 0$. Hence the full matrix has trivial kernel, proving~(1). Applying the exact same block-triangular argument to the $(t + 1) \times (t + 1)$ leading square ($H = t$, rows $0 \dots t$) proves its invertibility, establishing~(2).
+\end{proof}
+
+Starting from $U = 1$ at $l = 0$ and stepping to $j = t + 1$ by canceling moments $l - 1, l, \dots, j - 1$ inductively generates consecutive normal-index intervals covering all $0 \le H \le (p - 1)/2 - r$. Across all 60 primes $7 \le p \le 307$, this certifies all $211{,}572$ feasible pairs $(r, H)$ using $158{,}550$ checked monic polynomials (cross-checked by direct rectangular Gaussian elimination for all 11 primes $7 \le p \le 43$), yielding Table~\ref{tab:small-primes}: $b_p \le 4$ for 56 of the 60 primes, with only four larger values $b_{239} = b_{283} = 5$, $b_{31} = 6$, and $b_{89} = 7$. On the full $p$-cycle ($g$ odd), every prime $7 \le p \le 307$ satisfies $D/p \ge 13/31 > 11/27$.
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive characteristic-zero bounds $n - 2D \le b_p$ across all $60$ primes $7 \le p \le 307$ ($211{,}572$ profiles, $158{,}550$ orthogonal polynomial certificates), with half-rate all-overlap beyond-Johnson exclusion.}
+\label{tab:small-primes}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+\textbf{Primes in $7 \le p \le 307$} & \textbf{Count} & \textbf{All-mark $b_p$} & \textbf{Full-cycle $D_{\min}$} & \textbf{Full $D_{\min}/p$} \\
+\midrule
+$p \in \{7, 11, 13, 17, 19, 23\}$ & $6$ & $2$ & $(p - 1)/2$ & $\ge 3/7 \approx 0.4286$ \\
+Other $50$ primes (all except $4$ below) & $50$ & $3$ or $4$ & $(p - 3)/2$ & $\ge 13/29 \approx 0.4483$ \\
+$p = 239$ & $1$ & $5$ & $117$ & $117/239 \approx 0.4895$ \\
+$p = 283$ & $1$ & $5$ & $139$ & $139/283 \approx 0.4912$ \\
+$p = 31$ & $1$ & $6$ & $13$ & $13/31 \approx 0.4194$ \\
+$p = 89$ & $1$ & $7$ & $41$ & $41/89 \approx 0.4607$ \\
+\midrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\raggedright Half-rate strict beyond-Johnson test ($K = \lfloor p/2 \rfloor$, $k = K - 1$, $A = \lfloor \sqrt{kp - 1} \rfloor$): $3$ fits excluded across all overlaps for $p = 37$ and every prime $43 \le p \le 307$ ($51$ primes; e.g.\ at $p = 307$: $K=153$, $A=216$, $2{,}926$ pairs, $0$ survivors).} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Substantive limits of~\eqref{eq:pade}]
+Both the $r = 1$ hypothesis and the finite-prime nature of the Pad\'e sweep are substantive. First, marking the six sites $\{\pm 1\}, \{\pm 2\}, \{\pm 3\}$ with three distinct colors gives an $r = 2$ exponent map $x^2$ realized on the cycle in degree~$2$ by $X + X^{-1}$ for every tested~$p$ (in both characteristic zero and finite fields). Second, the Pad\'e matrix $M_r(H, g)$ need not have maximal rank simply because it has more rows than columns: at $p = 23$, $r = 4$, $H = 4$, $g = 4$, the ascending coefficient vectors
+\[
+A_1 = [4, 8, 22, 18, 12], \qquad B_1 = [4, 16, 12, 3, 12, 7, 19, 21, 1]
+\]
+satisfy~\eqref{eq:pade} to precision~$16$. Sweeping $1 \le r \le 8$, $0 \le H \le 7$ over $7 \le p \le 307$ with $2H + 2r + g \le p - 1$ yields $(930, 34, 12, 0, 0)$ nontrivial Pad\'e solutions for $g = 2, 3, 4, 5, 6$ respectively. For arbitrary large primes, a uniform run bound $t - l + 1 \le \gamma p$ with any $\gamma < 5/27$ would prove $27D > 11p$ effectively across all omission patterns, but remains open.
+\end{remark}
+
+%=============================================================================
+\section{Effective Spectral Bounds for the Cubic-Character Hankel Matrix}
+\label{sec:cubic}
+%=============================================================================
+
+We now prove Theorem~\ref{thm:cubic-main}, establishing an explicit, effective spectral lower bound $\rank H > 52p/125$ for $p \ge 10^{28}$, its asymptotic maximality $(p - 1)/2 - o(p)$, the sharpened two-embedding finite-characteristic transfer $\ell \ge p^{20}$, and the complete all-characteristic census for all 29 cubic primes $7 \le p \le 307$.
+
+\subsection{The cubic-character coloring and characteristic-free rank inequality}
+
+Let $p \equiv 1 \pmod 3$ be prime, set $m = (p - 1)/2$, and color $\F_p^*$ by the three cosets of cubes while assigning $0 \in \F_p$ to the cube class. Fix a field of characteristic $\ell \ne p$ containing a primitive $p$-th root~$\zeta$ (and a primitive cube root of unity $\omega$ when $\ell \ne 3$). For $\ell \ne 3$, let $\chi : \F_p^* \to \{1, \omega, \omega^2\}$ be a multiplicative character of exact order~$3$, set $c(x) = \chi(x)$ for $x \ne 0$, $c(0) = 1$, and $b(x) = \chi(x)^{-1}$ for $x \ne 0$, and normalize the three lines to $F = c(x) G$. For $\ell = 3$, let $\psi : \F_p^* \to (\F_3, +)$ be a surjective group homomorphism (additive cubic logarithm), set $c(x) = b(x) = \psi(x)$ for $x \ne 0$, $c(0) = 0$, and normalize the three lines to $F = c(x) G$. In both cases define the $m \times m$ Hankel matrix
+\[
+H_{ij} = b(1 + i + j), \qquad 0 \le i, j < m.
+\]
+
+\begin{proposition}[Rank inequality and asymptotic maximality]
+\label{prop:hankel-rank}
+In every characteristic $\ell \ne p$, $D \ge \rank H - 1$. In characteristic zero, $D \ge \rank_{\Q(\omega)}(H)$, and $\rank_{\Q(\omega)}(H) = m - o(p)$ as $p \to \infty$.
+\end{proposition}
+
+\begin{proof}
+Assume $D < m$ and let $(F, G)$ be a nonzero pair of degree at most~$D$ satisfying $F(\zeta^x) = c(x) G(\zeta^x)$ for all $x \in \F_p$. Necessarily $G \ne 0$ (else $F$ vanishes at $p > D$ sites). For every $j \in \F_p^*$, the unnormalized discrete Fourier transform $\widehat{c}(j) = \sum_{x \in \F_p} c(x) \zeta^{-jx}$ evaluates via $u = jx$ and $\sum_{u \ne 0} \zeta^{-u} = -1$ to
+\[
+\widehat{c}(j) = \begin{cases}
+  1 + \tau b(j) & (\ell \ne 3), \\
+  \tau + b(j) & (\ell = 3),
+\end{cases}
+\qquad \text{where } \tau = \sum_{x \ne 0} c(x) \zeta^{-x}.
+\]
+When $\ell \ne 3$, $\tau \ne 0$ by Fourier invertibility on the nonzero function $\mathbf{1}_{x \ne 0} \chi(x)$ (whose zero-frequency sum vanishes). Since $\deg F \le D$, the transform of $F(\zeta^x) = c(x) G(\zeta^x)$ vanishes at every frequency $D < t \le p - 1$. Expanding $G(X) = \sum_{j=0}^D G_j X^j$ yields $\sum_{j=0}^D G_j (b(t - j) + a) = 0$ for a fixed scalar~$a$ ($a = \tau^{-1}$ if $\ell \ne 3$, $a = \tau$ if $\ell = 3$). Taking $t = 1 + D + i + l$ for $0 \le i < m$ and $0 \le l < m - D$ places the reversed coefficient vector of~$G$ at $m - D$ shifted offsets inside $\ker(H + a \mathbf{1}\mathbf{1}^T)$. Since these $m - D$ vectors are linearly independent, $m - D \le m - \rank(H + a \mathbf{1}\mathbf{1}^T) \le m - (\rank H - 1)$, giving $D \ge \rank H - 1$.
+
+In characteristic zero, choose $(F, G)$ over $\Q(\zeta, \omega)$ with $D < m$. Pick any noncube $u \in \F_p^*$, apply the Galois automorphism $\sigma_u : \zeta \mapsto \zeta^u$ fixing $\omega$, and scale the first coordinate by $\chi(u)$. The resulting pair $(\chi(u) F^{\sigma_u}, G^{\sigma_u})$ is collinear with $(F, G)$ at all $p - 1$ sites $\zeta^x$ ($x \ne 0$). Because their Wronskian determinant has degree at most $2D < p - 1$, it vanishes identically, forcing collinearity at $x = 0$ as well. Since the transformed line at $x = 0$ is $F = \chi(u) G \ne G$, we must have $F(1) = G(1) = 0$, i.e.\ $\sum_{j=0}^D G_j = 0$, which kills the constant shift $a \mathbf{1}\mathbf{1}^T$ and upgrades the bound to $D \ge \rank H$.
+
+For asymptotic maximality $R = \rank_{\Q(\omega)}(H) = m - o(p)$, note that the largest color class has size $(p + 2)/3$, so Theorem~\ref{thm:band-main} gives $d = m - o(p)$. At cap $m - 1$, a polynomial $G$ of degree $\le m - 1$ yields a valid pair $(F, G)$ of degree $\le m - 1$ if and only if the $m + 1$ high frequencies $m, \dots, 2m$ of $c(x) G(\zeta^x)$ vanish. On the reversed coefficient vector of~$G$, the first $m$ constraints form a nonzero multiple of $H + \tau^{-1} \mathbf{1}\mathbf{1}^T$ (rank at most $R + 1$), and the single remaining frequency adds at most~$1$ to the rank, leaving kernel dimension at least $m - R - 2$. Annulling the top $t$ coefficients of $F$ and $G$ imposes at most $2t$ extra linear conditions, so whenever $m - R - 2 > 2t$ we get $d \le m - 1 - t$. Hence $m - R \le 2(m - d) + 2 = o(p)$, proving $R = m - o(p)$.
+\end{proof}
+
+\subsection{Nullity as a spectral atom and Jackson-Weil moment comparison}
+
+Work over~$\C$ (which preserves $\rank H$) and write $\tr = p^{-1}\Tr$ for the normalized trace on $\C^p$. In the sample basis, let $D_{\chi} = \mathrm{diag}(1, \chi(1), \dots, \chi(p - 1))$ be unitary. Let $P$ be the orthogonal projection onto discrete Fourier frequencies $\{1, \dots, m\}$ (using the unitary DFT with negative sign in the exponential), set $S = 2P - I$ (unitary involution), and define the unitary operator
+\[
+M = S D_{\chi}^* S D_{\chi}.
+\]
+Let $r = \rank(P D_{\chi}(I - P))$. In Fourier coordinates, $P D_{\chi}(I - P)$ has $m$ rows $\{1, \dots, m\}$ and $m + 1$ columns $\{0, -1, \dots, -m\}$. Restricting to columns $\{0, -1, \dots, -(m-1)\}$ gives $\frac{\tau}{p} H + \frac{1}{p}\mathbf{1}\mathbf{1}^T$ with $\tau = \sum_{x \ne 0} \chi(x) \zeta^{-x} \ne 0$, whence $\rank H \ge r - 2$. The opposite mixed block $(I - P) D_{\chi} P$ has the exact same rank~$r$, because the Gram operators $I - (P D_{\chi} P)(P D_{\chi} P)^*$ and $I - (P D_{\chi} P)^*(P D_{\chi} P)$ on $\ran P$ share the same nonzero eigenvalues. Since $M - I = S D_{\chi}^*(S D_{\chi} - D_{\chi} S) = 2 S D_{\chi}^*(P D_{\chi} - D_{\chi} P)$, we have $\rank(M - I) = 2r$.
+
+Let $a_k = \tr(M^k)$. The Fej\'er kernel $K_9(z) = \frac{1}{81}|1 + z + \dots + z^8|^2 = \frac{1}{81}\big(9 + \sum_{k=1}^8 (9 - k)(z^k + z^{-k})\big)$ is nonnegative on the unit circle and equals~$1$ at $z = 1$. Evaluating $K_9(M)$ on the eigenvalues of~$M$ (of which at least $p - 2r$ equal~$1$) bounds the fraction of eigenvalue-$1$ multiplicity by $\tr(K_9(M))$, yielding
+\begin{equation}
+\label{eq:fejer-atom}
+1 - \frac{2\rank H}{p} \le \frac{4}{p} + \frac{1}{81}\left(9 + 2\sum_{k=1}^8 (9 - k)\Re a_k\right).
+\end{equation}
+
+\paragraph{Jackson smoothing and the Weil bound.}
+Let $s(t)$ be the period-$1$ sign function ($s(t) = 1$ on $(0, 1/2)$ and $-1$ elsewhere modulo~$1$). For $n = 2048$, form the Fej\'er and Jackson kernels on $\R/\Z$:
+\[
+F_n(t) = \frac{1}{n}\left|\sum_{j=0}^{n-1} e^{2\pi i j t}\right|^2, \qquad J_n(t) = \frac{F_n(t)^2}{\int_0^1 F_n(u)^2\,du}.
+\]
+Define the contraction $S_n$ to have Fourier diagonal $(s * J_n)(k/p)$ ($0 \le k < p$). Summing the squares of the triangular Fourier coefficients of $F_n$ gives $\int_0^1 F_n^2 = (2n^2 + 1)/(3n)$. On $|t| \le 1/2$, $F_n(t) \le \min(n, 1/(4nt^2))$ by the chord inequality; splitting at $|t| = 1/(2n)$ bounds $\int_{-1/2}^{1/2} |t| F_n(t)^2\,dt \le 2\int_0^{1/(2n)} t n^2\,dt + 2\int_{1/(2n)}^\infty \frac{dt}{16 n^2 t^3} = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}$, hence $\int |t| J_n(t)\,dt \le 3/(4n)$. Since shifting $s$ by~$t$ flips at most $2p|t| + 2$ signs among the $p$ frequencies (two jump discontinuities of magnitude~$2$), averaging over $J_n$ yields
+\[
+\tr|S - S_n| \le \frac{3}{n} + \frac{4}{p}.
+\]
+Because $S, S_n, D_{\chi}$ all have operator norm at most~$1$, telescoping across the $2k$ occurrences of~$S$ in $M^k$ bounds $|\tr(M^k) - \tr((S_n D_{\chi}^* S_n D_{\chi})^k)| \le 2k(3/n + 4/p)$ for all $1 \le k \le 8$.
+
+In sample coordinates, $S_n$ is convolution by odd steps $|h| < 2n$ with weights $c_n(h) = \frac{2i}{\pi h} \widehat{J}_n(h)$ (up to orientation), satisfying $\sum_h |c_n(h)|^2 \le 1$ by Parseval and (using $\pi > 3$ and exact rational harmonic summation at $n = 2048$)
+\[
+\sum_{|h| < 2n} |c_n(h)| \le \frac{4}{3} \sum_{j=0}^{2047} \frac{1}{2j + 1} < 7.
+\]
+Assume $p > 32n = 65536$ and $1 \le k \le 8$. Any closed $2k$-step walk of odd steps $|h_r| < 2n$ on $\Z/p\Z$ has total integer displacement strictly less than $4kn \le 32n < p$, so it lifts to a closed integer walk with $\sum_{r=1}^{2k} h_r = 0$, distinct visited integer offsets represent distinct residues modulo~$p$, and even-time offsets have parity opposite all odd-time offsets. Thus the factors $D_{\chi}$ and $D_{\chi}^*$ sit on disjoint sets of integer offsets!
+
+Let $b_{k, n}$ be the expected trace $\E[\tr((S_n D_{\mathrm{rand}}^* S_n D_{\mathrm{rand}})^k)]$ when $D_{\chi}$ is replaced by independent uniform cube roots of unity on~$\Z$. A closed walk contributes its step product to $b_{k, n}$ if every visited offset occurs a multiple of~$3$ times, and $0$ otherwise; once $p > 32n$, $b_{k, n}$ is independent of~$p$. In the deterministic trace, averaging over starting points $x \in \F_p$ gives $1$ for every balanced walk, and for an unbalanced walk gives a normalized character sum $p^{-1}\sum_{x \in \F_p} \chi(Q(x))$ (with $\chi(0)$ modified from~$0$ to~$1$) where $Q(x)$ has at most $2k$ distinct roots and at least one root of multiplicity prime to~$3$ (by parity separation of $D_{\chi}$ and $D_{\chi}^*$, using exponent~$2$ for $\overline{\chi}$). By Weil's multiplicative character bound~\cite[Theorem~5.41]{LidlNiederreiter1997}, $|\sum_{x \in \F_p} \chi_0(Q(x))| \le (2k - 1)\sqrt{p}$ (where $\chi_0(0) = 0$). Changing $\chi_0(0) = 0$ to $1$ alters at most $2k$ values of~$x$, and since $2k \le 16 < \sqrt{32n} < \sqrt{p}$ we have
+\[
+\frac{(2k - 1)\sqrt{p} + 2k}{p} \le \frac{2k}{\sqrt{p}}.
+\]
+Summing over all closed walks with $2k - 2$ free steps (each contributing $\sum |c_n(h)| < 7$) and applying Cauchy-Schwarz on the last two constrained steps against Parseval ($\sum |c_n(h)|^2 \le 1$) bounds the deterministic-versus-random smoothed discrepancy by $2k \cdot 7^{2k-2}/\sqrt{p}$. Comparing $b_{k, n}$ and $b_{k, n'}$ on an arbitrarily large odd cycle via~$S$ gives $|b_{k, n} - b_{k, n'}| \le 2k(3/n + 3/n')$, so $b_k = \lim_{n \to \infty} b_{k, n}$ exists and satisfies
+\begin{equation}
+\label{eq:moment-err}
+|a_k - b_k| \le 2k\left(\frac{6}{n} + \frac{4}{p}\right) + \frac{2k \cdot 7^{2k-2}}{\sqrt{p}} \qquad (1 \le k \le 8).
+\end{equation}
+
+\subsection{Exact limiting moments and the \texorpdfstring{$p \ge 10^{28}$}{p >= 10\^{}28} threshold}
+
+By parity separation and triple multiplicity, $b_k = 0$ unless $3 \mid k$, so among $1 \le k \le 8$ only $b_3$ and $b_6$ are nonzero. As $n \to \infty$, $\widehat{J}_n(h) \to 1$ for every fixed odd~$h$, and because every closed walk has equal numbers of forward and reverse bipartite steps, the edge weight simplifies to the real odd-step weight $w(h) = 2/(\pi h)$. Set $Z_j = \zeta(2j)/\pi^{2j}$ and $s_j = \sum_{h \text{ odd}} w(h)^{2j} = 2(4^j - 1) Z_j$, generated by $x \cot x = 1 - 2\sum_{j \ge 1} Z_j x^{2j}$. Direct formal series division gives
+\[
+s_1 = 1, \qquad s_2 = \frac{1}{3}, \qquad s_3 = \frac{2}{15}, \qquad s_6 = \frac{1382}{155925}.
+\]
+
+At $k = 3$, all three even times must visit one offset and all three odd times one offset, so $b_3 = s_3 = 2/15$.
+
+At $k = 6$, each parity side ($6$ visits) is either constant or split into two distinct offsets visited $3$ times each ($\binom{6}{3} = 20$ choices). Set $D_0 = (s_3^2 - s_6)/2$. Two constant sides contribute $s_6$. Exactly one split side contributes $40 D_0$. When both sides split, translate the smaller even vertex to~$0$, label the other even vertex $a > 0$ (even), and label the two distinct odd vertices $b, c$. For a fixed labeling, there are $20^2 = 400$ position assignments on the alternating $12$-cycle; if $t \in \{1, 2, 3, 4, 5\}$ edges join $0$ to $b$, degree-$6$ balance forces the other three edge multiplicities to be $6 - t, 6 - t, t$. Counting assignments by~$t$ yields the exact histogram
+\[
+(n_1, n_2, n_3, n_4, n_5) = (12, 96, 184, 96, 12).
+\]
+Put $g_t(a, b) = w(b)^t w(b - a)^{6-t}$ and $G_t(a) = \sum_{b \text{ odd}} g_t(a, b) = G_{6-t}(a)$. Removing the diagonal $b = c$ (whose sum over positive even $a$ equals $D_0$) and dividing by~$2$ for unordered $\{b, c\}$ yields
+\[
+b_6 = s_6 + 40 D_0 + \frac{1}{2} \sum_{t=1}^5 n_t \left(\sum_{a > 0 \text{ even}} G_t(a)^2 - D_0\right).
+\]
+Uniform dominated convergence holds across the smoothing $n \to \infty$ because $\sum_{b \text{ odd}} |g_{t, n}(a, b)| = O(1/a)$ uniformly in~$n$: splitting into $|b| \ge a/2$ and $|b - a| \ge a/2$, pulling out one factor $O(1/a)$, and applying weighted AM-GM bounds the remaining sum by $O(\sum_b (|b|^{-5} + |b - a|^{-5})) = O(1)$, whose square is summable in~$a$.
+
+Expanding $w(b)^t w(b - a)^{6-t}$ by partial fractions at the poles $b = 0$ and $b = a$ (where odd poles cancel by symmetric summation) yields
+\[
+G_t(a) = (-1)^t \left( A_t s_2 \left(\frac{2}{\pi a}\right)^2 + B_t s_1 \left(\frac{2}{\pi a}\right)^4 \right),
+\]
+with $A_t = \binom{1}{t-4} + \binom{1}{2-t}$ and $B_t = \binom{3}{t-2} + \binom{3}{4-t}$, giving $(A_t, B_t) = (1, 1), (1, 4), (0, 6), (1, 4), (1, 1)$ for $t = 1, 2, 3, 4, 5$. Hence $\sum_{a > 0 \text{ even}} G_t(a)^2 = A_t^2 s_2^2 Z_2 + 2 A_t B_t s_2 s_1 Z_3 + B_t^2 s_1^2 Z_4$, and exact rational evaluation yields
+\[
+b_6 = \frac{1286}{5775}, \qquad \frac{9 + 2(6 b_3 + 3 b_6)}{81} = \frac{851}{5775}.
+\]
+Sending $p \to \infty$ and then $n \to \infty$ already gives $\liminf \rank H/p \ge \frac{1}{2}(1 - 851/5775) = 2462/5775$. For an explicit threshold, compute the exact weight sums over $1 \le k \le 8$:
+\[
+\sum_{k=1}^8 2(9 - k)(2k) = 480, \qquad \sum_{k=1}^8 2(9 - k)(2k) 7^{2k-2} = 22{,}499{,}059{,}404{,}000.
+\]
+With $n = 2048$ and $T = 10^{14}$, for every $p \ge T^2 = 10^{28}$ equations~\eqref{eq:fejer-atom} and~\eqref{eq:moment-err} yield
+\[
+1 - \frac{2\rank H}{p} \le \frac{4}{T^2} + \frac{851}{5775} + \frac{480 \cdot 6}{81 \cdot 2048} + \frac{1920}{81 T^2} + \frac{22{,}499{,}059{,}404{,}000}{81 T} < \frac{42}{250},
+\]
+where $480 \cdot 6 / (81 \cdot 2048) = 5/288$. Rearranging gives $\rank H > (1 - 42/250)p/2 = 52p/125 > 11p/27$ (verified in Lean~4 by \texttt{spectralNumerics}).
+
+\subsection{Two-embedding cubic transfer and all-characteristic small-prime census}
+
+Let $R = \rank_{\Q(\omega)}(H)$, and for $\ell \ne 3, p$ let $R - \Delta$ be the \emph{larger} rank of the two conjugate reductions $H$ and $\overline{H}$ modulo~$\ell$. By Proposition~\ref{prop:hankel-rank} applied to whichever conjugate character has larger rank (exchanging the two non-cube lines), $D \ge R - \Delta - 1$.
+
+\begin{proposition}[Two-embedding norm bound with ramified $p$-saving]
+\label{prop:cubic-transfer}
+For every prime $p \equiv 1 \pmod 3$ and every prime $\ell \ne 3, p$,
+\begin{equation}
+\label{eq:cubic-transfer}
+\ell^{2\Delta} \le p^{(p+2)/3}.
+\end{equation}
+Consequently, for $p \ge 10^{28}$ and $\ell \ge p^{20}$, $D > 11p/27$.
+\end{proposition}
+
+\begin{proof}
+Pick a nonzero $R \times R$ minor $M \in \Z[\omega]$ of~$H$. Since every entry of $H$ has modulus~$1$ at both complex embeddings of $\Q(\omega)$, Hadamard's inequality gives $|N_{\Q(\omega)/\Q}(M)| \le R^R < p^R$.
+
+For the $\ell$-valuation: if $\ell \equiv 1 \pmod 3$, then $\ell$ splits into two distinct primes $\mathfrak{q}_1, \mathfrak{q}_2$ of norm~$\ell$ in $\Z[\omega]$, corresponding to the two conjugate reductions $H, \overline{H}$; each prime divides $M$ to at least the $\Delta$-th power, contributing $\ell^{2\Delta} \mid N(M)$. If $\ell \equiv 2 \pmod 3$, then $\ell$ is inert of residue degree~$2$ (norm $\ell^2$), and local row reduction gives $\ell^\Delta \mid M$ in $\Z[\omega]$, again contributing $(\ell^2)^\Delta = \ell^{2\Delta} \mid N(M)$.
+
+For the $p$-valuation: since $p \equiv 1 \pmod 3$, $p$ splits into two primes $\mathfrak{P}_1, \mathfrak{P}_2$ in $\Z[\omega]$. At the conjugate prime where $\overline{\chi}(x) \equiv x^{(p-1)/3} \pmod{\mathfrak{P}}$, the reduced entries $(1 + i + j)^{(p-1)/3}$ expand by the binomial theorem into a sum of $(p - 1)/3 + 1 = (p + 2)/3$ rank-$1$ matrices, so the reduced matrix has rank at most $(p + 2)/3$. Hence $\mathfrak{P}^{\max(0, R - (p + 2)/3)} \mid M$, contributing $p^{\max(0, R - (p + 2)/3)} \mid N(M)$. Since $\ell \ne p$,
+\[
+p^{\max(0, R - (p+2)/3)} \, \ell^{2\Delta} \le |N_{\Q(\omega)/\Q}(M)| < p^R \implies \ell^{2\Delta} \le p^{(p+2)/3}.
+\]
+(Note that this sharpens the single-embedding bound $\ell^\Delta \le R^R$, which gave $\ell \ge p^{49}$.) When $\ell \ge p^{20}$,~\eqref{eq:cubic-transfer} forces $\Delta \le (p + 2)/120$. Combining with $R > 52p/125$ for $p \ge 10^{28}$ yields
+\[
+D \ge R - \Delta - 1 > \left(\frac{52}{125} - \frac{1}{120}\right) p - \frac{122}{120} > \frac{11}{27} p,
+\]
+with positive slope margin $\frac{52}{125} - \frac{1}{120} - \frac{11}{27} = \frac{7}{27000} > 0$ (verified in Lean~4 by \texttt{transferMargins}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{All-characteristic cubic-coloring census across all $29$ primes $p \equiv 1 \pmod 3$ in $7 \le p \le 307$. Here $r = \lfloor 11p/27 \rfloor + 1$; for $p \in \{7, 13, 19, 31\}$ the direct cyclotomic minor $\gcd$ over row windows $[0, 2r-1]$ and $[1, 2r]$ is given, while for all $25$ primes $37 \le p \le 307$ the stripped minor norm $\gcd$ of $H$ (removing $3$ and~$p$) is $1$ and the mod-$3$ logarithm rank is at least $r + 1$.}
+\label{tab:cubic-census}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+\textbf{Cubic prime(s)} & \textbf{Char.~$0$ $\rank H$} & \textbf{Direct / Stripped $\gcd$} & \textbf{Char.~$3$ log rank} & \textbf{Exceptions ($\ell \ne p$)} \\
+\midrule
+$p = 7$ ($m = 3$, $r = 3$) & $3$ & $7^6$ (cofactor $1$) & $3$ & None \\
+$p = 13$ ($m = 6$, $r = 6$) & $6$ & $13^{36}$ (cofactor $1$) & $6$ & None \\
+$p = 19$ ($m = 9$, $r = 8$) & $9$ & $19^{64}$ (cofactor $1$) & $7$ & None \\
+$p = 31$ ($m = 15$, $r = 13$) & $13$ & $31^{180} \cdot 2^{20}$ & $12$ & $\ell = 2$, $D = 12$ ($10$ roots) \\
+$25$ primes $37 \le p \le 307$ & $m$ (all $25$) & stripped $\gcd = 1$ (all $25$) & $\ge r + 1$ (all $25$) & None \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Small cubic primes ($7 \le p \le 307$).}
+For all 29 primes $p \equiv 1 \pmod 3$ in $7 \le p \le 307$, we certify $\rank_{\Q(\omega)}(H)$ in two ways: by exact modular reduction modulo~$p$ (and in Lean~4 by two-vector packed-integer witnesses \texttt{rankData13} through \texttt{rankData307}, plus \texttt{seven}) and by fraction-free Eisenstein elimination (\texttt{fieldrank.py}). Every prime except $p = 31$ has full rank~$m$. At $p = 31$, identifying $5 \bmod 31$ with $\omega$, the length-$14$ vector
+\[
+(-1,\, -\omega,\, -1,\, \omega,\, -\omega,\, 0,\, -1,\, 1,\, 0,\, \omega,\, -\omega,\, 1,\, \omega,\, 1) \in \Z[\omega]^{14}
+\]
+annihilates all $17$ consecutive windows of the $30$-character sequence, giving two independent length-$15$ nullvectors and exact rank $\rank_{\Q(\omega)}(H_{31}) = 13$.
+
+To cover \emph{every} characteristic $\ell \ne p$ across $7 \le p \le 307$, put $r = \lfloor 11p/27 \rfloor + 1$:
+\begin{itemize}
+  \item For all 25 primes $37 \le p \le 307$, the $\gcd$ of the Eisenstein minor norms of $H$ of sizes $\ge r + 1$, stripped of factors of $3$ and~$p$, equals~$1$, while the characteristic-$3$ logarithm matrix has rank $\ge r + 1$ (e.g.\ at $p = 37$, $r = 16$, log rank $= 18$; at $p = 307$, $r = 126$, log rank $= 152$). By Proposition~\ref{prop:hankel-rank}, $D \ge r > 11p/27$ holds in every characteristic $\ell \ne p$.
+  \item For $p \in \{7, 13, 19, 31\}$, reconstructing the cyclotomic determinants of the direct $2r \times 2r$ site-constraint minors on row windows $[0, 2r - 1]$ and $[1, 2r]$ via auxiliary split primes and Fourier inversion yields exact norm $\gcd$s $7^6$, $13^{36}$, $19^{64}$, and $31^{180} \cdot 2^{20}$ (Table~\ref{tab:cubic-census}). Thus $p = 31$, $\ell = 2$ is the \emph{only} possible exception across all 29 primes and all characteristics $\ell \ne p$, and we examine it completely in Section~\ref{sec:counterexamples}.
+\end{itemize}
+(Over $\F_{13}$, one embedding of $H_{31}$ even drops to rank~$12$, underscoring that rank loss of $H$ can occur at small primes without implying $D = 12$.)
+
+%=============================================================================
+\section{Explicit Finite-Field Counterexamples}
+\label{sec:counterexamples}
+%=============================================================================
+
+The norm transfer bounds of Sections~\ref{sec:transfer} and~\ref{sec:cubic} require the residue characteristic~$\ell$ to grow with~$p$. Could this restriction merely be an artifact of Hadamard's bound? The two concrete counterexamples below prove that unrestricted small-characteristic transfer of characteristic-zero prime-cycle theorems is genuinely false.
+
+\subsection{The binary cubic exception at \texorpdfstring{$p = 31$ over $\F_{32}$}{p = 31 over F\_32}}
+
+Set $p = 31$ and $\F_{32} = \F_2[\alpha]/(\alpha^5 + \alpha^2 + 1)$, so $\alpha$ has multiplicative order $31$ and generates $\F_{32}^*$. Color $x \in \F_{31}$ by the cubic cosets of $\F_{31}^*$ with $0$ in the cube class (explicitly, $x^{20} \bmod 31 \in \{0, 1\}$, $\{5\}$, $\{25\}$ for the three lines $F = 0$, $G = 0$, and $F + G = 0$). Over $\Q(\zeta_{31})$, Theorem~\ref{thm:overlap-main} and Theorem~\ref{thm:cubic-main} give $D_{\min} \ge 13 > 11 \cdot 31/27$.
+
+Over $\F_{32}$ (and any extension of characteristic~$2$), testing all $30$ primitive $31$-st roots $\zeta = \alpha^t$ ($1 \le t \le 30$) reveals a sharp dichotomy:
+\begin{itemize}
+  \item For the $20$ primitive roots $t \notin \{5, 9, 10, 11, 13, 18, 20, 21, 22, 26\}$, the interpolation matrix at $r = 13$ (degree cap $D = 12$) already has trivial nullspace, so $D_{\min} \ge 13$.
+  \item For the $10$ exceptional primitive roots
+  \[
+  t \in \{5, 9, 10, 11, 13, 18, 20, 21, 22, 26\}
+  \]
+  (note that this set is closed under the Frobenius orbit $\times 2 \bmod 31$ and inversion $\times (-1) \bmod 31$), the degree-$12$ interpolation matrix has a one-dimensional nullspace spanned by the exact pair
+  \[
+  F(X) = 1 + X^2 + X^4 + X^5 + X^7 + X^8 + X^{10} + X^{12}, \qquad
+  G(X) = 1 + X + X^6 + X^{11} + X^{12}.
+  \]
+\end{itemize}
+The pair $(F, G)$ has no simultaneous zero on $\langle \zeta \rangle$, and the degree-$11$ nullspace is trivial for every~$t$. Since $27 \cdot 12 = 324 < 341 = 11 \cdot 31$, this refutes universal finite-field transfer of $27D > 11p$ at $p = 31$, $\ell = 2$. All $31$ evaluations at $t = 5$ and the inequality $27 \cdot 12 < 11 \cdot 31$ are kernel-verified in Lean~4 by \texttt{binary31}, and the full 30-root enumeration is checked in \texttt{fieldrank.py}.
+
+\subsection{A split-prime beyond-Johnson counterexample at \texorpdfstring{$p = 53$ over $\F_{107}$}{p = 53 over F\_107}}
+
+We also construct an explicit split-prime counterexample refuting automatic transfer of the unramified $r = 1$ bound $2D + 1 \ge n$ (Theorem~\ref{thm:overlap-main}(1)) and of the half-rate beyond-Johnson exclusion (Theorem~\ref{thm:overlap-main}(3)).
+
+For any prime $p \ge 7$, define an explicit unramified ($r = 1$) three-coloring of the exponent field $\F_p$:
+\begin{itemize}
+  \item If $p \equiv 1 \pmod 3$, color $x \in \F_p \setminus \{0, 1\}$ by $(x/(x - 1))^{(p-1)/3}$ ($n = p - 2$, degree $d = (p - 1)/3$).
+  \item If $p \equiv 2 \pmod 3$, let $v$ be the least positive quadratic nonresidue modulo~$p$, set $\theta^2 = v$ in $\F_{p^2}$, and color $x \in \F_p$ by $((x - \theta)/(x + \theta))^{(p+1)/3}$ ($n = p$, degree $d = (p + 1)/3$). Because $\theta^p = -\theta$, the inner quotient has norm~$1$ in $\F_{p^2}^*$, so its $(p+1)/3$-rd power takes only the three cube roots of unity; mapping those three values to $\{0, 1, \infty\}$ yields a rational function defined over $\F_p$ (fixed by Frobenius since conjugation inverts both the map and the three target values).
+\end{itemize}
+In both cases the inner map is M\"obius, sends $\infty$ to~$1$, and has exponent prime to~$p$, so $r = 1$. Whenever $n > 2d$, this map is the unique primitive exponent reduction of any characteristic-zero solution with $2D < n$.
+
+Take $p = 53$ ($p \equiv 2 \pmod 3$, least nonresidue $v = 2$, $\theta^2 = 2$, $d = 18$) and the least split prime $\ell = 107 = 2p + 1$, with primitive $53$-rd root $\zeta = 4 \in \F_{107}^*$. Remove the two exponents $\{5, 48\}$ from $\F_{53}$, leaving $n = 51$ marked sites partitioned equally into three colors $(1, 0)$, $(26, 24)$, $(26, 29)$ (in the basis $\{1, \theta\}$ of $\F_{53^2}$), with $17$ marks in each color.
+
+\begin{itemize}
+  \item \emph{Characteristic zero:} Since $r = 1$ and $n = 51$, Theorem~\ref{thm:overlap-main}(1) forces $2D + 1 \ge 51$, i.e.\ $D \ge 25$, matching the elementary upper bound $\lfloor 51/2 \rfloor = 25$. Thus $D_{\min} = 25$ over $\Q(\zeta_{53})$.
+  \item \emph{Over $\F_{107}$:} Direct rank computation gives trivial nullspace at degree~$22$ and a one-dimensional nullspace at degree~$23$, spanned by $(F, G)$ with ascending coefficient lists:
+  {\footnotesize\begin{align*}
+  F &= [88, 60, 38, 11, 91, 12, 46, 7, 54, 56, 63, 31, 76, 44, 51, 53, 100, 61, 95, 16, 96, 69, 47, 19], \\
+  G &= [89, 20, 106, 10, 89, 93, 37, 19, 67, 22, 90, 38, 7, 27, 73, 13, 12, 98, 81, 105, 106, 68, 67, 1].
+  \end{align*}}
+  The pair satisfies $F = 0$, $G = 0$, $F - G = 0$ on the three color classes of size~$17$ with no marked simultaneous zero. Setting $M_0(X) = (X - 4^5)(X - 4^{48})$, the three distinct codewords
+  \[
+  c_0 = 0, \qquad c_1 = M_0 F, \qquad c_2 = M_0 G
+  \]
+  have degree at most $k = 25$ ($K = 26 = \lfloor 53/2 \rfloor$). Taking $w$ to be the pointwise majority word of $(c_0, c_1, c_2)$ on $\langle 4 \rangle \subset \F_{107}^*$, all three codewords agree with~$w$ at the $2$ sites $\{5, 48\}$ and each pair agrees on $17$ further sites, so every codeword agrees with~$w$ at exactly $A = 2 + 17 + 17 = 36$ sites.
+\end{itemize}
+Notice that $36^2 = 1296 < 1325 = 25 \cdot 53$ (strictly below the Johnson threshold $\sqrt{kp}$) and $3 \cdot 36 = 108 > 53 + 2 \cdot 25 + 1 = 104$ (violating the characteristic-zero $r = 1$ bound $3A \le p + 2k + 1$ as well as the half-rate exclusion at $p = 53$ in Table~\ref{tab:small-primes}). Every site evaluation and inequality is kernel-verified in Lean~4 by \texttt{split53}.
+
+By contrast, testing the same unramified construction over the least split prime $\ell \equiv 1 \pmod p$ across all other 59 primes $7 \le p \le 307$ finds zero kernel drops in \texttt{overlap.csv}; for example, at $p = 307$ over $\F_{1229}$ ($\zeta = 16$), retaining the first $91$ exponents of each color ($n = 273$, $s = 34$ omitted sites with $34/307 > 7/72$, $k = 152$, $A = 216$) gives $D_{\min} = 136$ (matching characteristic zero and excluding $D = 152 - 34 = 118$).
+
+%=============================================================================
+\section{A Terminating Rational Certificate Search for Cutoff Primes}
+\label{sec:cutoff}
+%=============================================================================
+
+Because Section~\ref{sec:band} uses compactness and Frantzikinakis's structure theorem, it gives no closed-form cutoff prime $p_0(\eta)$ for Theorem~\ref{thm:band-main}. We now prove Theorem~\ref{thm:counter-cutoff-main}(3), converting the contradiction of Section~\ref{sec:band} into a uniform, terminating search over finite rational linear programming certificates (implemented and unit-tested in \texttt{window.py} and \texttt{cutoff.py}). We emphasize candidly that this is a computability and termination proof: its window size grows exponentially, and it yields no practical numerical cutoff for arbitrary partitions.
+
+\subsection{Rational binning and Machin-cosine brackets}
+
+To certify the uniform bound $n - 2D < \eta p$ for a fixed rational slack $\eta \in (0, 1]$ across all three-color markings with three nonzero differences (so $v \le D$), put $M = \lceil 4/\eta \rceil$ and bin $D/p$ via $j = \lfloor M D/p \rfloor + 1 \in \{1, \dots, M\}$. Set
+\[
+a = \frac{j}{M}, \qquad \alpha_0 = 2a + \eta - \frac{2}{M}.
+\]
+Any violating marking has $D/p \le a$ and $n/p \ge 2D/p + \eta > 2(a - 1/M) + \eta = \alpha_0$, with every color class of size at most $D \le ap$. Thus every violation falls into one of the finitely many bins with $0 \le a < \alpha_0/2 \le 1/2$ (since $\eta > 2/M$ implies $2a < \alpha_0$, and bins with $\alpha_0 > 1$ are vacuous).
+
+Fix one bin $(a, \alpha_0)$ and set $r = (a + \alpha_0/2)/2 \in (a, \alpha_0/2)$. Using the Machin identity $\pi = 16 \arctan(1/5) - 4 \arctan(1/239)$ with alternating Taylor partial sums and the alternating cosine series on $[0, 2]$, we compute without any real-number oracle a strictly positive rational $\lambda \in \Q$ satisfying
+\[
+2 - 2\cos(\pi r) < \lambda < 2 - 2\cos(\pi \alpha_0/2).
+\]
+
+\subsection{Discrete Laplacian quadratic form and demodulated projection columns}
+
+Define the discrete Laplacian $(\mathcal{L} f)(i) = 2 f(i) - f(i - 1) - f(i + 1)$. For any integer window radius $L \ge 1$ and any marked word $w \in \{0, 1, 2, 3\}^{2L + 1}$ indexed on $[-L, L]$, define the positive-definite rational quadratic form on complex vector sequences $f : [-L, L] \to \C^2$ satisfying the marks of~$w$:
+\[
+Q_w(f) = \sum_{|i| \le L} \|f(i)\|^2 + \sum_{s=1}^L \frac{\lambda^{-2s}}{s(s + 1)} \sum_{|i| \le L - s} \|\mathcal{L}^s f(i)\|^2.
+\]
+The stencil of $\mathcal{L}^s$ has alternating binomial coefficients $\pm \binom{2s}{j}$ from $(2 - X - X^{-1})^s$, so in the natural real site basis of allowed coordinates on~$w$, $Q_w$ has a positive-definite rational Gram matrix. Define the exact rational local upper bounds
+\[
+B_\iota(w) = \min\!\left(1,\; 2 \sup_{f \ne 0} \frac{|f_\iota(0)|^2}{Q_w(f)}\right) \quad (\iota = 1, 2), \qquad B(w) = B_1(w) + B_2(w),
+\]
+where $\sup_{f \ne 0} |f_\iota(0)|^2 / Q_w(f) = e_\iota^T Q_w^{-1} e_\iota \in \Q$ is computed by exact rational elimination.
+
+\begin{lemma}[Demodulated projection bound]
+\label{lem:cutoff-demod}
+Suppose $p > 2L$ and a marking on $\F_p$ violates bin $(a, \alpha_0)$ (i.e.\ $d \le ap$, $n \ge \alpha_0 p$, $v \le ap$). Under the uniform affine distribution on $w \in \{0, 1, 2, 3\}^{2L + 1}$, we have $\E[B(w)] \ge r - a$.
+\end{lemma}
+
+\begin{proof}
+For each affine realization, let $P^{(p)}$ be the orthogonal projection onto the space of degree-$\le \lfloor rp \rfloor$ pairs satisfying the reindexed marks (Section~\ref{sec:band}), and for $\iota \in \{1, 2\}$ let $z = P^{(p)}_{(0,\iota),(0,\iota)}$ and $f^{(p)}$ be its $(0, \iota)$-column extended periodically with period~$p$ to all of~$\Z$. Demodulate $f^{(p)}$ by setting
+\[
+f(i) = e^{-\pi i \lfloor rp \rfloor i / p} f^{(p)}(i), \qquad i \in \Z.
+\]
+Demodulation preserves the marks at every site, preserves $f_\iota(0) = z$, shifts the Fourier frequencies into $[-r/2, r/2]$ (still orthogonal on any $p$ consecutive integers because frequency differences are multiples of $1/p$), and keeps $\sum_{i \in I} \|f(i)\|^2 = z$ on every interval $I$ of length~$p$. On frequency $t \in [-r/2, r/2]$, $\mathcal{L}^s$ multiplies by $(2 - 2\cos(2\pi t))^s \le (2 - 2\cos(\pi r))^s < \lambda^s$. Since $2L + 1 \le p$, every window $[-L + s, L - s]$ fits inside a single period of length~$p$, so Parseval gives
+\[
+\sum_{|i| \le L - s} \|\mathcal{L}^s f(i)\|^2 \le \lambda^{2s} z \qquad (1 \le s \le L).
+\]
+Summing $\sum_{s=1}^L \frac{1}{s(s + 1)} = 1 - \frac{1}{L + 1} < 1$ yields $Q_w(f) \le (1 + 1) z = 2z$. Hence $z^2 = |f_\iota(0)|^2 \le \frac{1}{2} B_\iota(w) Q_w(f) \le B_\iota(w) z$, giving $z \le B_\iota(w)$ (including $z = 0$). Summing over $\iota = 1, 2$ and taking expectations over the uniform affine distribution yields
+\[
+\E[B(w)] \ge \E\big[P^{(p)}_{(0,1),(0,1)} + P^{(p)}_{(0,2),(0,2)}\big] \ge \frac{\lfloor rp \rfloor - \lfloor ap \rfloor + 1}{p} \ge r - a. \qedhere
+\]
+\end{proof}
+
+\subsection{Finite-window LP feasibility and proof of termination}
+
+At window radius $L \ge 1$, consider the linear feasibility system for a probability distribution $\mu$ on $\{0, 1, 2, 3\}^{2L + 1}$:
+\begin{enumerate}
+  \item \emph{Shift and stride invariance:} Equal marginals on $[-L, L - 1]$ and $[-L + 1, L]$, and for every $2 \le h \le L$ with $b = \lfloor L/h \rfloor$, identical marginals on $(i)_{-b \le i \le b}$ and $(hi)_{-b \le i \le b}$.
+  \item \emph{Frequency upper caps:} For each symbol $c \in \{0, 1, 2, 3\}$, put $u_c = a$ for $c \in \{1, 2, 3\}$ and $u_0 = 1 - \alpha_0$. For each $1 \le k \le L$, letting $x_k(w)$ be the empirical frequency of~$c$ on $[0, k - 1]$, require $\E_\mu[(x_k - u_c)_+^2] \le 1/k$.
+  \item \emph{Projection lower bound:} $\E_\mu[B(w)] \ge r - a$.
+\end{enumerate}
+
+Every violating prime $p > 2L$ yields a feasible distribution $\mu$: Condition~(1) holds by invertibility of $1, \dots, L$ modulo~$p$, Condition~(3) holds by Lemma~\ref{lem:cutoff-demod}, and Condition~(2) holds because sampling $k$ sites without replacement from a population with true frequency $q_c \le u_c$ gives $\E[(x_k - u_c)_+^2] \le \mathrm{Var}(x_k) = q_c(1 - q_c)\frac{p - k}{k(p - 1)} \le \frac{1}{4k} < \frac{1}{k}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:counter-cutoff-main}(3)]
+Suppose for contradiction that the finite-window system is feasible for arbitrarily large radii~$L$. Passing to a diagonal subsequence of centered marginals yields a shift- and stride-invariant (strongly stationary) probability measure $\mu$ on $\{0, 1, 2, 3\}^{\Z}$. For each symbol~$c$, Condition~(2) gives $\E_\mu[(x_k - u_c)_+^2] \le 1/k \to 0$; by the Birkhoff ergodic theorem, $x_k$ converges in $L^2(\mu)$ to the conditional expectation of $\mathbf{1}_{X_0 = c}$ on the shift-invariant $\sigma$-algebra, so almost every ergodic component has symbol frequency at most $u_c$ (i.e.\ $\alpha \ge \alpha_0$ and $v_* \le a$).
+
+Writing $B^{(L)}(w)$ for the radius-$L$ bound evaluated on the central window $[-L, L]$ of $\omega \in \{0, 1, 2, 3\}^{\Z}$, restricting a valid sequence from $[-L - 1, L + 1]$ to $[-L, L]$ only decreases $Q_w$ and therefore $B^{(L)}(\omega) \ge B^{(L+1)}(\omega)$. By monotone convergence, the decreasing limit $B^{(\infty)}(\omega) = \lim_{L \to \infty} B^{(L)}(\omega)$ satisfies $\E_\mu[B^{(\infty)}] \ge r - a > 0$, so on a set of positive probability at least one coordinate $\iota \in \{1, 2\}$ satisfies $B_\iota^{(\infty)}(\omega) > 0$. For every such $\omega$, extracting a diagonal subsequence of local vectors $f^{(L)}$ on $[-L, L]$ normalized to $Q_{w_L}(f^{(L)}) \le 1$ with $|f^{(L)}_\iota(0)|$ bounded away from~$0$ yields a nonzero marked sequence $f \in \ell^2(\Z)^2$ satisfying
+\[
+\|\mathcal{L}^s f\|_2^2 \le s(s + 1) \lambda^{2s} \qquad \text{for all } s \ge 1.
+\]
+By Parseval, $\int_{-1/2}^{1/2} (2 - 2\cos(2\pi t))^{2s} \|\widehat{f}(t)\|^2\,dt \le s(s + 1) \lambda^{2s}$ for all $s \ge 1$. Taking $2s$-th roots and letting $s \to \infty$ forces the Fourier support of $\widehat{f}$ to lie inside $\{t \in [-1/2, 1/2] : 2 - 2\cos(2\pi t) \le \lambda\}$, a centered interval $[-r', r']$ of total width $2r' < \alpha_0/2$ (since $\lambda < 2 - 2\cos(\pi \alpha_0/2)$). Multiplying $f(i)$ by $e^{2\pi i r' i}$ shifts its Fourier support into $[0, 2r']$ while preserving all marks. Passing to a typical strongly stationary ergodic component on which such a nonzero pair exists, we have active density $\alpha \ge \alpha_0$, largest color density $v_* \le a$, and bandwidth $2r' < \alpha_0/2 \le \min(\alpha/2, \alpha - v_*)$, contradicting the separation and nilpotent descent argument of Section~\ref{sec:band}.
+
+Therefore, for every bin $(a, \alpha_0)$, there exists a finite radius $L$ at which the rational linear system is infeasible. Writing each constraint (using both signs for equalities) as $\E_\mu[g_j(w)] \ge 0$ for rational vectors $g_j \in \Q^{4^{2L+1}}$, infeasibility means the compact convex hull of the columns $(g_j(w))_j$ ($w \in \{0, 1, 2, 3\}^{2L+1}$) is disjoint from the closed nonnegative orthant. By Hahn-Banach strict separation, rational approximation, and clearing denominators, there exists a finite list of nonnegative integer multipliers whose linear combination of rows is strictly negative at every word $w \in \{0, 1, 2, 3\}^{2L+1}$. Dovetailing over window radius~$L$ and total multiplier weight (as in \texttt{cutoff.py}) therefore terminates in finitely many steps with an easily checkable certificate proving no violation occurs for any prime $p > 2L$. Taking the maximum over the finitely many bins proves termination for every rational slack $\eta \in (0, 1]$.
+\end{proof}
+
+%=============================================================================
+\section{Machine Verification, Computational Controls, and Verification Boundaries}
+\label{sec:verification}
+%=============================================================================
+
+To make every finite witness, numerical inequality, and small-prime table independently auditable, this paper is accompanied by a standalone Lean~4 file (\texttt{Certificates.lean}) and zero-dependency exact rational Python scripts relying exclusively on integer and \texttt{Fraction} arithmetic (checked by an AST guard forbidding floating-point literals, complex numbers, true division~\texttt{/}, \texttt{eval}, and \texttt{exec}).
+
+\subsection{Lean~4 kernel declarations and packed-integer Hankel verification}
+
+The file \texttt{anc/Certificates.lean} imports only \texttt{Std}, compiles cleanly under Lean~4.37.1 (and Lean~4.24.0) with \texttt{lean -s 65536}, and passes the external \texttt{leanchecker} kernel verifier with exit code~$0$. It contains exactly $36$ named declarations (Table~\ref{tab:lean}), \emph{every one of which reports an empty axiom footprint} (\texttt{does not depend on any axioms}), using kernel reduction (\texttt{decide +kernel}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms.
+
+\begin{table}[t]
+\centering
+\caption{Inventory of all $36$ zero-axiom Lean~4 kernel declarations in \texttt{anc/Certificates.lean}, each verified by \texttt{leanchecker} with an empty axiom footprint.}
+\label{tab:lean}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\centering\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Declaration(s)} & \textbf{Count} & \textbf{Certified Statement} \\
+\midrule
+\texttt{seven} & $1$ & $27 \cdot 3 > 11 \cdot 7$ and nonvanishing of $3 \times 3$ mod-$7$ Hankel determinant \\
+\texttt{overlapBound} & $1$ & Symbolic $\N$ implication $3A \le p + n + 2s,\; n \le 2D + b,\; D + s \le k \Rightarrow 3A \le p + 2k + b$ \\
+\texttt{spectralNumerics} & $1$ & Cleared-denominator integer inequalities for $p \ge 10^{28}$ ($\rank H > 52p/125 > 11p/27$) \\
+\texttt{binary31} & $1$ & All $31$ evaluations of the $\F_{32}$ degree-$12$ counterexample at $p = 31$, $t = 5$, and $27 \cdot 12 < 11 \cdot 31$ \\
+\texttt{split53} & $1$ & All $53$ site coincidences ($2, 17, 17, 17$) of the $\F_{107}$ counterexample, $36^2 < 25 \cdot 53$, $3 \cdot 36 > 104$ \\
+\texttt{vanishingStream}, \texttt{hankelKernel} & $2$ & Field-independent proof that two boundary solves $Hx = e_0$, $Hy = e_{k-1}$ ($y_{k-1} \ne 0$) imply $\ker H = \{0\}$ \\
+\texttt{transferMargins} & $1$ & Cleared-denominator margins for $\ell \ge p^{20}$ ($p \ge 10^{28}$), $5/12 > 11/27$, and $7/10 < 1/\sqrt{2}$ \\
+\texttt{rankData13} to \texttt{rankData307} & $28$ & Base-$2^{32}$ no-carry packed-integer checks of $Hx \equiv e_0$, $Hy \equiv e_{k-1}$, $y_{k-1} \ne 0$, and $27k > 11p$ for all $28$ cubic primes $13 \le p \le 307$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We highlight the mechanism behind \texttt{rankData13} through \texttt{rankData307} and \texttt{hankelKernel}. For a $k \times k$ symmetric Hankel matrix $H$ over $\F_p$, suppose $x, y \in \F_p^k$ satisfy $Hx = e_0$, $Hy = e_{k-1}$, and $y_{k-1} \ne 0$. If $Hv = 0$, symmetry gives $v_0 = x^T H v = 0$; left-shifting $v$ by one entry and padding with~$0$ produces $w$ whose image $Hw$ vanishes on all rows except possibly the last. Then $y_{k-1} (Hw)_{k-1} = y^T H w = w_{k-1} = 0$ forces $(Hw)_{k-1} = 0$, so $Hw = 0$, and induction forces $v = 0$ (\texttt{hankelKernel} and \texttt{vanishingStream}). To verify $Hx \equiv e_0$ and $Hy \equiv e_{k-1}$ inside the Lean kernel in milliseconds, \texttt{verifyPair} packs $a_r = (r + 1)^{2(p-1)/3} \bmod p$ in reverse into radix $B = 2^{32}$ as $A = \sum_{r=0}^{2k-2} a_r B^{2k - 2 - r}$, checks digit bounds $x_j < p$ and the no-carry guard $k(p - 1)^2 < B$, and extracts digits $k - 1 - i$ of $A \cdot X / B^{k-1}$ to read off $(Hx)_i$ with zero carries.
+
+\subsection{Exact rational Python controls and archive structure}
+
+Running \texttt{python3 -B verify\_hexagon\_anc.py} (or \texttt{python3 -B verify.py}) inside the unpacked \texttt{anc/} directory executes the entire exact-rational verification suite:
+\begin{itemize}
+  \item Regenerates \texttt{Certificates.lean} byte-for-byte in memory via \texttt{makelean.py} and checks all source files against the strict AST and character guard.
+  \item Reproduces the $300$ finite affine-mask probes ($26$ positive kernels, cautioning against assuming maximal row rank at small split primes), $120$ four- and five-message balanced basis probes ($120/120$ adjacent degrees), $18{,}628$ one-site duplicate-count identities through five messages, $8{,}452$ moving-grid division coefficient cycles, and $64$ finite-window Gram plus $60$ affine-variance controls.
+  \item Recomputes the exact spectral moments $b_3 = 2/15$, $b_6 = 1286/5775$, limit $851/5775$, Weil constants $480$ and $22{,}499{,}059{,}404{,}000$, and $p \ge 10^{28}$ loss bound.
+  \item Recomputes all $29$ small cubic Hankel matrices, the $p = 31$ length-$14$ Eisenstein nullvector, the direct cyclotomic norm $\gcd$s for $p \in \{7, 13, 19, 31\}$, the full $30$-root binary $\F_{32}$ census, the $p = 53/\F_{107}$ and $p = 307/\F_{1229}$ controls, the $60$-prime reduced rigidity checks, the $51$-prime half-rate all-overlap exclusions (\texttt{overlap.csv}), and the $211{,}572$-profile, $158{,}550$-orthogonal-polynomial census (\texttt{generic.csv}, joined into \texttt{totals.csv}).
+\end{itemize}
+
+\paragraph{Verification boundary and archive split.}
+As noted in Section~\ref{subsec:scope}, the analytic proofs of Sections~\ref{sec:band}, \ref{sec:higher}, \ref{sec:transfer}, \ref{sec:cubic}, and~\ref{sec:cutoff}, the local logarithm derivation of Section~\ref{sec:overlap}, the lifting from packed integers to matrices, and the $211{,}572$-profile Python sweep are mathematical and exact-rational proofs rather than end-to-end Lean formalizations; the zero-axiom guarantee applies strictly to the $36$ declarations in Table~\ref{tab:lean}. This source archive bundles \texttt{main.tex} together with all $22$ allowlisted \texttt{anc/} artifacts (\texttt{Certificates.lean}, $11$ Python scripts, $3$ CSV tables, $6$ reference \texttt{.log} controls, and \texttt{controls.json}). The complete companion repository, including the shell runner \texttt{run.sh}, original \texttt{.txt} controls, modular proof notes, \texttt{SHA256SUMS}, and blank-metadata compiled PDF, is archived at \url{https://github.com/jonashertner/prime-cycle-rs-list-decoding-capacity/releases/tag/v1.0.0}.
+
+%=============================================================================
+\section{Open Problems}
+\label{sec:open}
+%=============================================================================
+
+Four concrete mathematical problems remain open beyond the results of this paper:
+\begin{enumerate}
+  \item \emph{Small-characteristic list-decoding capacity:} Determine whether plain Reed-Solomon codes on prime-order subgroups $H_p \subset \F_q^*$ reach list-decoding capacity $LA \le p + (L - 1)k + o(p)$ when $q = \operatorname{poly}(p)$ and $\ell$ is small (or fixed, such as $\ell = 2$), or whether finite-characteristic obstructions analogous to the $p = 31/\F_{32}$ and $p = 53/\F_{107}$ counterexamples persist asymptotically.
+  \item \emph{Effective universal degree bounds approaching $1/2$:} While~\cite{Hertner2026BeyondJohnson} establishes the unconditional effective bound $D_{\min}/p \ge 65/172 - O(1/p)$ across every prime $p \ge 5$, closing the gap between $65/172 \approx 0.3779$ and the asymptotic characteristic-zero limit $1/2$ effectively for all sufficiently large explicit~$p$ (and for $L \ge 4$) remains open.
+  \item \emph{Closing $307 < p < 10^{28}$ and orthogonal-polynomial run bounds:} Close the intermediate range $307 < p < 10^{28}$ for the cubic-character Hankel bound $\rank H > 11p/27$, and prove a uniform upper bound $t - l + 1 \le \gamma p$ (with $\gamma < 5/27$) on the zero-moment runs of the orthogonal polynomials in Proposition~\ref{prop:orth-cert} to yield an effective all-markings Pad\'e theorem.
+  \item \emph{Algorithmic list decoding past the Johnson bound:} Construct a polynomial-time list-decoding algorithm for plain Reed-Solomon codes on prime-order subgroups operating strictly below the Johnson agreement threshold $\sqrt{kp}$.
+\end{enumerate}
+
+\section*{Acknowledgments and AI-Assisted Research Disclosure}
+The author thanks the open-source Lean~4 and Tectonic communities for making self-contained, zero-axiom kernel verification and reproducible mathematical typesetting possible. In accordance with transparent scientific practice, the author discloses that AI reasoning and coding assistants were used during the development of this work for proof exploration, falsification scripting, exact rational Python verifier engineering, Lean~4 certificate drafting, independent referee auditing, and LaTeX typesetting. Every theorem, analytical proof, computational script, and Lean~4.37.1 declaration has been independently verified by the author through standalone compiler execution, \texttt{leanchecker}, and exact rational Python replay, and the author takes full responsibility for all mathematical claims and presentation.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.10em}
+\setlength{\parskip}{0pt}
+
+\bibitem{AlrabiahGuruswamiLi2024}
+O.~Alrabiah, V.~Guruswami, and R.~Li,
+\emph{Randomly punctured Reed-Solomon codes achieve list-decoding capacity over linear-sized fields},
+Proc.\ 56th Annual ACM Symposium on Theory of Computing (STOC~2024), pp.~1458-1469, 2024.
+
+\bibitem{ArnonBonehFenzi2026}
+G.~Arnon, D.~Boneh, and G.~Fenzi,
+\emph{Open Problems in List Decoding and Correlated Agreement},
+Cryptology ePrint Archive, Paper 2026/680, 2026.
+
+\bibitem{BenSasson2023}
+E.~Ben-Sasson, D.~Carmon, Y.~Ishai, S.~Kopparty, and S.~Saraf,
+\emph{Proximity gaps for Reed-Solomon codes},
+Journal of the ACM \textbf{70} (2023), no.~5, Art.~31, pp.~31:1-31:57.
+
+\bibitem{BrakensiekGopiMakam2023}
+J.~Brakensiek, S.~Gopi, and V.~Makam,
+\emph{Generic Reed-Solomon codes achieve list-decoding capacity},
+Proc.\ 55th Annual ACM Symposium on Theory of Computing (STOC~2023), pp.~1488-1501, 2023.
+
+\bibitem{Frantzikinakis2004}
+N.~Frantzikinakis,
+\emph{The structure of strongly stationary systems},
+Journal d'Analyse Math\'ematique \textbf{93} (2004), pp.~359-388
+(preprint \texttt{arXiv:math/0403453v1}, Theorem~6.6).
+
+\bibitem{GuoZhang2023}
+Z.~Guo and Z.~Zhang,
+\emph{Randomly punctured Reed-Solomon codes achieve the list decoding capacity over polynomial-size alphabets},
+Proc.\ 64th IEEE Annual Symposium on Foundations of Computer Science (FOCS~2023), pp.~164-176, 2023.
+
+\bibitem{GuruswamiSudan1999}
+V.~Guruswami and M.~Sudan,
+\emph{Improved decoding of Reed-Solomon and algebraic-geometry codes},
+IEEE Transactions on Information Theory \textbf{45} (1999), no.~6, pp.~1757-1767.
+
+\bibitem{Hertner2026BeyondJohnson}
+J.~Hertner,
+\emph{Beyond the Johnson Bound on Prime-Order Subgroups: Universal Degree Rigidity Past $3/8$, Sign-Tuple Walks, and Hankel Structure for Plain Reed-Solomon Codes},
+Companion monograph and Lean~4.37.1 verification release \texttt{v8.0.0}, December~2026,
+\url{https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v8.0.0}.
+
+\bibitem{Johnson1962}
+S.~M.~Johnson,
+\emph{A new upper bound for error-correcting codes},
+IRE Transactions on Information Theory \textbf{8} (1962), no.~3, pp.~203-207.
+
+\bibitem{LidlNiederreiter1997}
+R.~Lidl and H.~Niederreiter,
+\emph{Finite Fields},
+2nd ed., Encyclopedia of Mathematics and Its Applications, vol.~20,
+Cambridge University Press, Cambridge, 1997 (Theorem~5.41).
+
+\bibitem{ReedSolomon1960}
+I.~S.~Reed and G.~Solomon,
+\emph{Polynomial codes over certain finite fields},
+Journal of the Society for Industrial and Applied Mathematics \textbf{8} (1960), no.~2, pp.~300-304.
+
+\bibitem{ShangguanTamo2020}
+C.~Shangguan and I.~Tamo,
+\emph{Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius},
+Proc.\ 52nd Annual ACM Symposium on Theory of Computing (STOC~2020), pp.~538-551, 2020
+(journal version: SIAM Journal on Computing \textbf{52}, 2023).
+
+\bibitem{Tao2005}
+T.~Tao,
+\emph{An uncertainty principle for cyclic groups of prime order},
+Mathematical Research Letters \textbf{12} (2005), no.~1, pp.~121-127
+(exposition of N.~G.~Chebotarev's 1926 theorem).
+
+\bibitem{Weil1948}
+A.~Weil,
+\emph{On some exponential sums},
+Proceedings of the National Academy of Sciences of the United States of America \textbf{34} (1948), no.~5, pp.~204-207.
+
+\end{thebibliography}
+
+\end{document}
