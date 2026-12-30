@@ -1,0 +1,89 @@
+=== small
+BINARY [(1547, 1378102), (3334, 1826662400), (2829, 319443145)]
+p balanced_degrees full_cap hits threshold
+7 [2] 3 4 3
+11 [3] 5 7 6
+13 [3, 4] 5 9 8
+17 [5] 7 12 10
+19 [6] 7 13 12
+23 [6] 11 16 15
+29 [5] 12 20 19
+31 [8, 10] 11 22 20
+37 [9, 12] 13 26 25
+41 [7, 10] 21 29 27
+53 [9] 35 37 36
+61 [15, 20] 21 44 42
+73 [24] 25 52 50
+79 [26] 27 56 54
+83 [21] 41 61 57
+89 [15] 36 63 61
+97 [24, 32] 33 71 67
+113 [19] 75 80 78
+127 [32] 43 94 88
+131 [33] 65 97 91
+139 [46] 47 100 97
+157 [39, 52] 53 116 109
+173 [29] 115 124 121
+179 [45] 72 133 125
+181 [45, 60] 61 134 126
+191 [48] 95 142 133
+199 [66] 67 143 139
+211 [70] 71 152 148
+229 [57, 76] 77 170 160
+233 [39] 155 167 163
+239 [60] 96 178 167
+251 [63] 125 187 176
+257 [85] 87 185 180
+271 [90] 91 195 190
+281 [47] 187 202 197
+293 [49] 195 210 206
+307 [102] 103 221 216
+SMALL 37 21 37 37
+LARGE 8191 2048 2731 6142
+LARGE 65537 21845 21847 47332
+LARGE 131071 32768 43691 98302
+LARGE 524287 131072 174763 393214
+=== sieve
+subgroup multiset checks 1840
+sieve p denominator primes badAtMost goodAtLeast 524287 20 6542 490 6052
+sieve p denominator primes badAtMost goodAtLeast 524287 100 6542 1066 5476
+sieve p denominator primes badAtMost goodAtLeast 2147483647 20 6542 674 5868
+sieve p denominator primes badAtMost goodAtLeast 2147483647 100 6542 1277 5265
+sieve p denominator primes badAtMost goodAtLeast 2305843009213693951 20 6542 1589 4953
+sieve p denominator primes badAtMost goodAtLeast 2305843009213693951 100 6542 2669 3873
+cubic p primes badAtMost including3 goodAtLeast 170141183460469231731687303715884105727 6542 157 6385
+=== pade2
+pade2 matrices profiles inequalities 4694 1653 33972
+pade2 sixth roots 28
+=== spectral
+spectral n m ceilSum T rankPerThousand 2048 6 5380216 30000000 392
+spectral n m ceilSum T rankPerThousand 4096 7 5822709 10000000000 408
+spectral n m ceilSum T rankPerThousand 3072 9 5638974 2000000000000 417
+spectral n m ceilSum T rankPerThousand 16384 9 6712418 100000000000000 2122/5
+=== search
+Partition and hit-set identities 126948
+Near the unit width 1999997/2000000 lambda 274877906943/68719476736
+Window Gram controls passed
+Exact affine variance checks 98
+L 3 eta 4/5 prime threshold 3
+m 2 a 1/5 c 4/5 r 13/20 lambda 3 radius 1 rows (0, 1) maximum -1/20
+m 2 a 2/5 c 1 r 17/20 lambda 31/8 radius 1 rows (0, 1) maximum -9/20
+L 4 eta 9/10 prime threshold 3
+m 2 a 1/5 c 9/10 r 29/40 lambda 7/2 radius 1 rows (0, 1) maximum -13/40
+m 3 a 1/5 c 9/10 r 29/40 lambda 7/2 radius 1 rows (0, 1) maximum -9/40
+Finite certificates replayed
+=== diagonal
+formal failed diagonal p r h g j 31 10 2 6 2
+formal failed diagonal p r h g j 239 59 1 5 2
+formal failed diagonal p r h g j 283 119 2 5 2
+diagonal [('affine', 4062), ('blocks', 158550), ('centered', 8496), ('differential', 10308), ('exact_range', 27), ('excluded', 6), ('hankel', 1058970), ('solvable', 522), ('strict_cut', 3)]
+=== packagecheck
+Source audit passed
+sieve p denominator primes badAtMost goodAtLeast 524287 20 6542 490 6052
+sieve p denominator primes badAtMost goodAtLeast 524287 100 6542 1066 5476
+sieve p denominator primes badAtMost goodAtLeast 2147483647 20 6542 674 5868
+sieve p denominator primes badAtMost goodAtLeast 2147483647 100 6542 1277 5265
+sieve p denominator primes badAtMost goodAtLeast 2305843009213693951 20 6542 1589 4953
+sieve p denominator primes badAtMost goodAtLeast 2305843009213693951 100 6542 2669 3873
+cubic p primes badAtMost including3 goodAtLeast 170141183460469231731687303715884105727 6542 157 6385
+Arithmetic and table passed
