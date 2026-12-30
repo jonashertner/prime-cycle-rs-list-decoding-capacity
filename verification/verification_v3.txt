@@ -1,0 +1,204 @@
+exact source audit pass
+bounds.csv 666 primes 700600198 profiles
+historic profiles 60 agree, direct ranks through 103 agree
+window Cauchy-Schwarz 7 128
+window Cauchy-Schwarz 11 2048
+window Cauchy-Schwarz 13 8192
+partial strip parameter checks 3..100
+split spot table 6/6 collinearity det=0 verified
+separated max common hits q <= p^ 2 for primes above 109 through 5000 640
+separated max common hits q <= p^ 3 for primes above 211 through 5000 622
+separated max common hits q <= p^ 4 for primes above 283 through 5000 608
+separated max common hits q <= p^ 5 for primes above 397 through 5000 591
+separated max common hits q <= p^ 6 for primes above 487 through 5000 576
+totals_v3.csv exact comparison pass
+=== sixth
+sixth p split_prime minimum_degree
+7 29 3
+13 53 6
+19 191 9
+31 311 15
+37 149 18
+43 173 21
+61 367 30
+67 269 33
+73 293 36
+79 317 39
+97 389 48
+103 619 51
+109 1091 54
+127 509 63
+139 557 69
+151 907 75
+157 1571 78
+163 653 81
+181 1087 90
+193 773 96
+199 797 99
+211 2111 105
+223 2677 111
+229 2749 114
+241 1447 120
+271 1627 135
+277 1109 138
+283 1699 141
+307 1229 153
+closed walk majorants 1 1 5 61 1385 50521 2702765 199360981
+filter a T strict D per 10000 1 100000000 4092
+filter a T strict D per 10000 4 300000000000 4082
+filter a T strict D per 10000 4 200000000000000 4179
+strip s M log6 exponent for sixth excluding prefactor 4 3 2858300735489 8574902206467
+strip s M log6 exponent for sixth excluding prefactor 4 4 14843406974977 44530220924931
+strip s M log6 exponent for sixth excluding prefactor 4 5 75488345194497 226465035583491
+strip s M log6 exponent for sixth excluding prefactor 4 8 9007199254740993 27021597764222979
+strip s M log6 exponent for sixth excluding prefactor 4 12 4503599627370496001 13510798882111488003
+strip s M log6 exponent for sixth excluding prefactor 4 20 809885851812144154148865 2429657555436432462446595
+strip s M log6 exponent for sixth excluding prefactor 4 50 8299146646834768185408243300653394909200385 24897439940504304556224729901960184727601155
+strip s M log6 exponent for sixth excluding prefactor 4 100 67923536671939333514039149818599345990297588949614859282631982148520771585 203770610015818000542117449455798037970892766848844577847895946445562314755
+transfer margins 4 primes 29 nontrivial cubic cuts 27
+=== split
+uniform parameter checks 1022
+split flagship 31 926963 125642 14 21 7
+split spot 17 12343 7684 (1, 5, 2, 7, 4, 6) 6 11 19 2
+split spot 19 419 114 (1, 8, 2, 9, 6, 7) 8 13 17 -2
+split spot 23 301669 274344 (2, 5, 3, 7, 8, 10) 6 13 31 8
+split spot 31 29947 23877 (1, 10, 2, 8, 7, 9) 14 21 7 -24
+split spot 41 115896013 36347847 (1, 12, 4, 18, 7, 13) 12 23 37 -4
+orientations 7 16829 9
+orientations 11 161459 81
+orientations 13 371333 243
+orientations 17 1420283 2187
+pigeonhole 37 1481 4 2 11 21 93 [5, 32, 6, 31, 9, 28] [4, 33, 7, 30, 11, 26]
+pigeonhole 59 206383 7 2 16 31 1057 [12, 47, 21, 38, 24, 35] [8, 51, 16, 43, 17, 42]
+pigeonhole 73 28398899 9 2 20 39 15286 [14, 59, 16, 57, 32, 41, 33, 40] [9, 64, 22, 51, 30, 43, 36, 37]
+pigeonhole 73 5987 9 3 21 40 9558 [12, 61, 23, 50, 33, 40, 35, 38] [9, 64, 21, 52, 22, 51, 27, 46]
+pigeonhole 103 11743 12 3 28 55 14969 [13, 90, 25, 78, 48, 55, 49, 54] [12, 91, 22, 81, 38, 65, 51, 52]
+split p power q z six_indices_or_none degree agreement
+split 11 2 199 61 - 0 0
+split 11 3 1409 1063 - 0 0
+split 11 4 14653 9361 - 0 0
+split 13 2 313 103 - 0 0
+split 13 3 2237 214 - 0 0
+split 13 4 28627 17860 - 0 0
+split 17 2 307 273 - 0 0
+split 17 3 4931 2914 - 0 0
+split 17 4 83641 22370 - 0 0
+split 19 2 419 114 1,8,2,9,6,7 8 13
+split 19 3 6917 4064 - 0 0
+split 19 4 130379 82207 - 0 0
+split 23 2 599 498 1,3,5,8,6,9 9 15
+split 23 3 12329 4900 - 0 0
+split 23 4 280187 90098 - 0 0
+split 29 2 929 561 1,5,4,10,6,11 12 19
+split 29 3 24419 4415 - 0 0
+split 29 4 707543 358619 - 0 0
+split 31 2 1117 331 1,2,3,9,6,10 14 21
+split 31 3 29947 23877 1,10,2,8,7,9 14 21
+split 31 4 923987 208341 - 0 0
+split 37 2 1481 784 1,3,7,14,11,18 14 23
+split 37 3 50839 13833 1,4,5,15,10,16 14 23
+split 37 4 1874791 1515991 - 0 0
+split 41 2 1723 924 1,2,3,13,5,12 15 25
+split 41 3 68963 29779 1,18,2,10,5,20 15 25
+split 41 4 2826623 1499227 - 0 0
+split 43 2 1979 599 1,2,4,12,6,15 14 25
+split 43 3 80153 24749 1,12,5,20,6,14 14 25
+split 43 4 3418931 15668 - 0 0
+split 47 2 2351 8 1,2,3,19,7,11 15 27
+split 47 3 104059 80772 1,2,7,10,11,20 15 27
+split 47 4 4879729 692981 - 0 0
+split 53 2 2969 2785 1,2,3,25,4,17 18 31
+split 53 3 148931 126453 1,8,3,13,4,26 18 31
+split 53 4 7890959 5261063 - 0 0
+split 59 2 3541 1704 1,2,3,15,5,10 18 33
+split 59 3 206383 133278 1,12,3,19,5,24 18 33
+split 59 4 12119309 1171630 - 0 0
+split 61 2 4027 2950 1,2,6,15,7,29 20 35
+split 61 3 227531 111861 1,2,8,11,16,23 20 35
+split 61 4 13846513 430043 - 0 0
+split 67 2 4691 2921 1,2,4,30,7,8 20 37
+split 67 3 301501 56949 1,18,4,17,28,32 20 37
+split 67 4 20152127 2932164 - 0 0
+split 71 2 5113 144 1,2,3,7,4,19 21 39
+split 71 3 357983 148633 1,2,5,33,19,35 21 39
+split 71 4 25413457 6156909 - 0 0
+split 73 2 5987 746 1,2,3,9,4,5 23 41
+split 73 3 390113 111022 1,2,7,20,9,15 23 41
+split 73 4 28398899 28008797 1,5,4,17,8,15 23 41
+split 79 2 6637 3803 1,2,5,16,7,35 23 43
+split 79 3 493277 478211 1,5,26,37,30,33 23 43
+split 79 4 38950319 15008404 - 0 0
+split 83 2 8467 5863 1,2,12,30,13,16 24 45
+split 83 3 571871 451723 1,4,12,28,13,41 24 45
+split 83 4 47459899 4786959 - 0 0
+split 89 2 8011 7180 1,2,5,38,7,25 24 47
+split 89 3 705949 485652 1,4,5,13,15,25 24 47
+split 89 4 62742331 25339974 6,9,8,16,27,29 24 47
+split 97 2 10477 5541 1,2,3,28,6,30 26 51
+split 97 3 915487 736571 1,2,4,25,10,41 26 51
+split 97 4 88531901 53533088 1,41,2,20,37,45 26 51
+split 101 2 10303 8578 1,2,3,32,4,22 27 53
+split 101 3 1031413 470341 1,5,14,15,24,41 27 53
+split 101 4 104061109 24947158 2,47,4,20,27,38 27 53
+split 103 2 11743 1355 1,2,4,32,6,28 29 55
+split 103 3 1093243 77728 1,4,2,29,19,36 29 55
+split 103 4 112551809 107334708 4,34,10,23,12,20 29 55
+split successes [20, 17, 5]
+=== tracefield
+extension 11 2 10 outside-parameters
+extension 11 3 5 outside-parameters
+extension 11 5 5 outside-parameters
+extension 11 43 2 outside-parameters
+extension 13 2 12 no-witness-within-budget
+extension 13 5 4 625 red 8 trace 6 ((1, 4), (2, 3), (5, 6)) 19 5 [9, 9, 9]
+extension 17 13 4 28561 red 24 trace 27 ((1, 4), (2, 7), (6, 8)) 132 7 [12, 12, 11]
+extension-extra 17 13 4 8 [13, 12, 12] dimension-margin -9
+extension 17 67 2 4489 red 2 trace 13 ((1, 4), (2, 6), (3, 5)) 22 7 [12, 12, 11]
+extension-extra 17 67 2 8 [13, 12, 12] dimension-margin -9
+extension 19 11 3 1331 red 18 trace 363 ((1, 6), (4, 7), (8, 9)) 43 8 [13, 13, 13]
+extension 19 37 2 1369 red 2 trace 7 ((1, 2), (4, 5), (7, 9)) 29 8 [13, 13, 13]
+extension 23 2 11 no-witness-within-budget
+extension 29 17 4 83521 red 24 trace 36 ((1, 5, 9), (3, 4, 8), (7, 10, 13)) 173 13 [21, 20, 20]
+extension-extra 29 17 4 14 [21, 21, 21] dimension-margin 6
+extension 31 61 2 3721 red 2 trace 10 ((1, 2), (3, 9), (4, 6)) 52 14 [21, 21, 21]
+extension 37 11 6 no-witness-within-budget
+extension 37 31 4 no-witness-within-budget
+extension 37 73 2 5329 red 5 trace 7 ((1, 2, 3, 5), (6, 11, 12, 14), (7, 9, 15, 16)) 63 17 [27, 26, 26]
+extension-extra 37 73 2 18 [27, 27, 27] dimension-margin 26
+extension 41 2 20 1048576 red 9 trace 13 ((1, 7, 12), (2, 13, 19), (4, 5, 14)) 307 19 [29, 28, 28]
+extension-extra 41 2 20 20 [29, 29, 29] dimension-margin -20
+extension 41 3 8 6561 red 4 trace 5 ((1, 2, 3), (5, 17, 18), (6, 8, 16)) 43 19 [29, 28, 28]
+extension-extra 41 3 8 20 [29, 29, 29] dimension-margin -20
+extension 41 163 2 26569 red 2 trace 4 ((1, 2, 3), (4, 12, 15), (5, 11, 13)) 159 19 [29, 28, 28]
+extension-extra 41 163 2 20 [29, 29, 29] dimension-margin -20
+extension 43 2 14 16384 red 3 trace 2 ((1, 2, 3, 4), (6, 10, 16, 17), (11, 13, 14, 21)) 12 20 [31, 30, 30]
+extension-extra 43 2 14 21 [31, 31, 31] dimension-margin 15
+extension 43 7 6 117649 red 12 trace 7 ((1, 2, 3, 12), (11, 13, 16, 20), (14, 15, 18, 19)) 194 20 [31, 30, 30]
+extension-extra 43 7 6 21 [31, 31, 31] dimension-margin 15
+extension 53 23 4 279841 red 27 trace 26 ((1, 2, 3, 4), (5, 6, 8, 26), (14, 17, 19, 22)) 357 25 [37, 37, 37]
+extension 53 211 2 44521 red 2 trace 14 ((1, 2, 3, 5), (4, 9, 11, 19), (6, 14, 16, 18)) 133 25 [37, 37, 37]
+extension 61 3 10 unsearched 142506
+extension 61 11 4 unsearched 142506
+extension 71 283 2 unsearched 1623160
+extension 73 3 12 unsearched 376992
+extension 79 157 2 unsearched 575757
+extension 83 331 2 unsearched 4496388
+extension 97 193 2 unsearched 73629072
+extension census 30 15
+=== shifts
+proper sublist detected 7 29 5
+proper sublist detected 11 23 10
+proper sublist detected 13 53 12
+proper sublist detected 17 103 12
+proper sublist detected 19 191 14
+proper sublist detected 23 47 25
+proper sublist detected 29 59 25
+proper sublist detected 31 311 31
+proper sublist detected 43 173 30
+ok
+=== decoder
+C first-order ledger 900 32710 13615
+C product checks 69 strict rounded half-degree primes 43 53 59 67 73 79 83 89 97 101 103
+C compression matrices 1241
+C H13 F53 columns,bound,rank 300 299 270 exhaustive solutions (2, 3, 7) (4, 5, 0)
+C repeated-factor layers 2 3

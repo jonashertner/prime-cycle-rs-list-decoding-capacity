@@ -1,62 +1,57 @@
 # List-Decoding Capacity for Plain Reed-Solomon Codes on Prime Cycles
 
-Standalone manuscript, Lean 4 kernel certificates, and exact rational Python verification suite for:
+Standalone monograph, 109 strictly zero-axiom Lean 4.37.1 kernel declarations, exact rational Python verification suite, C++17 complete list-recovery solver (`cycle.cpp`), C++17 half-rate decoder (`H43.cpp`), and C99 parity scanner (`parity.c`) for:
 
-**List-Decoding Capacity for Plain Reed-Solomon Codes on Prime Cycles: Stationary Bandwidth, Local Logarithm Obstructions, and Finite-Field Transfers**  
-Jonas Hertner (Independent Researcher, ORCID: 0009-0009-4575-8521), December 2026 (Release `v2.0.0`).
+**List-Decoding Capacity for Plain Reed-Solomon Codes on Prime Cycles: Bandwidth Descent, Strip and Ramification Bounds, Field Separations, and Deterministic Decoding**  
+Jonas Hertner (Independent Researcher, ORCID: 0009-0009-4575-8521), December 2026 (Release `v5.0.0`).
 
 ## Overview of Main Results
 
 | Regime | Main Result | Scope |
 |---|---|---|
-| Three-color partial markings | $\min(n/2, n-v) - o(p) \le d$; $2D \ge n - o(p)$; $3A \le p + 2k + o(p)$ | All markings and $0 \le n \le p$, char. 0 |
-| Fixed list size $L \ge 2$ and nullity | $\sum_i (\|S_i\| - 1)_+ \le (L-1)k + o(p)$; full nullity profile $\nu_p(k)$ | Two independent ergodic foundations: Frantzikinakis (2004) and Host-Kra (2005) with $q$-periodic step-down |
-| Fixed-$L$ terminating cutoff search | Rational discrete-Laplacian LP certificates for any fixed $L \ge 2$ and $\eta > 0$ | Existence and termination proof; 4 replayed certificates + radius-2 $(1517, 3125, -1/20)$ check |
-| Local logarithm & differential Hankel | $r=1 \Rightarrow 2D+1 \ge n$; $m(g-m+1) \le r + (m^2+1)H$; repeated-pole refinement | Unconditional for every odd prime $p$, char. 0; sixth-root reduced obstruction $(X^{2q}+\mu, X^q)$ |
-| Next logarithmic diagonals | Centered $c_2 \ne 0$ or $c_3 \ne 0 \Rightarrow 6g \le p+11$ ($27D > 11p$ for all $p \ge 7$ with census); unconditional $18D \ge 8n - p - 3$ ($p \ge 9 \cdot 10^{14}$) | Char. 0; conditional half-rate cutoff past Johnson for $p \ge 5000$ when $120H \le p$ |
-| 60-prime certification | $n - 2D \le b_p \le 7$; full $D/p \ge 13/31 > 11/27$; 51 primes past Johnson at $R=1/2$ | All 60 primes $7 \le p \le 307$, char. 0 (211,572 profiles, 158,550 orthogonal polynomials) |
-| Cubic Hankel spectral filters | Four Jackson-Weil rows: $R/p > 392/1000$ ($9 \cdot 10^{14}$), $> 408/1000 > 11/27$ ($10^{20}$), $> 417/1000$ ($4 \cdot 10^{24}$), $> 4244/10000$ ($10^{28}$) | Cuts explicit cubic $D > 11p/27$ threshold from $10^{28}$ to $p \ge 10^{20}$; all 29 primes $7 \le p \le 307$ checked |
-| Finite-characteristic transfer & sieve | $\ell^{b_0} \ge p^{C(p-1)} \Rightarrow A/p \le 7/10$ at $R=1/2$ ($C=5$); at most $p^{1/(\lfloor 1/\alpha \rfloor + 1) + o(1)}$ bad $\ell < p^\alpha$ on preassigned markings; cubic bad-prime product $< p^{10}$ ($p \ge 10^{28}$) | Quantified transfer and simultaneous bucket sieve for preassigned markings |
-| Small-field obstruction families | Mersenne ($p = 524,287$ over $\mathbb{F}_{2^{19}}$: $D = 174,763$, $A = 393,214$), projective spaces, $q = 2p \pm 1$ hitting $\lfloor (13p - 19)/18 \rfloor > 1/\sqrt{2}$; plus prescribed-marking $p=31/\mathbb{F}_{32}$ and $p=53/\mathbb{F}_{107}$ | Refutes unrestricted small-characteristic transfer on free markings |
+| Three-color partial markings | $\min(n/2, n - v) - o(p) \le d$; $2D \ge n - o(p)$; $3A \le p + 2k + o(p)$ | All markings and $0 \le n \le p$, char. 0 |
+| Fixed list size $L \ge 2$ and nullity | $\sum_i (\|S_i\| - 1)_+ \le (L - 1)k + o(p)$; full nullity profile $\nu_p(k)$; terminating fixed-$L$ LP | Frantzikinakis (2004) and Host-Kra (2005) with $q$-periodic step-down, char. 0 |
+| Local logarithm, ramification Wronskian, jet dichotomy, ratio test & 666-prime parity scan | $3g^2 \le 9r^2 + 2rp - 6r - 2p$ (any loss $H$); bihomogeneous jet dichotomy $g < 8p^{2/3}\lceil\log_2 p\rceil^{1/3}$ ($Kg < 7p$, $K \ge 12$) outside an explicit codimension-$\ge \lceil\log_2 p\rceil$ locus + ratio test ruling out lowest weight $w_0$ ($\F_{101}$ weight-8 witness survives); $n - 2D \le 6$ (except $\le 7$ at $89$) across all 666 primes $7 \le p \le 5,000$ (700,600,198 profiles); $18D \ge 8n - p - 3$ ($p \ge 9 \cdot 10^{14}$) | Arbitrary markings, char. 0; jet dichotomy conditional on avoiding exceptional locus (uniform nonvanishing open) |
+| Strip Green functions, graph $B(p)$, phase strip rates & finite harmonic reduction | $D/p > 1/2 - 2^{-s}$ (order-$h$); sixth-root closed at $9 \cdot 10^{22}$ and $4 \cdot 10^{28}$; $B(5000) = 1$; arbitrary-resonance quadratic ($p^{-c}$, $M^{160d^2}$) and degree-$s$ polynomial phases ($(\log\log p)^{-c}$); finite harmonic reduction on noisy nilpotent Haar jets with explicit shear estimate, adversarial edits, and envelope-free absolute cutoff for an edited Gowers $U^k$ uniformity class ($p > C_0$) | All markings ($B(p)$, or relative to external envelope $G$); edited $U^k$ class absolute, char. 0 |
+| Transfers, sieve, stabilizer & almost-symmetries | $\ell^{b_0} \ge p^{C(p - 1)}$; $\le p^{1/(\lfloor 1/\alpha \rfloor + 1) + o(1)}$ bad $\ell < p^\alpha$; stabilizer $D > 11p/27$ at $\ell \ge p^3$ (cubic) and $\ell \ge p^9$ (sixth-root); $LA \le p + (L - 1)k + \binom{L - 1}{2}t$ in any $\ell \ne p$ with $t(c)/p \le 20/J^2 + 2E$ | Preassigned markings (transfer/sieve); structured (stabilizer); arbitrary $\ell \ne p$ (shifts) |
+| Field separations, short orbits, minimal binary projective pairs & exp. lower bound | Strict separation $A_3(\F_q) > A_3(\Q(\zeta_p))$ ($q \le p^6$, $p \le 5,000$); exact transfer needs $\ell^{b_0/2} \ge 3^{(p - 3)/2} + 1$; short orbits ($p^3 < q < p^4$, $3A - p - 2k > p/49$, $2^{152}$, below Johnson); minimal binary projective trace pairs ($288p^2 < q < p^3$, $40A > 29p$, up to $q = 2^{232} > 10^{12}p^2$) + live $p = 257$, $q = 65,536$ ($190, 190, 189$ and $177, 177, 177$); binary pencils to $m = 83$ ($q = 167p + 1$, 32,767 fits); orbit-width gap and resultant barrier | Unconditional finite counterexamples to a two-fit cap and 3-message Singleton inequality (consistent with Johnson list bound); infinite families and split-prime asymptotics stay open |
+| Deterministic poly-time decoding, exact cyclic solver & $H_{43}$ | Deterministic $\operatorname{poly}(p, b)$ support search down to $20A \ge 13p$ ($1 \le k < p/2$, $C > 1.31 \cdot 10^{28}$; fixed gap via Jeronimo, `arXiv:2609.05870`); exact C++17 + Python cyclic-prefix and locator-pencil solver `cycle.cpp` / `decode.py` ($0 \le k < A \le p \le 512$, $q \le 2^{31} - 1$) tested at $A = \lceil 13p/20 \rceil$ through $p = 59$ split and $p = 61$ chirp-real ($297,006,598$ nodes) plus 3-answer $p = 43$ collisions; `H43.cpp` at $p = 43, k = 21, A = 30$ | Zero list-size promise, no conjugate word, no field involution; order-32 is a complexity theorem; `cycle.cpp` has exponential worst-case prefix bound |
 
-For unconditional effective lower bounds covering every prime $p \ge 5$ without intermediate prime gaps ($172 D_{\min} \ge 65p - 70$), see the complementary companion release [prime-rs-beyond-johnson v8.0.0](https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v8.0.0).
+For complementary unconditional effective lower bounds covering every prime $p \ge 5$ with zero intermediate prime gaps ($172 D_{\min} \ge 65p - 70$), see [prime-rs-beyond-johnson v8.0.0](https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v8.0.0).
 
 ## Repository Layout
 
-- `paper/main.tex`: Standalone pure-black-ink LaTeX manuscript (44 pages A4, compiles with zero warnings under Tectonic).
-- `paper/prime-cycle-rs-list-decoding-capacity.pdf`: Compiled blank-metadata linearized PDF.
-- `verification/`: Complete v1 + v2 verification bundle, including:
-  - `Certificates.lean` (36 declarations), `Bounds.lean` (11 declarations), and `Field.lean` (4 declarations, using structurally recursive `hitsAt` for zero-axiom compatibility on both Lean 4.24.0 and Lean 4.37.1): **51/51** named Lean 4 kernel declarations reporting zero axiom dependencies, verified by external `leanchecker`.
-  - 18 exact-rational Python scripts (`verify.py`, `verify_v2.py`, `character.py`, `cutoff.py`, `diagonal.py`, `fieldrank.py`, `generic.py`, `makelean.py`, `overlap.py`, `packagecheck.py`, `pade2.py`, `rigidity.py`, `sample.py`, `search.py`, `sieve.py`, `small.py`, `spectral.py`, `window.py`) guarded by strict AST checks forbidding floating-point literals, complex numbers, true division `/`, `eval`, and `exec`.
-  - CSV ledgers (`generic.csv`, `overlap.csv`, `totals.csv`, `comparisons.csv`).
-  - Byte-for-byte reference outputs (`axioms.txt`, `fieldcheck.txt`, `high.txt`, `preamble.txt`, `samples.txt`, `verification.txt`, `verification_v2.txt`).
-  - Modular proof notes (`band.md`, `higher.md`, `overlap.md`, `generic.md`, `rigidity.md`, `character.md`, `fieldrank.md`, `transfer.md`, `cutoff.md`, `verification.md`, `referee.md`, `pade2.md`, `diagonal.md`, `search.md`, `sieve.md`, `small.md`, `spectral.md`, `README.md`).
-  - `run.sh` and `SHA256SUMS`: One-command deterministic replay script (accepts Lean 4.24.0 or Lean 4.37.1).
+- `paper/main.tex`: Standalone pure-black-ink LaTeX manuscript (91 pages A4, compiles with zero errors and zero warnings under Tectonic).
+- `paper/prime-cycle-rs-list-decoding-capacity.pdf`: Compiled blank-metadata, linearized, pure-black-ink PDF.
+- `verification/`: Complete v1 + v2 + v3 + v4 + v5 verification bundle:
+  - **18 Lean 4.37.1 modules (`109/109` strictly zero-axiom `[]`, `leanchecker` exit 0):** `Certificates.lean` (36), `Bounds.lean` (11), `Field.lean` (4), `Arithmetic.lean` (9), `Parity43.lean` (2), `Witness.lean` (3), `Strip.lean` (8), `Descent.lean` (5), `Finite4.lean` (3), `Reciprocal.lean` (2), `chirp.lean` (3), `harmonic4.lean` (4), `pad4.lean` (4), `Cycle.lean` (4), `Finite5.lean` (3), `Harmonic5.lean` (4), `Pad5.lean` (2), and `Ratio.lean` (2).
+  - **43 exact-rational Python scripts** (`verify.py`, `verify_v2.py`, `verify_v3.py`, `verify_v4.py`, `verify_v5.py`, `cases.py`, `decode.py`, `live.py`, `triple5.py`, `finite5.py`, `harmonic5.py`, `pad5.py`, `reciprocal5.py`, `tables_v5.py`, plus all 29 v1..v4 modules) enforced by AST checks forbidding floating-point literals, complex numbers, true division `/`, `eval`, and `exec`.
+  - **Standalone C++17 complete list-recovery solver:** `cycle.cpp` (compiles cleanly with `-std=c++17 -O3 -Wall -Wextra -Werror -pedantic`, driven by `decode.py` on `examples.jsonl`, `live.py`, and `triple5.py`).
+  - **Standalone C++17 half-rate decoder:** `H43.cpp` (compiles cleanly with `-std=c++17 -O3 -Wall -Wextra -Werror -pedantic`, verifies both the $\mathbb{F}_{173}$ and chirp-real $\mathbb{Q}(\zeta_{43})$ runs at $p = 43, k = 21, A = 30$).
+  - **Standalone C99 parity scanner:** `parity.c` (compiles cleanly with `-std=c99 -O3 -Wall -Wextra -Werror`, reproduces all 666 rows and 700,600,198 parity profiles of `bounds.csv` byte-for-byte in ~15 seconds).
+  - **CSV, JSONL, and reference logs:** `bounds.csv`, `generic.csv`, `overlap.csv`, `totals.csv`, `totals_v3.csv`, `totals_v4.csv`, `totals_v5.csv`, `comparisons.csv`, `benchmark.csv`, `extended.csv`, `examples.jsonl`, `axioms.txt` (109 zero-axiom lines), `verification.txt`, `verification_v2.txt`, `verification_v3.txt`, `verification_v4.txt`, `verification_v5.txt`, `cycle_v5.txt`, `h43.txt`, `fieldcheck.txt`, `high.txt`, `preamble.txt`, `samples.txt`.
+  - **Modular proof notes** (with all referee errata corrected in `split.md`, `decoder.md`, `harmonic4.md`, `pad5.md`, and `reciprocal5.md`), portable replay runner `run.sh`, and `SHA256SUMS`.
 
 ## Deterministic Reproduction
 
-Requires Python 3.12+ (standard library only), a POSIX shell, and Lean 4.24.0 or Lean 4.37.1 with `Std` (and optionally `leanchecker` and `tectonic`).
+Requires Python 3.12+ (standard library only), C99 and C++17 compilers (`clang`/`clang++` or `gcc`/`g++`), POSIX shell, and Lean 4.24.0 through 4.37.x with `Std` (plus `leanchecker` and `tectonic` optionally).
 
 ```sh
 cd verification
-sh run.sh --quick
+sh run.sh --quick     # hashes, 109/109 zero-axiom Lean + leanchecker, cycle.cpp (first 5 rows + 3-answer length-43), H43.cpp, v1..v5 Python controls, 63-prime C99 check
+sh run.sh --extended  # quick replay plus p=59 split and p=61 chirp-real cycle.cpp counter verification against extended.csv
+sh run.sh             # full replay including all 666 primes (700,600,198 parity profiles) in C99
 ```
 
-A successful run verifies all file SHA-256 hashes (`HASHES_PASS`), compiles `Certificates.lean`, `Bounds.lean`, and `Field.lean` confirming byte-for-byte agreement with all 51 zero-axiom lines in `axioms.txt` (`LEAN_KERNEL_PASS 51`), runs the complete v1 and v2 exact-rational Python suites plus the radius-2 `(1517, 3125, -1/20)` search replay, and ends with `EXACT_DIFF_ZERO`.
-
-To verify all three Lean modules with the external `leanchecker`:
+All modes end with `EXACT_DIFF_ZERO`. To run the interactive solver directly on `examples.jsonl`:
 
 ```sh
 cd verification
-lean -s 65536 -o /tmp/Certificates.olean Certificates.lean
-lean -s 65536 -o /tmp/Bounds.olean Bounds.lean
-lean -s 65536 -o /tmp/Field.olean Field.lean
-LEAN_PATH=/tmp leanchecker Certificates
-LEAN_PATH=/tmp leanchecker Bounds
-LEAN_PATH=/tmp leanchecker Field
+c++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic cycle.cpp -o /tmp/primecycle5
+python3 -B decode.py --solver /tmp/primecycle5 < examples.jsonl
 ```
 
-To rebuild the PDF from `paper/main.tex`:
+To rebuild the PDF:
 
 ```sh
 cd paper
@@ -65,8 +60,8 @@ tectonic -X compile main.tex
 
 ## Verification Boundary
 
-All 51 named Lean 4 declarations across `verification/Certificates.lean` (36), `verification/Bounds.lean` (11), and `verification/Field.lean` (4) report zero axiom dependencies (`[]`) and cover explicit modular Hankel witnesses, abstract Hankel kernel implications, symbolic natural-number reductions, four cleared-denominator spectral filters, half-rate arithmetic, explicit finite-field word evaluations, and parameter inequalities. The ergodic (Frantzikinakis and Host-Kra), analytic, local-logarithm, differential Hankel, next-diagonal, algebraic-family, and sieve proofs remain written mathematics audited alongside exact-rational Python controls.
+All 109 named Lean 4 declarations across the 18 modules report zero axiom dependencies (`[]`) and pass `leanchecker` with exit 0. They certify finite modular Hankel witnesses, abstract kernel implications, symbolic natural-number reductions, cleared-denominator spectral/secant/strip/Wronskian/jet-gap/shear-cancellation/graph-score/branching/order-sum/cyclic-prefix/interpolation margins, all 62 gap-8 profiles at $p = 43$, explicit weight-8 ratio coefficients, and explicit finite-field, chirp-real, and minimal-binary orbit witnesses. The ergodic, analytic strip, local-logarithm, jet-codimension, external inverse-theorem, algebraic-family, sieve, complexity, and full C++17/C99 proofs remain written mathematics audited alongside exact-rational Python controls and compiled replays. The external harmonic envelope references Manners (`arXiv:1811.00718v2`), Candela and Sisask (`arXiv:1212.3681v2`), and Green and Tao (`arXiv:0709.3562v6`); the arbitrary fixed-gap decoder extension invokes F. G. Jeronimo (`arXiv:2609.05870`, September 2026 / ECCC TR26-169). The deterministic `20A >= 13p` decoder, `cycle.cpp`, `H43.cpp`, and the edited $U^k$ cutoff are 100% self-contained.
 
 ## License
 
-The manuscript (`paper/`) and prose proof notes are licensed under CC BY 4.0. All Lean 4 and Python verification source code (`verification/*.lean`, `verification/*.py`, `verification/run.sh`) is licensed under the MIT License. See `LICENSE`.
+The manuscript (`paper/`) and modular proof notes are licensed under CC BY 4.0. All Lean 4, Python, C++17, C99, and shell verification source code (`verification/*.lean`, `verification/*.py`, `verification/cycle.cpp`, `verification/H43.cpp`, `verification/parity.c`, `verification/run.sh`) is licensed under the MIT License. See `LICENSE`.

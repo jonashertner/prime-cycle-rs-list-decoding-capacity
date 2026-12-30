@@ -1,0 +1,12 @@
+F5 complete tables 12500
+cyclotomic division identities 580
+independent subset interpolation checks 960
+cyclic prefix controls 32736
+case,p,q,k,A,answers,nodes,pencils,ratios,verified
+collision,19,191,9,13,2,95,57,228,2
+split,43,173,21,28,1,1122538,911311,4226337,1
+chirp,43,173,21,28,2,1122531,911389,4226453,2
+split,47,283,23,31,1,1226973,998255,5627200,1
+chirp,53,107,26,35,2,7752337,6310213,36270537,2
+[(43, 0, 2), (35, 1, 2)] [28, 28, 28]
+split p=43 173 hits 28 28 28
